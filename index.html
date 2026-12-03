@@ -477,6 +477,7 @@ function initXP(){
     }
     return geoCache[key]=toGeo(g,0);
   }
+  const bg=new THREE.BoxGeometry(1,1,1);
   const pick=[],hgroups=[],rot=-16*Math.PI/180;
   HOUSES.forEach((h,idx)=>{
     const g=new THREE.Group();g.position.set((h.x-.5)*W,0,(h.y-.5)*D);g.userData={h,idx};
