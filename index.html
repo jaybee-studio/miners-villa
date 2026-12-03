@@ -149,11 +149,16 @@ section.pad{padding-block:110px}
 .ih-card .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a6a40;font-weight:700;margin-bottom:6px}
 .ih-card table{width:100%;font-size:12px;border-collapse:collapse}
 .ih-card td{color:#1b1714;padding:3px 0;border-bottom:1px solid #1b171422}.ih-card td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ih-sep{width:1px;background:var(--line);margin:4px 4px}
+.ih-map{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:132px;width:172px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f6f2ec;box-shadow:0 6px 24px #0006;cursor:crosshair}
+.ih-map img{display:block;width:100%;height:100%;object-fit:fill;-webkit-user-drag:none}
+.ih-map i{position:absolute;left:50%;top:50%;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:17px solid #e8572b;filter:drop-shadow(0 1px 2px #0009);pointer-events:none}
+#ihud.orbit .ih-map,#ihud.orbit .dpad{display:none}
 .ih-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:11px;letter-spacing:.12em;color:#fff;text-shadow:0 1px 8px #000a;white-space:nowrap}
 .dpad{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:20px;display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:6px}
 .dpad button{border-radius:12px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:15px;touch-action:none}
 .dpad [data-k=w]{grid-column:2;grid-row:1}.dpad [data-k=a]{grid-column:1;grid-row:2}.dpad [data-k=s]{grid-column:2;grid-row:2}.dpad [data-k=d]{grid-column:3;grid-row:2}
-@media(max-width:700px){.ih-hint{display:none}.ih-card{bottom:120px;max-height:30%}.ih-top{flex-direction:column;align-items:flex-start;gap:8px}.ih-lv{top:150px}}
+@media(max-width:700px){.ih-map{top:214px;width:116px}.ih-hint{display:none}.ih-card{bottom:120px;max-height:30%}.ih-top{flex-direction:column;align-items:flex-start;gap:8px}.ih-lv{top:150px}}
 /* INTERIOR */
 #interior{height:420vh}
 .ibg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform}
@@ -503,7 +508,7 @@ function initXP(){
   });
   const up=e=>{if(mode==='in')return;pts.delete(e.pointerId);pd=0;if(pts.size===0){if(drag&&moved<6)click(e);drag=null}};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='in')return;st.tr=Math.min(190,Math.max(doll?5:18,st.tr*(1+e.deltaY*.0012)))},{passive:false});
+  cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='in'){if(I.top)I.od=Math.min(I.odMax,Math.max(2.5,I.od*(1+e.deltaY*.0012)));return}st.tr=Math.min(190,Math.max(doll?5:18,st.tr*(1+e.deltaY*.0012)))},{passive:false});
   const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
   function hit(e){const b=cv.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(mv,cam);const r=ray.intersectObjects(pick,false);return r.length?r[0].object.userData.g:null}
   function hover(e){cv.style.cursor=hit(e)?'pointer':'grab'}
@@ -533,7 +538,7 @@ function initXP(){
   let PLANS=null;fetch('plans.json').then(r=>r.json()).then(d=>PLANS=d).catch(()=>{});
   const wallM=new THREE.MeshStandardMaterial({color:0xe6ddd0,roughness:.95}),slabM=new THREE.MeshStandardMaterial({color:0xcfc6b9,roughness:.9}),ceilM=new THREE.MeshStandardMaterial({color:0xeae4dc,roughness:1,side:THREE.DoubleSide});
   const LH=2.8,LS=3.1;
-  const I={type:null,lv:0,yaw:0,pitch:0,top:false,pos:new THREE.Vector3(),levels:[],keys:{}};
+  const I={type:null,lv:0,yaw:0,pitch:0,top:false,oy:.7,op:.9,od:12,odMax:30,lastPos:null,lastLv:-1,pos:new THREE.Vector3(),levels:[],keys:{}};
   const fade=$('#fade'),hud=$('#ihud');window.__I=I;window.__cam=cam;
   const texC={};const getTex=u=>texC[u]||(texC[u]=(()=>{const t=new THREE.TextureLoader().load(u);t.anisotropy=8;t.encoding=THREE.sRGBEncoding;return t})());
   const MT=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
@@ -594,26 +599,33 @@ function initXP(){
     g.visible=false;doll={root:h.root,levels:h.levels,g,id,S,t0:performance.now(),lv:0,hid:[]};hgroups.forEach(o=>{if(o!==g&&!o.userData.h.r&&o.position.distanceTo(g.position)<4.6){o.visible=false;doll.hid.push(o)}});setDollLevel(Math.min(1,h.levels.length-1));
     st.tx=g.position.x;st.tz=g.position.z;st.tr=8;st.ph=.55;st.fly=1;return true;
   }
-  function setLevel(i){
+  function setLevel(i,at){
     const t=BY[I.type];I.lv=i;const L=I.levels[i],p=L.p;
-    I.levels.forEach((l,k)=>{l.g.visible=k<=i;l.ce.visible=(k<i)||(k===i&&!I.top)});
-    I.pos.set((p.start[0]-p.w/2)*p.mpp,i*LS+1.6,(p.start[1]-p.h/2)*p.mpp);
-    let best=0,by=0;for(let a=0;a<24;a++){const yw=a*Math.PI/12,dx=-Math.sin(yw),dy=-Math.cos(yw);let d=0,x=p.start[0],y=p.start[1];
+    I.levels.forEach((l,k)=>{l.g.visible=k<=i;l.ce.visible=(k<i)||(k===i&&!I.top);l.walls.scale.y=(I.top&&k===i)?1.3/LH:1});
+    if(at)I.pos.set(at.x,i*LS+1.6,at.z);else I.pos.set((p.start[0]-p.w/2)*p.mpp,i*LS+1.6,(p.start[1]-p.h/2)*p.mpp);
+    const sx=I.pos.x/p.mpp+p.w/2,sy=I.pos.z/p.mpp+p.h/2;
+    I.od=Math.max(L.Wm,L.Hm)*1.5+3.5;I.odMax=I.od*2.2;
+    let best=0,by=0;for(let a=0;a<24;a++){const yw=a*Math.PI/12,dx=-Math.sin(yw),dy=-Math.cos(yw);let d=0,x=sx,y=sy;
       for(;d<18;d+=.15){x+=dx*.15/p.mpp;y+=dy*.15/p.mpp;if(x<0||y<0||x>p.w||y>p.h)break;if(p.rects.some(r=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]))break}
       if(d>best){best=d;by=yw}}
     I.yaw=by;I.pitch=-.12;
     drawHud();
   }
   function drawHud(){
-    const t=BY[I.type];const lv=t.levels[I.lv];
+    const t=BY[I.type];const lv=t.levels[I.lv];const p=I.levels[I.lv].p;
+    hud.classList.toggle('orbit',I.top);
     hud.innerHTML=`<div class="ih-top"><button class="chip" id="iexit">← Хотхон руу</button><div class="ih-title"><div class="eyebrow">${lbl(t)} · ${t.kind}</div><b>${lv[0]}</b></div></div>
-    <div class="ih-lv">${t.levels.map((l,i)=>`<button class="chip ${i===I.lv?'on':''}" data-i="${i}">${l[0].replace(' давхар','')}</button>`).join('')}<button class="chip ${I.top?'on':''}" id="itop">${I.top?'Алхах':'Дээрээс'}</button></div>
+    <div class="ih-lv">${t.levels.map((l,i)=>`<button class="chip ${i===I.lv?'on':''}" data-i="${i}">${l[0].replace(' давхар','')}</button>`).join('')}<span class="ih-sep"></span><button class="chip ${I.top?'':'on'}" id="iwalk">Алхах</button><button class="chip ${I.top?'on':''}" id="iorbit">Давхрын зураг</button></div>
+    <div class="ih-map" id="imap" style="aspect-ratio:${p.w}/${p.h}"><img src="${p.tex}" alt="Давхрын төлөвлөгөө" draggable="false"><i id="idot"></i></div>
     <div class="ih-card"><div class="k">Өрөөнүүд</div><table>${lv[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')}</table></div>
-    <div class="ih-hint">Чирж эргэнэ · W A S D / сумаар алхана</div>
+    <div class="ih-hint">${I.top?'Чирж эргүүлнэ · Скролл / хуруугаар томруулна · Өрөө дээр дарж орно':'Чирж эргэнэ · W A S D / сумаар алхана · Зураг дээр дарж шилжинэ'}</div>
     <div class="dpad"><button data-k="w">▲</button><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>`;
+    I.dot=$('#idot');
     $('#iexit').onclick=exitHouse;
     $$('.ih-lv [data-i]',hud).forEach(b=>b.onclick=()=>setLevel(+b.dataset.i));
-    $('#itop').onclick=()=>{I.top=!I.top;cam.fov=I.top?45:72;cam.updateProjection&&0;cam.updateProjectionMatrix();setLevel(I.lv)};
+    $('#iwalk').onclick=()=>{if(!I.top)return;I.top=false;cam.fov=72;cam.updateProjectionMatrix();setLevel(I.lv,I.lastLv===I.lv?I.lastPos:undefined)};
+    $('#iorbit').onclick=()=>{if(I.top)return;I.top=true;cam.fov=45;cam.updateProjectionMatrix();setLevel(I.lv)};
+    $('#imap').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();I.pos.x=((e.clientX-r.left)/r.width*p.w-p.w/2)*p.mpp;I.pos.z=((e.clientY-r.top)/r.height*p.h-p.h/2)*p.mpp};
     $$('.dpad button',hud).forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();I.keys[k]=1};const off=()=>{I.keys[k]=0};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
   }
   function enterHouse(g){
@@ -624,7 +636,7 @@ function initXP(){
     st.tx=g.position.x;st.tz=g.position.z;st.tr=7;st.ph=1.15;st.fly=1;
     setTimeout(()=>{fade.style.opacity=1},750);
     setTimeout(()=>{
-      buildHouse(id);I.top=false;I.yaw=0;I.pitch=0;cam.fov=72;cam.near=.05;cam.updateProjectionMatrix();mode='in';box.classList.add('inside');
+      buildHouse(id);I.top=true;I.oy=.7;I.op=1.0;I.lastPos=null;I.lastLv=-1;I.yaw=0;I.pitch=0;cam.fov=45;cam.near=.05;cam.updateProjectionMatrix();mode='in';box.classList.add('inside');
       setLevel(Math.min(1,I.levels.length-1));fade.style.opacity=0},1250);
   }
   function exitHouse(){
@@ -632,10 +644,19 @@ function initXP(){
     setTimeout(()=>{hideDoll();cur=null;ring.visible=false;mode='city';box.classList.remove('inside');cam.fov=42;cam.near=.5;cam.updateProjectionMatrix();st.tr=60;st.ph=1.0;st.fly=0;fade.style.opacity=0},400);
   }
   // look controls
-  let ld=null;
-  cv.addEventListener('pointerdown',e=>{if(mode!=='in')return;cv.setPointerCapture(e.pointerId);ld={x:e.clientX,y:e.clientY}});
-  cv.addEventListener('pointermove',e=>{if(mode!=='in'||!ld)return;I.yaw-=(e.clientX-ld.x)*.005;I.pitch=Math.max(-1.2,Math.min(1.2,I.pitch-(e.clientY-ld.y)*.004));ld={x:e.clientX,y:e.clientY}});
-  const lu=()=>{ld=null};cv.addEventListener('pointerup',lu);cv.addEventListener('pointercancel',lu);
+  let ld=null;const ip=new Map();let ipd=0,imv=0;
+  function orbitPick(e){const b=cv.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(mv,cam);
+    const L=I.levels[I.lv],p=L.p,pt=new THREE.Vector3();if(!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-(I.lv*LS+.02)),pt))return;
+    const px=pt.x/p.mpp+p.w/2,py=pt.z/p.mpp+p.h/2;if(px<0||py<0||px>p.w||py>p.h)return;
+    if(p.rects.some(r=>px>=r[0]&&px<=r[0]+r[2]&&py>=r[1]&&py<=r[1]+r[3]))return;
+    I.top=false;cam.fov=72;cam.updateProjectionMatrix();setLevel(I.lv,{x:pt.x,z:pt.z})}
+  cv.addEventListener('pointerdown',e=>{if(mode!=='in')return;cv.setPointerCapture(e.pointerId);ip.set(e.pointerId,[e.clientX,e.clientY]);ld={x:e.clientX,y:e.clientY};imv=0});
+  cv.addEventListener('pointermove',e=>{if(mode!=='in')return;if(ip.has(e.pointerId))ip.set(e.pointerId,[e.clientX,e.clientY]);
+    if(I.top&&ip.size===2){const [a,b]=[...ip.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(ipd)I.od=Math.min(I.odMax,Math.max(2.5,I.od*ipd/d));ipd=d;imv=99;return}
+    if(!ld)return;const dx=e.clientX-ld.x,dy=e.clientY-ld.y;imv+=Math.abs(dx)+Math.abs(dy);
+    if(I.top){I.oy-=dx*.006;I.op=Math.max(.2,Math.min(1.5,I.op+dy*.005))}else{I.yaw-=dx*.005;I.pitch=Math.max(-1.2,Math.min(1.2,I.pitch-dy*.004))}
+    ld={x:e.clientX,y:e.clientY}});
+  const lu=e=>{if(mode==='in'&&I.top&&ld&&ip.size===1&&imv<6&&e.type==='pointerup')orbitPick(e);ip.delete(e.pointerId);ipd=0;ld=null};cv.addEventListener('pointerup',lu);cv.addEventListener('pointercancel',lu);
   addEventListener('keydown',e=>{if(mode!=='in')return;const k={w:'w',a:'a',s:'s',d:'d',arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'}[e.key.toLowerCase()];if(k){I.keys[k]=1;e.preventDefault()}});
   addEventListener('keyup',e=>{const k={w:'w',a:'a',s:'s',d:'d',arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'}[e.key.toLowerCase()];if(k)I.keys[k]=0});
   let lastT=performance.now();
@@ -643,8 +664,10 @@ function initXP(){
     const now=performance.now(),dt=Math.min(.05,(now-lastT)/1000);lastT=now;
     const L=I.levels[I.lv],p=L.p;
     if(I.top){
-      const R=Math.max(L.Wm,L.Hm)*1.8;cam.position.set(Math.sin(I.yaw)*R*.55,I.lv*LS+R*.9,Math.cos(I.yaw)*R*.55);cam.lookAt(0,I.lv*LS,0);
-      I.yaw+=((I.keys.a?1:0)-(I.keys.d?1:0))*dt*1.2;pl.position.set(0,I.lv*LS+6,0);return}
+      const ty=I.lv*LS+.4,r=I.od;cam.position.set(Math.sin(I.oy)*Math.cos(I.op)*r,ty+Math.sin(I.op)*r,Math.cos(I.oy)*Math.cos(I.op)*r);cam.lookAt(0,ty,0);
+      I.oy+=((I.keys.a?1:0)-(I.keys.d?1:0))*dt*1.4;I.od=Math.min(I.odMax,Math.max(2.5,I.od*(1-((I.keys.w?1:0)-(I.keys.s?1:0))*dt*1.2)));
+      pl.distance=60;pl.intensity=.9;pl.position.set(0,I.lv*LS+Math.max(5,r*.6),0);return}
+    pl.distance=10;pl.intensity=1.1;
     const f=(I.keys.w?1:0)-(I.keys.s?1:0),s=(I.keys.d?1:0)-(I.keys.a?1:0);
     if(f||s){const sp=2.4*dt;const dx=(-Math.sin(I.yaw)*f+Math.cos(I.yaw)*s)*sp,dz=(-Math.cos(I.yaw)*f-Math.sin(I.yaw)*s)*sp;I.pos.x+=dx;I.pos.z+=dz}
     // collide (px space)
@@ -653,6 +676,7 @@ function initXP(){
       if(d2<rad*rad){if(d2>1e-6){const d=Math.sqrt(d2);px+=ddx/d*(rad-d);py+=ddy/d*(rad-d)}else{px+=rad}}}
     px=Math.max(3,Math.min(p.w-3,px));py=Math.max(3,Math.min(p.h-3,py));
     I.pos.x=(px-p.w/2)*p.mpp;I.pos.z=(py-p.h/2)*p.mpp;
+    I.lastPos={x:I.pos.x,z:I.pos.z};I.lastLv=I.lv;if(I.dot){I.dot.style.left=(px/p.w*100)+'%';I.dot.style.top=(py/p.h*100)+'%';I.dot.style.transform=`translate(-50%,-50%) rotate(${-I.yaw}rad)`}
     cam.position.set(I.pos.x,I.lv*LS+1.6,I.pos.z);cam.rotation.set(I.pitch,I.yaw,0,'YXZ');pl.position.set(I.pos.x,I.lv*LS+2.3,I.pos.z);
   }
   // chips + sun
