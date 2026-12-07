@@ -4,7 +4,7 @@ Miners Villa хаус хотхоны сайт: загварын scroll hero, и�
 
 Статик сайт. `index.html`-ийг шууд нээнэ эсвэл GitHub Pages дээр байршуулна (Settings → Pages → main / root).
 
-- `index.html`: сайт (Three.js r128-г cdnjs-ээс ачаална)
+- `index.html` (Luxwood Group сайт); `villa/` — Miners Villa 3D сайт (`villa/index.html`) (Three.js r128-г cdnjs-ээс ачаална)
 - `plans.json`: төлөвлөгөөнөөс гаргасан ханын геометр
 - `img/`: рендер (цэвэрлэж, 2048px болгон сайжруулсан), төлөвлөгөө, генплан (`map.jpg` 2D, `map.webp` 3D газрын тэкстур)
 

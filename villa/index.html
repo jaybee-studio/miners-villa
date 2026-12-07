@@ -1,0 +1,758 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miners Villa — Хаус хотхон</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Unbounded:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: пин хийсэн скролл-кинематик (hero → генплан → 3D → дотор → давхар), тансаг харанхуй орчин, champagne акцент */
+:root{
+  --bg:#0d0b0a; --bg2:#171311; --fg:#efe8df; --mut:#a1978b; --line:rgba(239,232,223,.14);
+  --acc:#d9b27c; --glass:rgba(24,20,18,.58);
+  --display:'Unbounded','Manrope',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;overflow-x:hidden}
+img{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,48px)}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:12px 22px;font-weight:600;font-size:13px;border:1px solid var(--line);background:transparent;text-decoration:none;transition:.25s}
+.btn.pri{background:var(--fg);color:#14110f;border-color:var(--fg)}
+.btn:hover{border-color:var(--acc)}
+.btn.pri:hover{background:var(--acc);border-color:var(--acc)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 14px max(20px,env(safe-area-inset-left,0px));background:linear-gradient(#0d0b0acc,#0d0b0a00)}
+.logo{font-family:var(--display);font-size:13px;letter-spacing:.12em;text-decoration:none}
+.logo b{color:var(--acc);font-weight:500}
+nav .links{display:flex;gap:22px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav .links a{text-decoration:none;color:var(--mut);transition:.2s}
+nav .links a:hover{color:var(--fg)}
+@media(max-width:820px){nav .links{display:none}}
+
+/* pinned scenes */
+.pin{position:relative}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+
+/* HERO */
+#hero{height:calc(100vh + var(--hn,10)*70vh)}
+.hbg{position:absolute;inset:0}
+.hbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease, transform 10s linear;transform:scale(1);will-change:opacity,transform}
+.hbg img.on{opacity:1;transform:scale(1.07)}
+.hshade{position:absolute;inset:0;background:linear-gradient(90deg,#0d0b0ad9 0%,#0d0b0a73 34%,#0d0b0a00 64%),linear-gradient(0deg,#0d0b0ab3 0%,#0d0b0a00 34%),linear-gradient(180deg,#0d0b0a8c 0%,#0d0b0a00 18%)}
+.hcopy{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:12vh;max-width:560px;padding-right:20px}
+.hcopy h1{font-size:clamp(30px,5.2vw,68px);margin:14px 0 18px}
+.hcopy p{color:#cfc6ba;max-width:44ch;margin:0 0 26px}
+.hcopy .row{display:flex;gap:10px;flex-wrap:wrap}
+.hpanel{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-46%);width:min(330px,calc(100vw - 40px));background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:18px;padding:20px}
+.hpanel .lab{font-size:10px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
+.hnum{font-family:var(--display);font-size:84px;line-height:1;margin:6px 0 2px;display:flex;align-items:baseline;gap:8px}
+.hnum small{font-size:12px;letter-spacing:.16em;color:var(--acc)}
+.hkind{font-weight:600;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:600;letter-spacing:.04em;transition:.2s}
+.chip.on{background:var(--fg);color:#14110f;border-color:var(--fg)}
+.chip:hover{border-color:var(--acc)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.stats div{background:#1a1613;padding:10px 12px}
+.stats span{display:block;font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.stats b{font-family:var(--display);font-weight:400;font-size:17px;font-variant-numeric:tabular-nums}
+.hprog{position:absolute;left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));bottom:28px;height:2px;background:var(--line)}
+.hprog i{display:block;height:100%;width:0;background:var(--acc)}
+.hint{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:42px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:820px){
+  .hpanel{top:auto;bottom:76px;transform:none;left:max(20px,env(safe-area-inset-left,0px));right:auto;padding:14px}
+  .hnum{font-size:48px}.stats{display:none}.hcopy{bottom:auto;top:84px}.hcopy p{display:none}.hint{display:none}
+  .hbg{bottom:auto;height:62vh}
+  .hshade{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) 36%,#0d0b0a00 58%),linear-gradient(180deg,#0d0b0acc 0%,#0d0b0a00 30%)}
+  .hcopy h1{font-size:clamp(26px,8vw,36px);margin:10px 0 14px}
+}
+.hcopy .btn:not(.pri){background:#0d0b0a73;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hcnt{font-family:var(--display);font-size:11px;letter-spacing:.14em;color:var(--acc);float:right}
+
+/* band */
+.band{padding-block:72px;border-block:1px solid var(--line);background:var(--bg2)}
+.band .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px}
+.band b{font-family:var(--display);font-weight:300;font-size:clamp(30px,4vw,52px);display:block;font-variant-numeric:tabular-nums}
+.band span{font-size:12px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+
+/* sections */
+section.pad{padding-block:110px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.shead p{max-width:46ch;color:var(--mut);margin:12px 0 0}
+
+/* MASTERPLAN */
+.mp{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:18px;align-items:start}
+.legend{display:flex;flex-direction:column;gap:6px}
+.lg{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;text-align:left;transition:.2s}
+.lg i{width:14px;height:14px;border-radius:4px;flex:none}
+.lg span{flex:1;font-weight:600;font-size:13px}
+.lg em{font-style:normal;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.lg.on{border-color:var(--acc);background:#1d1815}
+.mapbox{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#ebebe6;aspect-ratio:1360/1020}
+.mapbox img,.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox circle{transition:.2s;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:#14110fee;color:var(--fg);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;transform:translate(-50%,-140%);opacity:0;transition:opacity .15s;white-space:nowrap;z-index:3}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .in{padding:16px}
+.card h3{font-size:22px;margin:4px 0 8px}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.empty{padding:30px 16px;color:var(--mut)}
+@media(max-width:1020px){.mp{grid-template-columns:1fr}.legend{flex-direction:row;flex-wrap:wrap}.lg{flex:1 1 140px}}
+
+/* 3D */
+#xp{height:100vh;min-height:560px;position:relative;background:#7f8fa3}
+#xp::before{content:'';position:absolute;inset:0 0 auto;height:260px;background:linear-gradient(#0d0b0acc,#0d0b0a00);z-index:1;pointer-events:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#gl:active{cursor:grabbing}
+.xtop{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:84px;z-index:2;max-width:420px;text-shadow:0 1px 20px #0008}
+.xtop h2{font-size:clamp(24px,3.4vw,40px);margin-top:8px}
+.xpill{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:99px;padding:6px;z-index:2;max-width:calc(100vw - 24px);overflow-x:auto}
+.xpill .chip{border-radius:99px;border-color:transparent;padding:7px 12px;white-space:nowrap}
+.xpill .sun{display:flex;align-items:center;gap:8px;padding:0 12px;font-size:11px;color:var(--mut);white-space:nowrap}
+.xpill input[type=range]{width:110px;accent-color:#d9b27c}
+.tag{position:absolute;z-index:2;transform:translate(-50%,-130%);background:#fff;color:#1b1714;border:0;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:700;box-shadow:0 6px 24px #0006;display:none;white-space:nowrap}
+.tag:hover{background:var(--acc)}
+.xpanel{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:84px;width:min(330px,calc(100vw - 32px));z-index:3;background:#f6f2ec;color:#1b1714;border-radius:18px;padding:18px;box-shadow:0 20px 60px #0006;display:none;max-height:calc(100% - 170px);overflow:auto}
+.xpanel.on{display:block}
+.xpanel .x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:20px;color:#1b1714}
+.xpanel h3{font-size:22px}
+.xpanel .tabs{display:flex;gap:6px;margin:12px 0}
+.xpanel .tabs button{border:0;background:#e4ddd3;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;color:#1b1714}
+.xpanel .tabs button.on{background:#1b1714;color:#f6f2ec}
+.xpanel img{width:100%;border-radius:10px;background:#fff}
+.xpanel table{width:100%;font-size:12px;border-collapse:collapse}
+.xpanel td{color:#1b1714;padding:4px 0;border-bottom:1px solid #d9d1c6}
+.xpanel td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.xpanel .btn{width:100%;justify-content:center;margin-top:12px;border-color:#1b1714}
+.xpanel .btn.pri{background:#e4572e;border-color:#e4572e;color:#fff}
+.fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;background:var(--bg2);z-index:4;color:var(--mut)}
+
+#fade{position:absolute;inset:0;background:#0d0b0a;opacity:0;pointer-events:none;transition:opacity .45s;z-index:6}
+#xp.inside .xtop,#xp.inside .xpill,#xp.inside .tag,#xp.inside .xpanel{display:none!important}
+#xp.inside::before{display:none}
+#ihud{position:absolute;inset:0;z-index:4;pointer-events:none;display:none}
+#xp.inside #ihud{display:block}
+#ihud>*{pointer-events:auto}
+.ih-top{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:84px;display:flex;gap:14px;align-items:center}
+.ih-top .chip,.ih-lv .chip{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:99px;padding:8px 14px}
+.ih-top .chip.on,.ih-lv .chip.on{background:var(--fg);color:#14110f}
+.ih-title{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:12px;padding:8px 14px}
+.ih-title b{font-family:var(--display);font-weight:400;font-size:16px}
+.ih-lv{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:84px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
+.ih-card{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:24px;width:min(300px,calc(100vw - 32px));max-height:42%;overflow:auto;background:#f6f2ec;color:#1b1714;border-radius:16px;padding:14px 16px}
+.ih-card .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a6a40;font-weight:700;margin-bottom:6px}
+.ih-card table{width:100%;font-size:12px;border-collapse:collapse}
+.ih-card td{color:#1b1714;padding:3px 0;border-bottom:1px solid #1b171422}.ih-card td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ih-sep{width:1px;background:var(--line);margin:4px 4px}
+.ih-map{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:132px;width:172px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f6f2ec;box-shadow:0 6px 24px #0006;cursor:crosshair}
+.ih-map img{display:block;width:100%;height:100%;object-fit:fill;-webkit-user-drag:none}
+.ih-map i{position:absolute;left:50%;top:50%;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:17px solid #e8572b;filter:drop-shadow(0 1px 2px #0009);pointer-events:none}
+#ihud.orbit .ih-map,#ihud.orbit .dpad{display:none}
+.ih-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:11px;letter-spacing:.12em;color:#fff;text-shadow:0 1px 8px #000a;white-space:nowrap}
+.dpad{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:20px;display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:6px}
+.dpad button{border-radius:12px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:15px;touch-action:none}
+.dpad [data-k=w]{grid-column:2;grid-row:1}.dpad [data-k=a]{grid-column:1;grid-row:2}.dpad [data-k=s]{grid-column:2;grid-row:2}.dpad [data-k=d]{grid-column:3;grid-row:2}
+@media(max-width:700px){.ih-map{top:214px;width:116px}.ih-hint{display:none}.ih-card{bottom:120px;max-height:30%}.ih-top{flex-direction:column;align-items:flex-start;gap:8px}.ih-lv{top:150px}}
+/* INTERIOR */
+#interior{height:420vh}
+.ibg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;will-change:transform}
+.ishade{position:absolute;inset:0;background:linear-gradient(0deg,#0d0b0a99,#0d0b0a00 45%),linear-gradient(180deg,#0d0b0a88,#0d0b0a00 25%)}
+.itypes{position:absolute;top:84px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:99px;padding:5px;z-index:2}
+.itypes .chip{border-radius:99px;border-color:transparent;padding:7px 14px}
+.icard{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:92px;width:min(380px,calc(100vw - 40px));background:#f6f2ece6;color:#1b1714;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;padding:20px 22px;transition:opacity .45s,transform .45s}
+.icard.sw{opacity:0;transform:translateY(14px)}
+.icard .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a6a40;font-weight:700}
+.icard h3{font-size:22px;margin:6px 0 10px;color:#1b1714}
+.icard table{width:100%;font-size:13px;border-collapse:collapse}
+.icard td{color:#1b1714;padding:4px 0;border-bottom:1px solid #1b171422}
+.icard td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.idots{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:10px;z-index:2}
+.idots i{width:7px;height:7px;border-radius:50%;background:#fff6;transition:.3s}
+.idots i.on{background:#fff;transform:scale(1.5)}
+.icnt{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:28px;font-family:var(--display);font-size:13px;letter-spacing:.1em}
+.itoast{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:84px;color:#fff;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 10px #0008}
+
+/* FLOORS */
+.fl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+.isobox{background:#f3f0ea;border-radius:18px;padding:18px;display:grid;place-items:center;min-height:360px}
+.isobox img{max-height:560px;width:auto;max-width:100%;mix-blend-mode:multiply}
+.lvtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+table.rooms{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rooms td{padding:9px 0;border-bottom:1px solid var(--line)}
+.rooms td:last-child{text-align:right;font-family:var(--display);font-size:13px}
+.rooms tr.tot td{border-bottom:0;color:var(--acc);font-weight:600}
+.sheet{margin-top:20px;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:zoom-in;background:#fff}
+.sheet img{width:100%}
+.sheet span{position:absolute;left:10px;bottom:10px;background:#14110fcc;padding:5px 10px;border-radius:99px;font-size:11px}
+@media(max-width:900px){.fl{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+form{display:grid;gap:12px}
+label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:grid;gap:6px}
+input,select{background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:12px 14px;font:inherit}
+.note{font-size:12px;color:var(--mut)}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+footer{padding:28px max(20px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lb{position:fixed;inset:0;background:#000d;z-index:100;display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:#14110f;padding:10px 18px;border-radius:99px;font-weight:600;font-size:13px;z-index:120;opacity:0;pointer-events:none;transition:.3s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hbg img{transition:none}}
+</style>
+</head><body><nav>
+  <a class="logo" href="#top"><b>◆</b> MINERS VILLA</a>
+  <div class="links"><a href="#hero">Загвар</a><a href="#plan">Генплан</a><a href="#xp">3D</a><a href="#interior">Дотор</a><a href="#floors">Давхар</a><a href="#contact">Холбоо</a></div>
+  <a class="btn pri" href="#contact">Үзлэгт бүртгүүлэх</a>
+</nav>
+
+<section id="hero" class="pin"><div class="stick" id="top">
+  <div class="hbg" id="hbg"></div><div class="hshade"></div>
+  <div class="hcopy">
+    <div class="eyebrow">Орхон аймаг · Баянөндөр сум</div>
+    <h1>Уулын хөвөөнд<br>таны гэр</h1>
+    <p>Miners Villa хаус хотхон. Сингл, твин, таун болон мульт хаусын арван загвар, 184.75 – 296.97 м² талбайтай. Доош гүйлгэж загвар бүрийг үзнэ үү.</p>
+    <div class="row"><a class="btn pri" href="#plan">Генплан үзэх</a><a class="btn" href="#xp">3D-ээр нэвтрэх</a></div>
+  </div>
+  <aside class="hpanel" aria-live="polite">
+    <div class="lab">Сонгосон загвар <span class="hcnt" id="hCnt"></span></div>
+    <div class="hnum"><span id="hNum">1</span><small>ЗАГВАР</small></div>
+    <div class="hkind" id="hKind"></div>
+    <div class="chips" id="hChips"></div>
+    <div class="stats"><div><span>Талбай</span><b id="hArea"></b></div><div><span>Түвшин</span><b id="hLv"></b></div></div>
+    <button class="btn pri" id="hGo" style="width:100%;justify-content:center">Давхрын төлөвлөгөө үзэх</button>
+  </aside>
+  <div class="hint">Гүйлгэх ↓</div>
+  <div class="hprog"><i id="hProg"></i></div>
+</div></section>
+
+<div class="band"><div class="wrap">
+  <div><b>10</b><span>Загвар</span></div>
+  <div><b>184.75</b><span>Хамгийн жижиг, м²</span></div>
+  <div><b>296.97</b><span>Хамгийн том, м²</span></div>
+  <div><b>2–3</b><span>Давхар, зоорьтой / зоорьгүй</span></div>
+</div></div>
+
+<section class="pad" id="plan"><div class="wrap">
+  <div class="shead"><div><div class="eyebrow">Барилгуудын схем</div><h2>Генплан дээрээс<br>байшингаа сонгоно</h2></div><p>Өнгө бүр нэг загварыг заана. Цэг дээр дарж загварын мэдээллийг харна уу.</p></div>
+  <div class="mp">
+    <div class="legend" id="legend"></div>
+    <div class="mapbox" id="mapbox"><img src="img/map.jpg" alt="Miners Villa генплан"><svg id="mapsvg" viewBox="0 0 1360 1020"></svg><div class="tip" id="tip"></div></div>
+    <div class="card" id="mpcard"></div>
+  </div>
+</div></section>
+
+<section id="xp">
+  <canvas id="gl"></canvas>
+  <div class="xtop"><div class="eyebrow">3D хотхон</div><h2>Хотхоноор нисч,<br>байшин руу ор</h2></div>
+  <button class="tag" id="xtag">Дотогш орох →</button>
+  <div class="xpanel" id="xpanel"></div>
+  <div class="xpill" id="xpill"></div>
+  <div id="fade"></div><div id="ihud"></div>
+  <div class="fallback" id="xfb">Таны төхөөрөмж дээр 3D (WebGL) ажиллахгүй байна. Генпланаас загваруудыг үзнэ үү.</div>
+</section>
+
+<section id="interior" class="pin"><div class="stick" id="istick">
+  <img class="ibg" id="ibg" alt="Загварын гадна төрх"><div class="ishade"></div>
+  <div class="itypes" id="itypes"></div>
+  <div class="itoast" id="itoast"></div>
+  <div class="icard" id="icard"></div>
+  <div class="idots" id="idots"></div>
+  <div class="icnt" id="icnt"></div>
+</div></section>
+
+<section class="pad" id="floors"><div class="wrap">
+  <div class="shead"><div><div class="eyebrow">Давхрын байгууламж</div><h2>Давхар бүрийн<br>өрөө, талбай</h2></div><div class="chips" id="fChips"></div></div>
+  <div class="fl">
+    <div><div class="isobox"><img id="isoimg" alt="Харагдах байдал"></div><p class="note" style="margin-top:10px">Харагдах байдал (изометр). Зургийг төлөвлөгөөний хуудаснаас авсан.</p></div>
+    <div><div class="lvtabs" id="lvtabs"></div><table class="rooms" id="rooms"></table>
+      <div class="sheet" id="sheet"><img id="sheetimg" alt="Төлөвлөгөөний хуудас"><span>Томруулж харах</span></div></div>
+  </div>
+</div></section>
+
+<section class="pad contact" id="contact"><div class="wrap cgrid">
+  <div><div class="eyebrow">Үзлэг</div><h2>Загвараа сонгоод<br>бидэнтэй уулзаарай</h2><p class="mut" style="max-width:40ch;margin-top:16px">Нэр, утсаа үлдээвэл сонгосон загварын мэдээллийг тайлбарлан хүргэнэ.</p></div>
+  <form id="form">
+    <label for="fn">Нэр<input id="fn" required autocomplete="name"></label>
+    <label for="fp">Утас<input id="fp" required inputmode="tel" autocomplete="tel"></label>
+    <label for="ft">Загвар<select id="ft"></select></label>
+    <button class="btn pri" style="justify-content:center">Бүртгүүлэх</button>
+    <div class="note">Энэ бол демо хуудас: форм серверт холбогдоогүй, мэдээлэл хаана ч илгээгдэхгүй.</div>
+  </form>
+</div></section>
+<footer><span>Орхон аймаг, Баянөндөр сум · Miners Villa төсөл</span><span>Зураг, талбайн мэдээлэл: төслийн танилцуулга</span></footer>
+<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=n=>n.toFixed(2);
+const R=(a,b)=>[a,b];
+const TYPES=[
+ {id:'1',kind:'Синглхаус',area:296.97,color:'#e0595a',img:'t1',levels:[
+  ['Зоорийн давхар',[['Дулаан зогсоол',44.40],['Үүдний өрөө',24.68],['Техникийн өрөө',5.92],['Шатны хонгил',5.05],['Дулааны узелийн өрөө',8.75]]],
+  ['1-р давхар',[['Зочны өрөө, гал тогоо',50.41],['Олон зориулалтын өрөө',26.08],['Коридор',4.52],['АЦ',5.50],['Шатны хонгил',13.80],['Террас',13.17]]],
+  ['2-р давхар',[['Унтлагын өрөө',25.09],['Унтлагын өрөө',14.52],['Мастер унтлагын өрөө',29.46],['Мастер АЦ',8.56],['Тагт',12.00],['АЦ',5.89],['Коридор',2.99],['Шатны хонгил',13.80]]]]},
+ {id:'2A',kind:'Твин хаус',area:199.20,color:'#e8de6e',img:'t2a',levels:[
+  ['Зоорийн давхар',[['Дулааны узелийн өрөө',5.00],['Техникийн өрөө',8.75],['Цахилгаан техникийн өрөө',10.00],['Террас',43.97]]],
+  ['1-р давхар',[['Гонх',3.94],['Дулаан зогсоол',21.00],['Коридор',3.39],['Гал тогоо',8.31],['Зочны өрөө',28.56],['АЦ',5.43],['Агуулах өрөө',3.30],['Шатны хонгил',6.05]]],
+  ['2-р давхар',[['Шатны хонгил',9.35],['Коридор',12.03],['Унтлагын өрөө',16.46],['Унтлагын өрөө',16.28],['Унтлагын өрөө',18.85],['АЦ',7.00],['Тагт',7.70]]]]},
+ {id:'2B',kind:'Хаус',area:247.42,color:'#eab26a',img:'t2b',nop:1,levels:[["Зоорийн давхар", [["Агуулах өрөө", 7.1], ["Коридор", 4.27], ["Зочны өрөө", 45.39], ["Гал тогоо", 6.97], ["АЦ", 3.83], ["Коридор", 4.33], ["Агуулах өрөө", 6.8], ["Техникийн өрөө", 4.93], ["Шатны хонгил", 2.36], ["Террас", 33.1]]], ["1-р давхар", [["Гонх", 4.61], ["Хувцас солих өрөө", 4.06], ["Коридор", 4.78], ["Шатны хонгил", 9.71], ["Дулаан зогсоол", 4.61]]], ["2-р давхар", [["Шатны хонгил", 9.46], ["Коридор", 8.78], ["Унтлагын өрөө", 13.29], ["Унтлагын өрөө", 16.56], ["Мастер хувцасны өрөө", 7.31], ["Мастер унтлагын өрөө", 19.53], ["Мастер АЦ", 5.73], ["Тагт", 7.27], ["Тагт", 5.33], ["АЦ", 3.42]]]]},
+ {id:'3A',kind:'Синглхаус',area:205.76,color:'#c19a5f',img:'t3a',levels:[
+  ['Зоорийн давхар',[['Дулаан зогсоол',32.00],['Техникийн өрөө',15.40],['Дулааны узелийн өрөө',7.69],['Цахилгаан техникийн өрөө',6.45],['Шатны хонгил',2.50]]],
+  ['1-р давхар',[['Гонх',2.29],['Зочны өрөө, гал тогоо',40.87],['Ажлын өрөө',10.57],['АЦ',5.07],['Шатны хонгил',9.77],['Террас',12.61]]],
+  ['2-р давхар',[['Унтлагын өрөө',15.09],['Унтлагын өрөө',18.27],['Унтлагын өрөө',11.80],['Коридор',8.25],['АЦ',5.29],['Шатны хонгил',9.77],['Тагт',3.44]]]]},
+ {id:'3B',kind:'Синглхаус',area:216.79,color:'#6f8fd6',img:'t3b',levels:[
+  ['Зоорийн давхар',[['Дулаан зогсоол',35.20],['Олон зориулалтын өрөө',16.46],['Техникийн өрөө',8.62],['Цахилгаан техникийн өрөө',6.67],['Шатны хонгил',3.45]]],
+  ['1-р давхар',[['Үүдний өрөө',2.76],['Зочны өрөө, гал тогоо',35.20],['Олон зориулалтын өрөө',10.22],['АЦ',5.50],['Коридор',6.73],['Шатны хонгил',10.12],['Террас',13.70]]],
+  ['2-р давхар',[['Унтлагын өрөө',15.62],['Унтлагын өрөө',17.60],['Унтлагын өрөө',12.00],['Коридор',9.55],['АЦ',5.50],['Шатны хонгил',10.12],['Тагт',4.53]]]]},
+ {id:'4A',kind:'Синглхаус',area:184.75,color:'#e69bd0',img:'t4a',levels:[
+  ['1-р давхар',[['Гонх',2.42],['Зочны өрөө, гал тогоо',45.21],['Дулаан зогсоол',23.53],['АЦ',4.07],['Техникийн өрөө',7.64],['Шатны хонгил',5.64],['Террас',22.21]]],
+  ['2-р давхар',[['Унтлагын өрөө',17.56],['Унтлагын өрөө',16.87],['Унтлагын өрөө',17.59],['Коридор',10.85],['Ажлын өрөө',10.85],['АЦ',5.96],['Шатны хонгил',8.83],['Тагт',3.55]]]]},
+ {id:'4B',kind:'Хаус',area:281.36,color:'#8fd24a',img:'t4b',nop:1,levels:[["Зоорийн давхар", [["Хонгил", 7.56], ["Агуулах", 16.74], ["Олон зориулалтын өрөө", 49.5], ["Техникийн өрөө", 8.8], ["Цахилгааны өрөө", 6.32], ["Шатны хонгил", 2.87]]], ["1-р давхар", [["Гонх", 3.5], ["Зочны өрөө, гал тогоо", 45.1], ["Дулаан зогсоол", 28.09], ["АЦ", 5.52], ["Шатны хонгил", 9.2], ["Террас", 15.97]]], ["2-р давхар", [["Унтлагын өрөө", 18.26], ["Унтлагын өрөө", 17.27], ["Унтлагын өрөө", 29.67], ["Коридор", 8.99], ["АЦ", 5.52], ["Шатны хонгил", 9.2], ["Хувцасны өрөө", 3.21], ["Тагт", 2.57], ["Тагт", 1.6]]]]},
+ {id:'5A',kind:'Таун хаус',area:212.73,color:'#a9b3e6',img:'t5a',nop:1,levels:[["Зоорийн давхар", [["Техникийн өрөө", 17.83], ["Техникийн өрөө", 9.93], ["Шатны хонгил", 10.47]]], ["1-р давхар", [["Дулаан зогсоол", 20.45], ["Коридор", 5.07], ["АЦ", 6.1], ["Шатны хонгил", 8.4], ["Террас", 48.86], ["Зочны өрөө, гал тогоо", 41.99]]], ["2-р давхар", [["Унтлагын өрөө", 17.2], ["Унтлагын өрөө", 16.01], ["Мастер унтлагын өрөө", 18.3], ["Мастер АЦ", 3.86], ["АЦ", 3.57], ["Шатны хонгил", 8.05], ["Коридор", 8.89], ["Тагт", 8.5]]]]},
+ {id:'5B',kind:'Таун хаус',area:266.09,color:'#86d6ae',img:'t5b',nop:1,levels:[["Зоорийн давхар", [["Үүдний хэсэг", 23.11], ["Гонх", 4.01], ["Дулаан зогсоол", 42.8], ["Техникийн өрөө", 5.99], ["Цахилгаан техникийн өрөө", 2.7], ["Шатны хонгил", 6.13], ["Террас", 22.43]]], ["1-р давхар", [["Олон зориулалттай өрөө", 23.36], ["АЦ", 6.89], ["Шатны хонгил", 8.59], ["Террас", 58.9], ["Зочны өрөө, гал тогоо", 40.22], ["Тагт", 3.91]]], ["2-р давхар", [["Унтлагын өрөө", 12.66], ["Унтлагын өрөө", 18.36], ["Мастер унтлагын өрөө", 18.93], ["Мастер АЦ", 5.13], ["АЦ", 3.94], ["Шатны хонгил", 8.62], ["Коридор", 9.3], ["Тагт", 3.91]]]]},
+ {id:'6',kind:'Мульт хаус',area:null,color:'#4fb3bf',img:'t6',nop:1,sheets:["t6_A", "t6_B", "t6_C", "t6_C", "t6_D", "t6_D", "t6_E", "t6_F", "t6_G", "t6_G", "t6_H", "t6_H", "t6_I", "t6_I", "t6_J", "t6_K", "t6_L"],levels:[["A айл · 126 м²", [["Гонх", 4.2], ["Зочны өрөө, гал тогоо", 43.73], ["Коридор", 7.3], ["Ариун цэврийн өрөө", 5.41], ["Унтлагын өрөө", 19.53], ["Мастер унтлагын өрөө", 22.77], ["Мастер АЦ", 7.22], ["Террас", 47.5], ["Тагт", 5.33]]], ["B айл · 125.21 м²", [["Гонх", 5.1], ["Коридор", 5.92], ["АЦ", 4.84], ["Зочны өрөө, гал тогоо", 42.46], ["Унтлагын өрөө", 17.49], ["Мастер унтлагын өрөө", 25.88], ["Мастер АЦ", 7.94], ["Террас", 47.1], ["Тагт", 4.86]]], ["C айл · 1-р давхар", [["Гонх", 4.21], ["АЦ", 6.6], ["Шатны хонгил", 11.06], ["Зочны өрөө, гал тогоо", 44.49], ["Унтлагын өрөө", 23.53], ["Унтлагын өрөө", 20.29], ["Тагт", 5.9]]], ["C айл · 2-р давхар", [["Шатны хонгил", 12.44], ["Унтлагын өрөө", 20.29], ["Мастер унтлагын өрөө", 23.5], ["Мастер АЦ", 6.6], ["Террас", 58.33]]], ["D айл · 1-р давхар", [["Гонх", 5.12], ["АЦ", 4.72], ["Шатны хонгил", 13.24], ["Зочны өрөө, гал тогоо", 43.09], ["Унтлагын өрөө", 17.72], ["Унтлагын өрөө", 25.51], ["Тагт", 4.86]]], ["D айл · 2-р давхар", [["Шатны хонгил", 12.66], ["Унтлагын өрөө", 19.33], ["Мастер унтлагын өрөө", 24.09], ["Мастер АЦ", 6.36], ["Террас", 54.44]]], ["E айл · 116.46 м²", [["Гонх", 4.62], ["Коридор", 6.71], ["АЦ", 4.96], ["Зочны өрөө, гал тогоо", 39.08], ["Унтлагын өрөө", 16.25], ["Мастер унтлагын өрөө", 16.2], ["Мастер хувцасны өрөө", 5.08], ["Мастер АЦ", 6.13], ["Террас", 52.3], ["Тагт", 5.8]]], ["F айл · 136.42 м²", [["Гонх", 4.95], ["Коридор", 7.0], ["Ариун цэврийн өрөө", 5.56], ["Туслах гал тогоо", 6.41], ["Зочны өрөө, гал тогоо", 49.49], ["Унтлагын өрөө", 16.18], ["Мастер унтлагын өрөө", 14.57], ["Мастер хувцасны өрөө", 6.85], ["Мастер АЦ", 8.38], ["Террас", 51.9], ["Тагт", 4.86]]], ["G айл · 1-р давхар", [["Гонх", 4.44], ["Шатны хонгил", 10.28], ["АЦ", 5.02], ["Зочны өрөө, гал тогоо", 49.7], ["Унтлагын өрөө", 13.13], ["Унтлагын өрөө", 17.73], ["Тагт", 5.8]]], ["G айл · 2-р давхар", [["Шатны хонгил", 10.28], ["Мастер АЦ", 7.75], ["Мастер унтлагын өрөө", 23.95], ["Унтлагын өрөө", 13.44], ["Тагт", 5.8], ["Террас", 63.97]]], ["H айл · 1-р давхар", [["Гонх", 4.73], ["Шатны хонгил", 11.09], ["Зочны өрөө, гал тогоо", 40.81], ["АЦ", 3.19], ["Мастер унтлагын өрөө", 23.32], ["Мастер АЦ", 6.28], ["Унтлагын өрөө", 12.8], ["Унтлагын өрөө", 17.01], ["Тагт", 4.86]]], ["H айл · 2-р давхар", [["Шатны хонгил", 12.45], ["Мастер унтлагын өрөө", 23.96], ["Унтлагын өрөө", 13.03], ["Мастер АЦ", 7.6], ["Тагт", 4.86], ["Террас", 64.4]]], ["I айл · 1-р давхар", [["Гонх", 5.18], ["Шатны хонгил", 15.06], ["Ариун цэврийн өрөө", 8.49], ["Зочны өрөө, гал тогоо", 52.25], ["Унтлагын өрөө", 12.79], ["Унтлагын өрөө", 16.89], ["Тагт", 4.86]]], ["I айл · 2-р давхар", [["Шатны хонгил", 12.45], ["Мастер АЦ", 7.6], ["Мастер унтлагын өрөө", 23.96], ["Ажлын өрөө", 13.03], ["Тагт", 4.86], ["Террас", 63.43]]], ["J айл · 126.32 м²", [["Гонх", 5.42], ["Зочны өрөө, гал тогоо", 42.56], ["Коридор", 7.53], ["Ариун цэврийн өрөө", 8.45], ["Унтлагын өрөө", 16.28], ["Мастер унтлагын өрөө", 14.18], ["Мастер хувцасны өрөө", 6.68], ["Мастер АЦ", 8.33], ["Тагт", 4.86], ["Террас", 51.43]]], ["K айл · 100.77 м²", [["Гонх", 4.62], ["Коридор", 6.71], ["АЦ", 4.96], ["Зочны өрөө, гал тогоо", 39.08], ["Унтлагын өрөө", 16.25], ["Мастер унтлагын өрөө", 16.2], ["Мастер хувцасны өрөө", 5.08], ["Мастер АЦ", 6.13], ["Тагт", 5.8]]], ["L айл · 120.85 м²", [["Гонх", 4.95], ["Коридор", 7.0], ["АЦ", 5.56], ["Туслах гал тогоо", 6.41], ["Зочны өрөө, гал тогоо", 49.49], ["Унтлагын өрөө", 16.18], ["Мастер унтлагын өрөө", 14.57], ["Мастер хувцасны өрөө", 6.85], ["Мастер АЦ", 8.38], ["Тагт", 4.86]]]]}
+];
+const BY=Object.fromEntries(TYPES.map(t=>[t.id,t]));
+const FULL=TYPES.filter(t=>t.img);
+const HERO=['1','2A','2B','3A','3B','4A','4B','5A','5B','6'];
+const FOCUS={'1':'38%','2A':'58%','2B':'48%','3A':'56%','3B':'46%','4A':'52%','4B':'58%','5A':'50%','5B':'52%','6':'60%'};
+let sel='1';
+const lbl=t=>t.id+' загвар';
+const areaTxt=t=>t.area?fmt(t.area)+' м²':'—';
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function lightbox(src){$('#lbimg').src=src;$('#lb').classList.add('on')}
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+function goto(id){$(id).scrollIntoView({behavior:'smooth'})}
+
+/* ---------- HERO ---------- */
+const hbg=$('#hbg');
+document.documentElement.style.setProperty('--hn',HERO.length);
+HERO.forEach((id,i)=>{const im=new Image();im.decoding='async';if(!i)im.fetchPriority='high';im.src='img/'+BY[id].img+'_render.jpg';im.alt=lbl(BY[id])+' - гадна төрх';im.style.objectPosition=(FOCUS[id]||'50%')+' 45%';if(!i)im.className='on';hbg.appendChild(im)});
+$('#hChips').innerHTML=HERO.map(id=>`<button class="chip" data-id="${id}">${id}</button>`).join('');
+let heroIdx=-1;
+function setHero(i){
+  if(i===heroIdx)return;heroIdx=i;const t=BY[HERO[i]];
+  $$('#hbg img').forEach((im,k)=>im.classList.toggle('on',k===i));
+  $('#hNum').textContent=t.id;$('#hKind').textContent=t.kind;$('#hArea').textContent=t.id==='6'?'101–136 м²/айл':areaTxt(t);$('#hLv').textContent=t.id==='6'?'3 давхар':t.levels.length+' давхар/зоорь';$('#hCnt').textContent=String(i+1).padStart(2,'0')+' / '+String(HERO.length).padStart(2,'0');
+  $$('#hChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===t.id));
+}
+$('#hChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const i=HERO.indexOf(c.dataset.id);const h=$('#hero');const span=h.offsetHeight-innerHeight;window.scrollTo({top:h.offsetTop+span*(i+.5)/HERO.length,behavior:'smooth'})};
+$('#hGo').onclick=()=>{selectType(HERO[heroIdx]);goto('#floors')};
+
+/* ---------- MASTERPLAN ---------- */
+const HOUSES=[{"t":"1","x":0.3176,"y":0.0432},{"t":"1","x":0.3494,"y":0.0548},{"t":"1","x":0.381,"y":0.0665},{"t":"1","x":0.4125,"y":0.0784},{"t":"1","x":0.4443,"y":0.0907},{"t":"1","x":0.4758,"y":0.1037},{"t":"1","x":0.5075,"y":0.1172},{"t":"1","x":0.539,"y":0.1297},{"t":"1","x":0.3082,"y":0.1343},{"t":"1","x":0.3398,"y":0.1403},{"t":"1","x":0.5707,"y":0.1424},{"t":"1","x":0.2652,"y":0.1421},{"t":"1","x":0.3714,"y":0.1523},{"t":"1","x":0.6022,"y":0.1543},{"t":"1","x":0.2348,"y":0.1554},{"t":"1","x":0.4029,"y":0.1643},{"t":"1","x":0.6339,"y":0.1667},{"t":"1","x":0.2041,"y":0.1682},{"t":"1","x":0.4346,"y":0.1762},{"t":"1","x":0.6656,"y":0.1775},{"t":"1","x":0.1736,"y":0.181},{"t":"1","x":0.4661,"y":0.1888},{"t":"1","x":0.6974,"y":0.1905},{"t":"1","x":0.4979,"y":0.2014},{"t":"1","x":0.729,"y":0.2024},{"t":"1","x":0.7608,"y":0.2139},{"t":"1","x":0.3153,"y":0.2186},{"t":"1","x":0.7922,"y":0.2261},{"t":"1","x":0.5645,"y":0.2278},{"t":"1","x":0.3465,"y":0.2307},{"t":"1","x":0.2676,"y":0.2309},{"t":"1","x":0.824,"y":0.2381},{"t":"1","x":0.5958,"y":0.24},{"t":"1","x":0.3785,"y":0.2425},{"t":"1","x":0.2366,"y":0.2446},{"t":"1","x":0.8557,"y":0.2504},{"t":"1","x":0.6276,"y":0.2524},{"t":"1","x":0.4098,"y":0.2543},{"t":"1","x":0.2064,"y":0.2572},{"t":"1","x":0.6593,"y":0.2639},{"t":"1","x":0.8871,"y":0.2629},{"t":"1","x":0.4417,"y":0.2663},{"t":"1","x":0.1756,"y":0.27},{"t":"1","x":0.919,"y":0.2761},{"t":"1","x":0.4726,"y":0.2791},{"t":"1","x":0.7046,"y":0.2786},{"t":"1","x":0.7363,"y":0.2902},{"t":"1","x":0.7675,"y":0.302},{"t":"1","x":0.7995,"y":0.3136},{"t":"1","x":0.831,"y":0.3257},{"t":"1","x":0.8625,"y":0.3377},{"t":"1","x":0.8943,"y":0.3508},{"t":"2A","x":0.3151,"y":0.0926},{"t":"2A","x":0.3466,"y":0.1037},{"t":"2A","x":0.3786,"y":0.1162},{"t":"2A","x":0.4102,"y":0.1286},{"t":"2A","x":0.4416,"y":0.1412},{"t":"2A","x":0.6028,"y":0.2047},{"t":"2A","x":0.6348,"y":0.2162},{"t":"2A","x":0.7436,"y":0.2561},{"t":"2A","x":0.775,"y":0.2679},{"t":"2A","x":0.8069,"y":0.2799},{"t":"2A","x":0.8386,"y":0.293},{"t":"4B","x":0.5336,"y":0.2614},{"t":"4B","x":0.3206,"y":0.2669},{"t":"4B","x":0.5564,"y":0.2697},{"t":"4B","x":0.2779,"y":0.274},{"t":"4B","x":0.3434,"y":0.2738},{"t":"4B","x":0.5792,"y":0.2781},{"t":"4B","x":0.2559,"y":0.2831},{"t":"4B","x":0.3658,"y":0.2824},{"t":"4B","x":0.6019,"y":0.2862},{"t":"4B","x":0.3883,"y":0.2909},{"t":"4B","x":0.2338,"y":0.2923},{"t":"4B","x":0.6241,"y":0.2957},{"t":"4B","x":0.4107,"y":0.3001},{"t":"4B","x":0.2123,"y":0.3025},{"t":"4B","x":0.6469,"y":0.3032},{"t":"4B","x":0.4334,"y":0.3086},{"t":"4B","x":0.456,"y":0.3173},{"t":"4B","x":0.6829,"y":0.3157},{"t":"4B","x":0.7055,"y":0.3228},{"t":"4B","x":0.728,"y":0.3313},{"t":"4B","x":0.7506,"y":0.3401},{"t":"4B","x":0.7732,"y":0.3489},{"t":"4B","x":0.7956,"y":0.3581},{"t":"4B","x":0.3637,"y":0.3665},{"t":"4B","x":0.8186,"y":0.3662},{"t":"4B","x":0.2644,"y":0.3681},{"t":"4B","x":0.3863,"y":0.3749},{"t":"4B","x":0.8413,"y":0.3748},{"t":"4B","x":0.4091,"y":0.3818},{"t":"4B","x":0.8636,"y":0.383},{"t":"4B","x":0.4312,"y":0.3915},{"t":"4B","x":0.8862,"y":0.3927},{"t":"4B","x":0.4849,"y":0.4114},{"t":"4B","x":0.5077,"y":0.4194},{"t":"4B","x":0.5302,"y":0.4274},{"t":"4B","x":0.5526,"y":0.4368},{"t":"4B","x":0.5751,"y":0.4454},{"t":"4B","x":0.5975,"y":0.4529},{"t":"6","x":0.3683,"y":0.4684,"r":[134,68,-15]},{"t":"6","x":0.2351,"y":0.4846,"r":[197,68,-18]},{"t":"6","x":0.3551,"y":0.5487,"r":[101,65,-14]},{"t":"6","x":0.2332,"y":0.5711,"r":[196,66,-18]},{"t":"6","x":0.3417,"y":0.6253,"r":[68,67,-18]},{"t":"6","x":0.2512,"y":0.6496,"r":[134,65,-18]},{"t":"6","x":0.4646,"y":0.6694,"r":[197,68,-15]},{"t":"6","x":0.4266,"y":0.7388,"r":[134,68,-14]},{"t":"3B","x":0.5257,"y":0.2914},{"t":"3B","x":0.5483,"y":0.2994},{"t":"3B","x":0.2906,"y":0.3051},{"t":"3B","x":0.3348,"y":0.3047},{"t":"3B","x":0.5708,"y":0.3101},{"t":"3B","x":0.2681,"y":0.3133},{"t":"3B","x":0.3571,"y":0.3126},{"t":"3B","x":0.594,"y":0.3178},{"t":"3B","x":0.2469,"y":0.3237},{"t":"3B","x":0.6167,"y":0.3262},{"t":"3B","x":0.3796,"y":0.3235},{"t":"3B","x":0.4016,"y":0.3313},{"t":"3B","x":0.2248,"y":0.3337},{"t":"3B","x":0.6384,"y":0.3342},{"t":"3B","x":0.4238,"y":0.3363},{"t":"3B","x":0.203,"y":0.3422},{"t":"3B","x":0.6746,"y":0.3463},{"t":"3B","x":0.1807,"y":0.3506},{"t":"3B","x":0.4476,"y":0.3497},{"t":"3B","x":0.6974,"y":0.3518},{"t":"3B","x":0.7208,"y":0.3629},{"t":"3B","x":0.7431,"y":0.3717},{"t":"3B","x":0.7647,"y":0.3794},{"t":"3B","x":0.2992,"y":0.3888},{"t":"3B","x":0.7875,"y":0.3879},{"t":"3B","x":0.3328,"y":0.3898},{"t":"3B","x":0.81,"y":0.3966},{"t":"3B","x":0.3554,"y":0.3985},{"t":"3B","x":0.2775,"y":0.3976},{"t":"3B","x":0.3785,"y":0.4062},{"t":"3B","x":0.2562,"y":0.4067},{"t":"3B","x":0.8329,"y":0.4058},{"t":"3B","x":0.4008,"y":0.4129},{"t":"3B","x":0.8557,"y":0.4137},{"t":"3B","x":0.2338,"y":0.4164},{"t":"3B","x":0.4232,"y":0.4223},{"t":"3B","x":0.2121,"y":0.4249},{"t":"3B","x":0.1905,"y":0.4349},{"t":"3B","x":0.4768,"y":0.4436},{"t":"3B","x":0.168,"y":0.444},{"t":"3B","x":0.4993,"y":0.4513},{"t":"3B","x":0.5215,"y":0.4603},{"t":"3B","x":0.5441,"y":0.4683},{"t":"3B","x":0.5669,"y":0.4767},{"t":"3B","x":0.5895,"y":0.4834},{"t":"3B","x":0.4546,"y":0.4876},{"t":"5B","x":0.4827,"y":0.5296,"r":[119,27,-15]},{"t":"5B","x":0.5747,"y":0.5629,"r":[120,27,-16]},{"t":"5B","x":0.4578,"y":0.604,"r":[120,27,-16]},{"t":"5B","x":0.5499,"y":0.6372,"r":[120,27,-15]},{"t":"4A","x":0.5085,"y":0.3359},{"t":"4A","x":0.5312,"y":0.3452},{"t":"4A","x":0.5535,"y":0.3545},{"t":"4A","x":0.5762,"y":0.3629},{"t":"4A","x":0.5988,"y":0.3702},{"t":"4A","x":0.6213,"y":0.3787},{"t":"4A","x":0.6572,"y":0.3909},{"t":"4A","x":0.6805,"y":0.398},{"t":"4A","x":0.7024,"y":0.4067},{"t":"4A","x":0.7257,"y":0.4155},{"t":"4A","x":0.7478,"y":0.4243},{"t":"4A","x":0.77,"y":0.4331},{"t":"4A","x":0.7928,"y":0.4414},{"t":"4A","x":0.8157,"y":0.4525},{"t":"4A","x":0.6328,"y":0.4646},{"t":"4A","x":0.6555,"y":0.4737},{"t":"4A","x":0.6784,"y":0.4818},{"t":"4A","x":0.7004,"y":0.4908},{"t":"4A","x":0.7236,"y":0.4993},{"t":"4A","x":0.7456,"y":0.5089},{"t":"2B","x":0.2766,"y":0.0918},{"t":"2B","x":0.2434,"y":0.1025},{"t":"2B","x":0.2126,"y":0.115},{"t":"2B","x":0.182,"y":0.1281},{"t":"2B","x":0.4746,"y":0.1531},{"t":"2B","x":0.5059,"y":0.1661},{"t":"2B","x":0.5377,"y":0.1793},{"t":"2B","x":0.3228,"y":0.185},{"t":"2B","x":0.2839,"y":0.1866},{"t":"2B","x":0.3544,"y":0.1964},{"t":"2B","x":0.2533,"y":0.1996},{"t":"2B","x":0.386,"y":0.2084},{"t":"2B","x":0.2222,"y":0.2131},{"t":"2B","x":0.4177,"y":0.2206},{"t":"2B","x":0.1916,"y":0.2257},{"t":"2B","x":0.6677,"y":0.2278},{"t":"2B","x":0.4494,"y":0.2332},{"t":"2B","x":0.7124,"y":0.245},{"t":"2B","x":0.4808,"y":0.2454},{"t":"2B","x":0.8706,"y":0.3058},{"t":"2B","x":0.1861,"y":0.3157},{"t":"2B","x":0.1566,"y":0.3306},{"t":"2B","x":0.2936,"y":0.3563},{"t":"2B","x":0.3357,"y":0.3586},{"t":"3A","x":0.5024,"y":0.369},{"t":"3A","x":0.5248,"y":0.3779},{"t":"2B","x":0.2386,"y":0.382},{"t":"3A","x":0.5474,"y":0.3861},{"t":"2B","x":0.2102,"y":0.3941},{"t":"3A","x":0.5701,"y":0.3944},{"t":"3A","x":0.5926,"y":0.4022},{"t":"2B","x":0.1769,"y":0.4079},{"t":"3A","x":0.6151,"y":0.4101},{"t":"3A","x":0.6513,"y":0.423},{"t":"3A","x":0.6741,"y":0.4308},{"t":"3A","x":0.6967,"y":0.4387},{"t":"3A","x":0.7192,"y":0.4471},{"t":"3A","x":0.742,"y":0.4552},{"t":"3A","x":0.7642,"y":0.464},{"t":"3A","x":0.7869,"y":0.4723},{"t":"3A","x":0.6269,"y":0.4975},{"t":"3A","x":0.6494,"y":0.5055},{"t":"3A","x":0.6721,"y":0.5139},{"t":"3A","x":0.6944,"y":0.5229},{"t":"3A","x":0.7173,"y":0.5312},{"t":"5A","x":0.4921,"y":0.5032,"r":[120,27,-13]},{"t":"5A","x":0.5838,"y":0.5311,"r":[120,27,-13]},{"t":"5A","x":0.6532,"y":0.5621,"r":[63,27,-13]},{"t":"5A","x":0.4669,"y":0.5768,"r":[120,27,-13]},{"t":"5A","x":0.5588,"y":0.6095,"r":[120,27,-13]}];
+const counts={};HOUSES.forEach(h=>counts[h.t]=(counts[h.t]||0)+1);
+const lg=$('#legend');
+lg.innerHTML=TYPES.map(t=>`<button class="lg" data-id="${t.id}"><i style="background:${t.color}"></i><span>${t.id} загвар</span><em>${t.area?fmt(t.area)+' м²':'блок'}</em></button>`).join('');
+const svg=$('#mapsvg'),tip=$('#tip');
+svg.innerHTML=HOUSES.filter(h=>h.t!=='6').map((h,i)=>`<circle data-t="${h.t}" cx="${(h.x*1360).toFixed(1)}" cy="${(h.y*1020).toFixed(1)}" r="9" fill="${BY[h.t].color}" stroke="#14110f" stroke-opacity=".55" stroke-width="2" fill-opacity=".0" />`).join('')
+ + HOUSES.filter(h=>h.t==='6').map(h=>`<circle data-t="6" cx="${(h.x*1360).toFixed(1)}" cy="${(h.y*1020).toFixed(1)}" r="16" fill="${BY['6'].color}" stroke="#14110f" stroke-opacity=".55" stroke-width="2" fill-opacity="0"/>`).join('');
+function paintMap(){
+  $$('#mapsvg circle').forEach(c=>{const on=c.dataset.t===sel;c.setAttribute('fill-opacity',on?.9:0);c.setAttribute('stroke-opacity',on?.9:0);c.setAttribute('r',c.dataset.t==='6'?16:(on?11:9))});
+}
+svg.addEventListener('pointermove',e=>{const c=e.target.closest('circle');if(!c){tip.style.opacity=0;return}
+  const b=$('#mapbox').getBoundingClientRect();tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';
+  const t=BY[c.dataset.t];tip.textContent=lbl(t)+' · '+areaTxt(t);tip.style.opacity=1});
+svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
+svg.addEventListener('click',e=>{const c=e.target.closest('circle');if(c)selectType(c.dataset.t)});
+lg.onclick=e=>{const b=e.target.closest('.lg');if(b)selectType(b.dataset.id)};
+function mpCard(){
+  const t=BY[sel];const has=!!t.img;
+  $('#mpcard').innerHTML=(has?`<img src="img/${t.img}_render.jpg" alt="${lbl(t)}">`:'')+`<div class="in"><div class="eyebrow">${t.kind}</div><h3>${lbl(t)}</h3><div class="mut">Нийт талбай: <b style="color:var(--fg)">${areaTxt(t)}</b> · Генплан дээр ${counts[t.id]||0} цэг тодорлоо</div>`+
+   (has?`<div class="acts"><button class="btn pri" id="c1">Дотор нь үзэх</button><button class="btn" id="c2">Давхрын төлөвлөгөө</button></div>`:`<p class="mut" style="margin:12px 0 0">Энэ загварын зураг, төлөвлөгөө танилцуулгын энэ хэсэгт ороогүй байна.</p>`)+`</div>`;
+  if(has){$('#c1').onclick=()=>goto('#interior');$('#c2').onclick=()=>goto('#floors')}
+}
+
+/* ---------- SELECT ---------- */
+function selectType(id){
+  sel=id;$$('.lg').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  paintMap();mpCard();xpSync&&xpSync();
+  if(BY[id].img){buildInterior(true);buildFloors()}
+  $('#ft').value=id;
+}
+
+
+const FURN={
+'t1-0':[['car',123,47,35,81],['car',170,47,35,81],['tank',52,8,20,14],['stair',10,28,92,22,'e'],['wc',5,55,10,12],['sink',52,56,12,12],['bed',8,100,52,40,'w']],
+'t1-1':[['stair',8,25,70,24,'e'],['wc',120,10,10,12],['sink',138,10,16,8],['sofa',149,95,17,48,'e'],['table',128,110,17,20],['table',186,102,14,38],['counter',157,8,63,12],['island',179,38,38,16],['desk',14,88,18,18],['sofa',89,107,15,22,'e']],
+'t1-2':[['stair',8,12,66,18,'e'],['bed',28,52,34,45,'n'],['bed',138,80,42,45,'e'],['bed',25,115,45,40,'n'],['wardrobe',118,70,9,55],['wc',112,8,10,10],['tub',118,28,18,14],['wc',160,10,10,10],['sink',178,10,18,8]],
+'t2a-0':[['table',60,100,22,14]],
+'t2a-1':[['car',22,28,38,75],['table',70,103,20,35],['sofa',118,102,18,52,'w'],['table',143,115,14,10],['counter',15,122,48,9],['wc',105,45,10,10],['sink',110,20,10,8],['stair',128,20,18,60,'s']],
+'t2a-2':[['bed',8,24,48,42,'n'],['bed',20,115,42,42,'n'],['desk',8,93,14,20],['bed',117,128,40,28,'e'],['wc',106,38,10,10],['sink',108,60,12,8],['stair',148,20,22,60,'s']],
+'t3a-0':[['car',27,70,40,95],['tank',150,110,18,18],['stair',95,10,78,24,'e']],
+'t3a-1':[['counter',14,8,80,11],['island',9,50,45,12],['table',14,80,37,15],['sofa',69,110,18,60,'e'],['table',38,133,19,20],['stair',100,8,78,35,'e'],['wc',130,68,9,10],['tub',157,62,18,32],['desk',147,138,28,14]],
+'t3a-2':[['bed',6,10,45,42,'n'],['bed',8,115,48,50,'w'],['wardrobe',5,80,50,14],['bed',123,135,47,35,'e'],['wardrobe',115,105,55,10],['wc',118,68,9,10],['sink',122,85,12,8],['tub',155,62,14,26],['stair',95,10,72,45,'e']],
+'t4a-0':[['counter',22,53,75,13],['counter',82,77,16,30],['island',21,85,36,18],['table',28,147,40,21],['sofa',82,190,18,63,'e'],['table',48,208,19,26],['car',158,25,38,100],['wc',168,185,10,12],['sink',140,193,10,8],['stair',142,215,78,42,'e'],['wardrobe',102,55,12,50]],
+'t4a-1':[['bed',12,58,50,32,'n'],['desk',11,98,20,15],['wardrobe',11,127,46,22],['wardrobe',14,162,83,11],['bed',34,203,57,44,'e'],['bed',141,30,56,60,'n'],['wardrobe',157,147,53,13],['desk',161,100,33,15],['wc',175,190,9,10],['tub',180,168,30,28],['stair',129,217,70,40,'w']]
+};
+[0,1,2].forEach(i=>FURN['t3b-'+i]=FURN['t3a-'+i]);
+
+/* ---------- 3D ---------- */
+let xpSync=null;
+function initXP(){
+  const cv=$('#gl');let renderer;let mode='city';
+  try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});}catch(e){$('#xfb').style.display='grid';return}
+  const box=$('#xp');
+  const fb=(m)=>{const f=$('#xfb');f.style.display='grid';f.textContent=m};
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();fb('3D дэлгэц түр тасарлаа (төхөөрөмжийн санах ой дүүрсэн байж магадгүй). Хуудсыг дахин ачаална уу.')});
+  cv.addEventListener('webglcontextrestored',()=>{$('#xfb').style.display='none'});
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.2:1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(42,1,.5,1600);
+  const hemi=new THREE.HemisphereLight(0xcfe3ff,0x8a7c68,.55);scene.add(hemi);
+  const sun=new THREE.DirectionalLight(0xfff0d8,1.0);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth<800?1024:2048,innerWidth<800?1024:2048);
+  const sc=sun.shadow.camera;sc.left=-85;sc.right=85;sc.top=70;sc.bottom=-70;sc.near=1;sc.far=400;sun.shadow.bias=-.0006;scene.add(sun);scene.add(sun.target);
+  const W=136,D=102,S=W/1360;
+  const tex=new THREE.TextureLoader().load('img/map.webp');tex.anisotropy=8;tex.encoding=THREE.sRGBEncoding;
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({map:tex,color:0xd8d5ce,roughness:1,transparent:true}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;ground.position.y=.02;scene.add(ground);
+  const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d');gx.fillStyle='#8c9a63';gx.fillRect(0,0,256,256);
+  for(let i=0;i<2600;i++){const a=Math.random();gx.fillStyle=a<.5?'rgba(104,122,70,.35)':a<.8?'rgba(170,170,110,.28)':'rgba(70,92,56,.3)';gx.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*3,1+Math.random()*3)}
+  const gtex=new THREE.CanvasTexture(gc);gtex.wrapS=gtex.wrapT=THREE.RepeatWrapping;gtex.repeat.set(90,90);gtex.anisotropy=4;gtex.encoding=THREE.sRGBEncoding;
+  const outer=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({map:gtex,roughness:1}));outer.rotation.x=-Math.PI/2;outer.position.y=-.05;outer.receiveShadow=true;scene.add(outer);
+  // hills + trees around
+  const hm=new THREE.MeshStandardMaterial({color:0x6c7a58,roughness:1,flatShading:true});
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.2,r=135+Math.random()*60;const h=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),hm);h.scale.set(28+Math.random()*22,7+Math.random()*10,24+Math.random()*16);h.position.set(Math.cos(a)*r*1.1,-2,Math.sin(a)*r*.9);h.castShadow=false;scene.add(h)}
+  const tg=new THREE.ConeGeometry(1.3,4.2,6),tm=new THREE.MeshStandardMaterial({color:0x4d6a45,roughness:1,flatShading:true});
+  const trees=new THREE.InstancedMesh(tg,tm,420);const m4=new THREE.Matrix4();let n=0;
+  while(n<420){const x=(Math.random()-.5)*340,z=(Math.random()-.5)*300;if(Math.abs(x)<76&&Math.abs(z)<58)continue;const s=.7+Math.random()*1.2;m4.compose(new THREE.Vector3(x,2*s,z),new THREE.Quaternion(),new THREE.Vector3(s,s,s));trees.setMatrixAt(n++,m4)}
+  trees.castShadow=true;scene.add(trees);
+
+  // sky dome, mountains, clouds, round trees
+  const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new THREE.Color(0x4f86c6)},bot:{value:new THREE.Color(0xcfe0f0)}},
+    vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'uniform vec3 top;uniform vec3 bot;varying vec3 vP;void main(){float h=normalize(vP).y;gl_FragColor=vec4(mix(bot,top,smoothstep(.0,.55,h)),1.);}'});
+  const skyDome=new THREE.Mesh(new THREE.SphereGeometry(800,24,16),skyMat);scene.add(skyDome);
+  const mtM=new THREE.MeshStandardMaterial({color:0x5f7a68,roughness:1,flatShading:true}),mtM2=new THREE.MeshStandardMaterial({color:0x72898a,roughness:1,flatShading:true});
+  for(let i=0;i<34;i++){const a=i/34*Math.PI*2+Math.random()*.1,r=300+Math.random()*90;const hh=45+Math.random()*80;const m=new THREE.Mesh(new THREE.ConeGeometry(45+Math.random()*50,hh,7),i%2?mtM:mtM2);m.position.set(Math.cos(a)*r,hh/2-4,Math.sin(a)*r);m.rotation.y=Math.random()*6;scene.add(m)}
+  const cloudM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.82,fog:false,depthWrite:false});const clouds=[];
+  for(let i=0;i<9;i++){const c=new THREE.Group();for(let k=0;k<4;k++){const s=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),cloudM);s.scale.set(14+Math.random()*10,4+Math.random()*3,8+Math.random()*5);s.position.set(k*13-20,Math.random()*2,Math.random()*5);c.add(s)}c.position.set((Math.random()-.5)*500,90+Math.random()*40,(Math.random()-.5)*500);scene.add(c);clouds.push(c)}
+  const rtG=new THREE.IcosahedronGeometry(1.7,0),rtM=new THREE.MeshStandardMaterial({color:0x6f9150,roughness:1,flatShading:true});
+  const rtrees=new THREE.InstancedMesh(rtG,rtM,260);let rn=0;const q4=new THREE.Matrix4();
+  while(rn<260){const x=(Math.random()-.5)*330,z=(Math.random()-.5)*290;if(Math.abs(x)<75&&Math.abs(z)<57)continue;const s=.8+Math.random()*1.1;q4.compose(new THREE.Vector3(x,1.8*s,z),new THREE.Quaternion(),new THREE.Vector3(s,s*1.15,s));rtrees.setMatrixAt(rn++,q4)}
+  rtrees.castShadow=true;scene.add(rtrees);
+  // houses — procedural low-poly models (merged geometry + vertex colours, 1 mesh per house)
+  const baseM={},upM={};
+  TYPES.forEach(t=>{const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78,metalness:0});baseM[t.id]=m;upM[t.id]=m});
+  const CW=new THREE.Color(0xf3ede4),CD=new THREE.Color(0x3b3935),CG=new THREE.Color(0x24384e),CWOOD=new THREE.Color(0xa47c55),CC=new THREE.Color(0xbdb9b1),CA=new THREE.Color(0x726e68),CS=new THREE.Color(0xd9d1c6);
+  const mkG=()=>({p:[],n:[],c:[],i:[]});
+  function bxg(g,cx,y0,cz,w,h,d,col){
+    const x0=cx-w/2,x1=cx+w/2,y1=y0+h,z0=cz-d/2,z1=cz+d/2;
+    const F=[[0,0,1,x0,y0,z1,x1,y0,z1,x1,y1,z1,x0,y1,z1],[0,0,-1,x1,y0,z0,x0,y0,z0,x0,y1,z0,x1,y1,z0],[1,0,0,x1,y0,z1,x1,y0,z0,x1,y1,z0,x1,y1,z1],[-1,0,0,x0,y0,z0,x0,y0,z1,x0,y1,z1,x0,y1,z0],[0,1,0,x0,y1,z1,x1,y1,z1,x1,y1,z0,x0,y1,z0]];
+    F.forEach(f=>{const b=g.p.length/3;for(let k=0;k<4;k++){g.p.push(f[3+k*3],f[4+k*3],f[5+k*3]);g.n.push(f[0],f[1],f[2]);g.c.push(col.r,col.g,col.b)}g.i.push(b,b+1,b+2,b,b+2,b+3)});
+  }
+  function toGeo(g,dz){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.p,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.n,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(g.c,3));geo.setIndex(g.i);if(dz)geo.translate(0,0,dz);return geo}
+  const HP={'1':[2.9,3.2],'2A':[2.7,2.9],'2B':[3.1,3.3],'3A':[2.6,2.9],'3B':[2.7,3.0],'4A':[2.3,2.7],'4B':[3.1,3.4]};
+  const geoCache={};
+  function houseGeo(id){
+    if(geoCache[id])return geoCache[id];
+    const [W0,D0]=HP[id]||[2.6,2.9],g=mkG();const body=new THREE.Color(BY[id].color).lerp(CW,.26);
+    const units=id==='2A'?2:1,uw=W0/units;
+    for(let u=0;u<units;u++){
+      const mir=(id==='2A'&&u===1)?-1:1,cx=(u-(units-1)/2)*uw,gh=id==='4A'?1.15:1.3,uh=id==='4A'?1.0:1.1,gd=D0*.86,zg=-D0*.07,zgf=zg+gd/2,zu=D0*.02,zuf=zu+D0*.4;
+      bxg(g,cx,0,zg,uw*.98,gh,gd,body);                                   // ground volume (type colour)
+      bxg(g,cx+mir*uw*.08,gh,zu,uw*.82,uh,D0*.8,CW);                      // cantilevered upper volume
+      bxg(g,cx-mir*uw*.3,gh,zuf+.005,uw*.2,uh,.05,CWOOD);                 // timber accent
+      bxg(g,cx+mir*uw*.08,gh+uh,zu,uw*.9,.09,D0*.88,CD);                  // flat roof slab
+      bxg(g,cx-mir*uw*.22,0,zgf+.012,uw*.38,.85,.04,CC);                  // garage door
+      bxg(g,cx+mir*uw*.24,.32,zgf+.012,uw*.3,.58,.04,CG);                 // ground glazing
+      bxg(g,cx+mir*uw*.1,gh+.28,zuf+.012,uw*.56,.5,.04,CG);               // upper ribbon window
+      bxg(g,cx+mir*uw*.18,gh+uh+.09,zu-D0*.18,uw*.16,.22,uw*.16,CD);      // roof vent
+      bxg(g,cx+mir*uw*.2,0,D0*.62,uw*.5,.05,D0*.26,CS);                   // terrace
+      bxg(g,cx-mir*uw*.22,0,D0*.72,uw*.4,.025,D0*.36,CA);                 // driveway
+    }
+    return geoCache[id]=toGeo(g,-D0*.12);
+  }
+  function blockGeo(id,L,Dp){
+    const key=id+'|'+L.toFixed(1)+'|'+Dp.toFixed(1);if(geoCache[key])return geoCache[key];
+    const g=mkG(),body=new THREE.Color(BY[id].color).lerp(CW,.26),uw=id==='6'?2.1:1.5,n=Math.max(2,Math.round(L/uw)),w=L/n,H=id==='6'?3.5:3.3,d=Dp*.9;
+    for(let k=0;k<n;k++){
+      const cx=-L/2+w*(k+.5),zo=k%2?.12:-.08,alt=k%2,zf=zo+d/2;
+      bxg(g,cx,0,zo,w*.985,H*.5,d,alt?body:body.clone().lerp(CW,.3));
+      bxg(g,cx,H*.5,zo,w*.985,H*.5,d,alt?CW:CS);
+      bxg(g,cx,H,zo,w*.99,.09,d*1.04,CD);
+      if(id==='6'||id==='5B'||id==='5A'){bxg(g,cx,.12,zf+.012,w*.52,.72,.04,id==='6'?CG:CC);bxg(g,cx,H*.5+.3,zf+.012,w*.6,.62,.04,CG);bxg(g,cx+w*.36,H*.5-.05,zf+.02,.05,.5,.5,CWOOD)}
+      bxg(g,cx,0,zf+.5,w*.7,.02,1.0,CA);
+    }
+    return geoCache[key]=toGeo(g,0);
+  }
+  const bg=new THREE.BoxGeometry(1,1,1);
+  const pick=[],hgroups=[],rot=-16*Math.PI/180;
+  HOUSES.forEach((h,idx)=>{
+    const g=new THREE.Group();g.position.set((h.x-.5)*W,0,(h.y-.5)*D);g.userData={h,idx};
+    let geo;
+    if(h.r){const [w,d,a]=h.r;geo=blockGeo(h.t,w*S*.9,d*S*.9);g.rotation.y=a*Math.PI/180}
+    else{geo=houseGeo(h.t);g.rotation.y=rot}
+    const m=new THREE.Mesh(geo,baseM[h.t]);m.castShadow=true;m.receiveShadow=true;m.userData.g=g;g.add(m);pick.push(m);scene.add(g);hgroups.push(g);
+  });
+  // orbit
+  const st={th:.65,ph:1.02,r:170,tx:0,tz:0,tr:100,fly:0};
+  function place(){const p=st.ph,t=st.th;cam.position.set(st.tx+st.r*Math.sin(p)*Math.sin(t),st.r*Math.cos(p),st.tz+st.r*Math.sin(p)*Math.cos(t));cam.lookAt(st.tx,0,st.tz)}
+  let drag=null,moved=0,pts=new Map(),pd=0;
+  cv.addEventListener('pointerdown',e=>{if(mode==='in')return;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};moved=0});
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+  cv.addEventListener('pointermove',e=>{
+    if(mode==='in')return;
+    if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)st.tr=Math.min(190,Math.max(doll?5:18,st.tr*pd/d));pd=d;moved=9;return}
+    if(!drag){hover(e);return}
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;
+    if(drag.pan){const k=st.r*.0016;st.tx-=(Math.cos(st.th)*dx+Math.sin(st.th)*dy)*k;st.tz+=(Math.sin(st.th)*dx-Math.cos(st.th)*dy)*k}
+    else{st.th-=dx*.006;st.ph=Math.min(1.45,Math.max(.25,st.ph-dy*.005))}
+  });
+  const up=e=>{if(mode==='in')return;pts.delete(e.pointerId);pd=0;if(pts.size===0){if(drag&&moved<6)click(e);drag=null}};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='in'){if(I.top)I.od=Math.min(I.odMax,Math.max(2.5,I.od*(1+e.deltaY*.0012)));return}st.tr=Math.min(190,Math.max(doll?5:18,st.tr*(1+e.deltaY*.0012)))},{passive:false});
+  const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+  function hit(e){const b=cv.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(mv,cam);const r=ray.intersectObjects(pick,false);return r.length?r[0].object.userData.g:null}
+  function hover(e){cv.style.cursor=hit(e)?'pointer':'grab'}
+  let cur=null;const ring=new THREE.Mesh(new THREE.RingGeometry(2.1,2.6,40),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
+  const tag=$('#xtag'),panel=$('#xpanel');
+  function click(e){const g=hit(e);if(!g){cur=null;ring.visible=false;tag.style.display='none';panel.classList.remove('on');hideDoll();return}
+    cur=g;ring.position.set(g.position.x,.08,g.position.z);ring.visible=true;selectType(g.userData.h.t);showDoll(g);showPanel(g.userData.h.t)}
+  function showPanel(id){
+    const t=BY[id];let tab=0;
+    const draw=()=>{panel.innerHTML=`<button class="x" aria-label="Хаах">×</button><div class="eyebrow" style="color:#8a6a40">${t.kind}</div><h3>${lbl(t)}</h3><div style="font-size:13px;color:#6b6258;margin-top:4px">${areaTxt(t)} · Үнэ: лавлана уу</div>`+
+      (t.img?(doll&&doll.id===id?`<div class="tabs">${t.levels.map((l,i)=>`<button data-dl="${i}" class="${doll.lv===i?'on':''}">${l[0].replace(' давхар','')}</button>`).join('')}</div>`:'')+`<div class="tabs"><button data-k="0" class="${tab===0?'on':''}">Төлөвлөгөө</button><button data-k="1" class="${tab===1?'on':''}">Өрөөнүүд</button></div>`+
+      (tab===0?`<img src="img/${t.img}_plans.jpg" alt="Төлөвлөгөө">`:`<table>${t.levels.map(l=>`<tr><td colspan="2" style="padding-top:10px;font-weight:700">${l[0]}</td></tr>`+l[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')).join('')}</table>`)+`<button class="btn pri" id="pgo">Дотогш орох (3D) →</button>`
+      :`<p style="font-size:13px;color:#6b6258">Энэ загварын дэлгэрэнгүй зураг одоогоор байхгүй байна.</p>`);
+      panel.classList.add('on');$('.x',panel).onclick=()=>panel.classList.remove('on');
+      $$('.tabs button[data-k]',panel).forEach(b=>b.onclick=()=>{tab=+b.dataset.k;draw()});$$('.tabs button[data-dl]',panel).forEach(b=>b.onclick=()=>{if(doll){setDollLevel(+b.dataset.dl);doll.t0=performance.now()}draw()});const g=$('#pgo');if(g)g.onclick=()=>enterHouse(cur)};
+    draw();
+  }
+  tag.onclick=()=>{if(cur)enterHouse(cur)};
+
+  /* ===== 3D дотор тал (төлөвлөгөөний ханыг босгосон) ===== */
+  const iscene=new THREE.Scene();iscene.background=new THREE.Color(0xd9e6f2);
+  iscene.add(new THREE.HemisphereLight(0xffffff,0x5a4f44,.5));
+  const il=new THREE.DirectionalLight(0xfff3e0,.85);il.position.set(6,14,5);iscene.add(il);
+  const pl=new THREE.PointLight(0xffe2bd,1.1,10,1.2);iscene.add(pl);
+  const ig=new THREE.Group();iscene.add(ig);
+  const og=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0xa9b394,roughness:1}));og.rotation.x=-Math.PI/2;og.position.y=-.35;iscene.add(og);
+  let PLANS=null;fetch('plans.json').then(r=>r.json()).then(d=>PLANS=d).catch(()=>{});
+  const wallM=new THREE.MeshStandardMaterial({color:0xe6ddd0,roughness:.95}),slabM=new THREE.MeshStandardMaterial({color:0xcfc6b9,roughness:.9}),ceilM=new THREE.MeshStandardMaterial({color:0xeae4dc,roughness:1,side:THREE.DoubleSide});
+  const LH=2.8,LS=3.1;
+  const I={type:null,lv:0,yaw:0,pitch:0,top:false,oy:.7,op:.9,od:12,odMax:30,lastPos:null,lastLv:-1,pos:new THREE.Vector3(),levels:[],keys:{}};
+  const fade=$('#fade'),hud=$('#ihud');window.__I=I;window.__cam=cam;
+  const texC={};const getTex=u=>texC[u]||(texC[u]=(()=>{const t=new THREE.TextureLoader().load(u);t.anisotropy=8;t.encoding=THREE.sRGBEncoding;return t})());
+  const MT=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+  const FM={white:MT(0xf1eee8),wood:MT(0x9b7a55,.6),dark:MT(0x34302c),sofa:MT(0x6c7b8e,.95),bed:MT(0xe6dfd3,.95),head:MT(0x5b4636),car:MT(0x2d3946,.35),glass:MT(0x9ec1d6,.15),counter:MT(0xf2efe9),top:MT(0x39352f,.4),ward:MT(0xcdb894),tank:MT(0xbfc7cf,.4),stair:MT(0xd8d0c4),chair:MT(0x4a4540)};
+  const cyl=new THREE.CylinderGeometry(1,1,1,18);
+  function bx(g,mat,cx,y0,cz,w,h,d){const b=new THREE.Mesh(bg,mat);b.scale.set(w,h,d);b.position.set(cx,y0+h/2,cz);b.castShadow=true;b.receiveShadow=true;g.add(b);return b}
+  function furnish(g,p,list,cut){
+    const m=p.mpp;const solid=['bed','sofa','table','counter','island','car','wardrobe','desk','tank','tub'];
+    if(!p.col){p.col=list.filter(f=>solid.includes(f[0])).map(f=>[f[1],f[2],f[3],f[4]])}
+    list.forEach(([t,x,y,w,h,s])=>{
+      const cx=(x+w/2-p.w/2)*m,cz=(y+h/2-p.h/2)*m,W=w*m,H=h*m;
+      if(t==='car'){bx(g,FM.car,cx,.18,cz,W*.94,.55,H*.97);bx(g,FM.glass,cx,.73,cz+H*.04,W*.8,.45,H*.46);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>bx(g,FM.dark,cx+q[0]*W*.47,0,cz+q[1]*H*.3,.14,.4,.6))}
+      else if(t==='bed'){bx(g,FM.bed,cx,0,cz,W,.42,H);bx(g,FM.white,cx,.42,cz,W*.96,.14,H*.96);
+        const ns=s==='n'||s==='s',sg=(s==='n'||s==='w')?-1:1;
+        if(ns){bx(g,FM.head,cx,0,cz+sg*(H/2-.04),W,.95,.08);[-1,1].forEach(q=>bx(g,FM.white,cx+q*W*.22,.56,cz+sg*(H/2-.3),W*.34,.12,.3))}
+        else{bx(g,FM.head,cx+sg*(W/2-.04),0,cz,.08,.95,H);[-1,1].forEach(q=>bx(g,FM.white,cx+sg*(W/2-.3),.56,cz+q*H*.22,.3,.12,H*.34))}}
+      else if(t==='sofa'){bx(g,FM.sofa,cx,0,cz,W,.42,H);const ns=s==='n'||s==='s',sg=(s==='n'||s==='w')?-1:1;const tk=Math.min(.3,Math.min(W,H)*.3);
+        if(ns)bx(g,FM.sofa,cx,.42,cz+sg*(H/2-tk/2),W,.45,tk);else bx(g,FM.sofa,cx+sg*(W/2-tk/2),.42,cz,tk,.45,H)}
+      else if(t==='table'||t==='desk'){const co=W*H<1.4&&t==='table';const top=co?.36:.72;bx(g,FM.wood,cx,top,cz,W,.05,H);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>bx(g,FM.dark,cx+q[0]*(W/2-.05),0,cz+q[1]*(H/2-.05),.05,top,.05));
+        if(t==='table'&&!co){const long=W>H,n=Math.max(2,Math.round((long?W:H)/.75));for(let i=0;i<n;i++){const o=((i+.5)/n-.5)*(long?W:H);[-1,1].forEach(q=>long?bx(g,FM.chair,cx+o,0,cz+q*(H/2+.25),.4,.45,.4):bx(g,FM.chair,cx+q*(W/2+.25),0,cz+o,.4,.45,.4))}}
+        if(t==='desk')bx(g,FM.chair,cx,0,cz+Math.min(H/2+.3,.6),.42,.5,.42)}
+      else if(t==='counter'||t==='island'){bx(g,FM.counter,cx,0,cz,W,.88,H);bx(g,FM.top,cx,.88,cz,W+.02,.04,H+.02);
+        if(t==='island'){const n=Math.max(2,Math.round(W/.7));for(let i=0;i<n;i++)bx(g,FM.chair,cx+((i+.5)/n-.5)*W,0,cz+H/2+.3,.32,.62,.32)}}
+      else if(t==='wardrobe'){bx(g,FM.ward,cx,0,cz,W,cut?1.2:2.2,H)}
+      else if(t==='wc'){bx(g,FM.white,cx,0,cz+.05,.38,.4,.55);bx(g,FM.white,cx,.4,cz-.2,.38,.4,.18)}
+      else if(t==='sink'){bx(g,FM.counter,cx,0,cz,Math.min(W,.9),.85,.45);bx(g,FM.white,cx,.85,cz,Math.min(W,.9)*.7,.06,.32)}
+      else if(t==='tub'){const lw=W>H;bx(g,FM.white,cx,0,cz,lw?Math.min(W,1.8):Math.min(W,.85),.55,lw?Math.min(H,.85):Math.min(H,1.8))}
+      else if(t==='tank'){const r=Math.min(W,H)/2;const c=new THREE.Mesh(cyl,FM.tank);c.scale.set(r,1.6,r);c.position.set(cx,.8,cz);c.castShadow=true;g.add(c)}
+      else if(t==='stair'){const ex=s==='e'||s==='w',L=ex?W:H,n=Math.max(6,Math.min(14,Math.round(L/.28))),rise=cut?1.3:2.4,sg=(s==='e'||s==='s')?1:-1;
+        for(let i=0;i<n;i++){const sl=L/n,off=(-L/2+sl*(i+.5))*sg,hh=rise*(i+1)/n;if(ex)bx(g,FM.stair,cx+off,0,cz,sl,hh,H);else bx(g,FM.stair,cx,0,cz+off,W,hh,sl)}}
+    })
+  }
+  function makeHouse(id,cut){
+    const root=new THREE.Group(),levels=[],P=PLANS[BY[id].img];
+    P.forEach((p,i)=>{
+      const g=new THREE.Group();g.position.y=i*LS;const m=p.mpp,Wm=p.w*m,Hm=p.h*m;
+      const fl=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshStandardMaterial({map:getTex(p.tex),color:0x8a6a48,roughness:.6}));fl.rotation.x=-Math.PI/2;fl.position.y=.01;fl.receiveShadow=true;g.add(fl);
+      const sl=new THREE.Mesh(bg,slabM);sl.scale.set(Wm+.6,.3,Hm+.6);sl.position.y=-.15;sl.receiveShadow=true;g.add(sl);
+      const walls=new THREE.Group();g.add(walls);
+      p.rects.forEach(r=>{const w=r[2]*m,d=r[3]*m;const b=new THREE.Mesh(bg,wallM);b.scale.set(w,LH,d);b.position.set((r[0]+r[2]/2-p.w/2)*m,LH/2,(r[1]+r[3]/2-p.h/2)*m);b.castShadow=true;b.receiveShadow=true;walls.add(b)});
+      furnish(g,p,FURN[BY[id].img+'-'+i]||[],cut);
+      const ce=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),ceilM);ce.rotation.x=Math.PI/2;ce.position.y=LH;g.add(ce);
+      root.add(g);levels.push({g,ce,p,Wm,Hm,walls});
+    });
+    return{root,levels};
+  }
+  function buildHouse(id){
+    while(ig.children.length)ig.remove(ig.children[0]);
+    const h=makeHouse(id,false);ig.add(h.root);I.levels=h.levels;I.type=id;
+  }
+  /* ===== хотхон дээрх бяцхан загвар (dollhouse): байшин сонгоход томорч дотор нь харагдана ===== */
+  let doll=null;
+  function setDollLevel(i){doll.lv=i;doll.levels.forEach((l,k)=>{l.g.visible=k<=i;l.walls.scale.y=(k===i)?1.3/LH:1;l.ce.visible=k<i})}
+  function hideDoll(){if(!doll)return;scene.remove(doll.root);doll.g.visible=true;doll.hid.forEach(o=>o.visible=true);doll=null;st.fly=0}
+  function showDoll(g){
+    hideDoll();const id=g.userData.h.t;if(!BY[id].img||BY[id].nop||!PLANS||g.userData.h.r)return false;
+    const h=makeHouse(id,true),S=.3;h.root.scale.set(S,.001,S);h.root.rotation.y=rot;h.root.position.copy(g.position);h.root.position.y=.03;scene.add(h.root);
+    g.visible=false;doll={root:h.root,levels:h.levels,g,id,S,t0:performance.now(),lv:0,hid:[]};hgroups.forEach(o=>{if(o!==g&&!o.userData.h.r&&o.position.distanceTo(g.position)<4.6){o.visible=false;doll.hid.push(o)}});setDollLevel(Math.min(1,h.levels.length-1));
+    st.tx=g.position.x;st.tz=g.position.z;st.tr=8;st.ph=.55;st.fly=1;return true;
+  }
+  function setLevel(i,at){
+    const t=BY[I.type];I.lv=i;const L=I.levels[i],p=L.p;
+    I.levels.forEach((l,k)=>{l.g.visible=k<=i;l.ce.visible=(k<i)||(k===i&&!I.top);l.walls.scale.y=(I.top&&k===i)?1.3/LH:1});
+    if(at)I.pos.set(at.x,i*LS+1.6,at.z);else I.pos.set((p.start[0]-p.w/2)*p.mpp,i*LS+1.6,(p.start[1]-p.h/2)*p.mpp);
+    const sx=I.pos.x/p.mpp+p.w/2,sy=I.pos.z/p.mpp+p.h/2;
+    I.od=Math.max(L.Wm,L.Hm)*1.5+3.5;I.odMax=I.od*2.2;
+    let best=0,by=0;for(let a=0;a<24;a++){const yw=a*Math.PI/12,dx=-Math.sin(yw),dy=-Math.cos(yw);let d=0,x=sx,y=sy;
+      for(;d<18;d+=.15){x+=dx*.15/p.mpp;y+=dy*.15/p.mpp;if(x<0||y<0||x>p.w||y>p.h)break;if(p.rects.some(r=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]))break}
+      if(d>best){best=d;by=yw}}
+    I.yaw=by;I.pitch=-.12;
+    drawHud();
+  }
+  function drawHud(){
+    const t=BY[I.type];const lv=t.levels[I.lv];const p=I.levels[I.lv].p;
+    hud.classList.toggle('orbit',I.top);
+    hud.innerHTML=`<div class="ih-top"><button class="chip" id="iexit">← Хотхон руу</button><div class="ih-title"><div class="eyebrow">${lbl(t)} · ${t.kind}</div><b>${lv[0]}</b></div></div>
+    <div class="ih-lv">${t.levels.map((l,i)=>`<button class="chip ${i===I.lv?'on':''}" data-i="${i}">${l[0].replace(' давхар','')}</button>`).join('')}<span class="ih-sep"></span><button class="chip ${I.top?'':'on'}" id="iwalk">Алхах</button><button class="chip ${I.top?'on':''}" id="iorbit">Давхрын зураг</button></div>
+    <div class="ih-map" id="imap" style="aspect-ratio:${p.w}/${p.h}"><img src="${p.tex}" alt="Давхрын төлөвлөгөө" draggable="false"><i id="idot"></i></div>
+    <div class="ih-card"><div class="k">Өрөөнүүд</div><table>${lv[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')}</table></div>
+    <div class="ih-hint">${I.top?'Чирж эргүүлнэ · Скролл / хуруугаар томруулна · Өрөө дээр дарж орно':'Чирж эргэнэ · W A S D / сумаар алхана · Зураг дээр дарж шилжинэ'}</div>
+    <div class="dpad"><button data-k="w">▲</button><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>`;
+    I.dot=$('#idot');
+    $('#iexit').onclick=exitHouse;
+    $$('.ih-lv [data-i]',hud).forEach(b=>b.onclick=()=>setLevel(+b.dataset.i));
+    $('#iwalk').onclick=()=>{if(!I.top)return;I.top=false;cam.fov=72;cam.updateProjectionMatrix();setLevel(I.lv,I.lastLv===I.lv?I.lastPos:undefined)};
+    $('#iorbit').onclick=()=>{if(I.top)return;I.top=true;cam.fov=45;cam.updateProjectionMatrix();setLevel(I.lv)};
+    $('#imap').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();I.pos.x=((e.clientX-r.left)/r.width*p.w-p.w/2)*p.mpp;I.pos.z=((e.clientY-r.top)/r.height*p.h-p.h/2)*p.mpp};
+    $$('.dpad button',hud).forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();I.keys[k]=1};const off=()=>{I.keys[k]=0};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
+  }
+  function enterHouse(g){
+    const id=g.userData.h.t;
+    if(!BY[id].img||BY[id].nop){toast('Энэ загварын дотор талын мэдээлэл байхгүй байна');return}
+    if(!PLANS){toast('Төлөвлөгөө ачаалж байна, дахин оролдоно уу');return}
+    $('#xpanel').classList.remove('on');$('#xtag').style.display='none';
+    st.tx=g.position.x;st.tz=g.position.z;st.tr=7;st.ph=1.15;st.fly=1;
+    setTimeout(()=>{fade.style.opacity=1},750);
+    setTimeout(()=>{
+      buildHouse(id);I.top=true;I.oy=.7;I.op=1.0;I.lastPos=null;I.lastLv=-1;I.yaw=0;I.pitch=0;cam.fov=45;cam.near=.05;cam.updateProjectionMatrix();mode='in';box.classList.add('inside');
+      setLevel(Math.min(1,I.levels.length-1));fade.style.opacity=0},1250);
+  }
+  function exitHouse(){
+    fade.style.opacity=1;
+    setTimeout(()=>{hideDoll();cur=null;ring.visible=false;mode='city';box.classList.remove('inside');cam.fov=42;cam.near=.5;cam.updateProjectionMatrix();st.tr=60;st.ph=1.0;st.fly=0;fade.style.opacity=0},400);
+  }
+  // look controls
+  let ld=null;const ip=new Map();let ipd=0,imv=0;
+  function orbitPick(e){const b=cv.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(mv,cam);
+    const L=I.levels[I.lv],p=L.p,pt=new THREE.Vector3();if(!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-(I.lv*LS+.02)),pt))return;
+    const px=pt.x/p.mpp+p.w/2,py=pt.z/p.mpp+p.h/2;if(px<0||py<0||px>p.w||py>p.h)return;
+    if(p.rects.some(r=>px>=r[0]&&px<=r[0]+r[2]&&py>=r[1]&&py<=r[1]+r[3]))return;
+    I.top=false;cam.fov=72;cam.updateProjectionMatrix();setLevel(I.lv,{x:pt.x,z:pt.z})}
+  cv.addEventListener('pointerdown',e=>{if(mode!=='in')return;cv.setPointerCapture(e.pointerId);ip.set(e.pointerId,[e.clientX,e.clientY]);ld={x:e.clientX,y:e.clientY};imv=0});
+  cv.addEventListener('pointermove',e=>{if(mode!=='in')return;if(ip.has(e.pointerId))ip.set(e.pointerId,[e.clientX,e.clientY]);
+    if(I.top&&ip.size===2){const [a,b]=[...ip.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(ipd)I.od=Math.min(I.odMax,Math.max(2.5,I.od*ipd/d));ipd=d;imv=99;return}
+    if(!ld)return;const dx=e.clientX-ld.x,dy=e.clientY-ld.y;imv+=Math.abs(dx)+Math.abs(dy);
+    if(I.top){I.oy-=dx*.006;I.op=Math.max(.2,Math.min(1.5,I.op+dy*.005))}else{I.yaw-=dx*.005;I.pitch=Math.max(-1.2,Math.min(1.2,I.pitch-dy*.004))}
+    ld={x:e.clientX,y:e.clientY}});
+  const lu=e=>{if(mode==='in'&&I.top&&ld&&ip.size===1&&imv<6&&e.type==='pointerup')orbitPick(e);ip.delete(e.pointerId);ipd=0;ld=null};cv.addEventListener('pointerup',lu);cv.addEventListener('pointercancel',lu);
+  addEventListener('keydown',e=>{if(mode!=='in')return;const k={w:'w',a:'a',s:'s',d:'d',arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'}[e.key.toLowerCase()];if(k){I.keys[k]=1;e.preventDefault()}});
+  addEventListener('keyup',e=>{const k={w:'w',a:'a',s:'s',d:'d',arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'}[e.key.toLowerCase()];if(k)I.keys[k]=0});
+  let lastT=performance.now();
+  function stepIn(){
+    const now=performance.now(),dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+    const L=I.levels[I.lv],p=L.p;
+    if(I.top){
+      const ty=I.lv*LS+.4,r=I.od;cam.position.set(Math.sin(I.oy)*Math.cos(I.op)*r,ty+Math.sin(I.op)*r,Math.cos(I.oy)*Math.cos(I.op)*r);cam.lookAt(0,ty,0);
+      I.oy+=((I.keys.a?1:0)-(I.keys.d?1:0))*dt*1.4;I.od=Math.min(I.odMax,Math.max(2.5,I.od*(1-((I.keys.w?1:0)-(I.keys.s?1:0))*dt*1.2)));
+      pl.distance=60;pl.intensity=.9;pl.position.set(0,I.lv*LS+Math.max(5,r*.6),0);return}
+    pl.distance=10;pl.intensity=1.1;
+    const f=(I.keys.w?1:0)-(I.keys.s?1:0),s=(I.keys.d?1:0)-(I.keys.a?1:0);
+    if(f||s){const sp=2.4*dt;const dx=(-Math.sin(I.yaw)*f+Math.cos(I.yaw)*s)*sp,dz=(-Math.cos(I.yaw)*f-Math.sin(I.yaw)*s)*sp;I.pos.x+=dx;I.pos.z+=dz}
+    // collide (px space)
+    let px=I.pos.x/p.mpp+p.w/2,py=I.pos.z/p.mpp+p.h/2;const rad=.28/p.mpp;
+    const CR=p.rects.concat(p.col||[]);for(let it=0;it<2;it++)for(const r of CR){const cx=Math.max(r[0],Math.min(px,r[0]+r[2])),cy=Math.max(r[1],Math.min(py,r[1]+r[3]));let ddx=px-cx,ddy=py-cy;const d2=ddx*ddx+ddy*ddy;
+      if(d2<rad*rad){if(d2>1e-6){const d=Math.sqrt(d2);px+=ddx/d*(rad-d);py+=ddy/d*(rad-d)}else{px+=rad}}}
+    px=Math.max(3,Math.min(p.w-3,px));py=Math.max(3,Math.min(p.h-3,py));
+    I.pos.x=(px-p.w/2)*p.mpp;I.pos.z=(py-p.h/2)*p.mpp;
+    I.lastPos={x:I.pos.x,z:I.pos.z};I.lastLv=I.lv;if(I.dot){I.dot.style.left=(px/p.w*100)+'%';I.dot.style.top=(py/p.h*100)+'%';I.dot.style.transform=`translate(-50%,-50%) rotate(${-I.yaw}rad)`}
+    cam.position.set(I.pos.x,I.lv*LS+1.6,I.pos.z);cam.rotation.set(I.pitch,I.yaw,0,'YXZ');pl.position.set(I.pos.x,I.lv*LS+2.3,I.pos.z);
+  }
+  // chips + sun
+  const hours=7;
+  $('#xpill').innerHTML=`<button class="chip on" data-id="all">Бүгд</button>`+FULL.map(t=>`<button class="chip" data-id="${t.id}">${t.id}</button>`).join('')+`<label class="sun" for="sunr" style="margin:0;text-transform:none;letter-spacing:0;display:flex">Нар <input id="sunr" type="range" min="0" max="100" value="55"><b id="sunt" style="color:var(--fg);font-weight:600;min-width:42px"></b></label>`;
+  let filt='all';
+  $('#xpill').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;filt=c.dataset.id;applyFilt();if(filt!=='all'){selectType(filt)}};
+  function applyFilt(){$$('#xpill .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===filt));TYPES.forEach(t=>{const on=filt==='all'||t.id===filt;const m=baseM[t.id];m.opacity=on?1:.13;m.transparent=!on;m.depthWrite=on;m.needsUpdate=true})}
+  xpSync=()=>{if(filt!=='all'&&filt!==sel){filt='all';applyFilt()}};
+  const sky=[new THREE.Color(0xf0a77a),new THREE.Color(0x9cc3ea),new THREE.Color(0xe8946b)];
+  function setSun(v){const t=v/100;const a=t*Math.PI;const el=Math.sin(a)*1.0+.12;
+    sun.position.set(Math.cos(a)*-120,Math.max(.12,el)*120,40);sun.intensity=.25+Math.sin(a)*.85;
+    const c=t<.5?sky[0].clone().lerp(sky[1],Math.min(1,t*3)):sky[1].clone().lerp(sky[2],Math.max(0,(t-.6)*2.5));
+    scene.background=c;scene.fog=new THREE.Fog(c,260,1000);skyMat.uniforms.bot.value.copy(c);skyMat.uniforms.top.value.setHSL(.6,.55,.28+Math.sin(a)*.22);mtM.color.copy(c).lerp(new THREE.Color(0x4f6b58),.55);mtM2.color.copy(c).lerp(new THREE.Color(0x5e7782),.5);hemi.intensity=.3+Math.sin(a)*.35;sun.color.setHSL(.09,.7,.5+Math.sin(a)*.4);
+    const hh=hours+t*12;$('#sunt').textContent=String(Math.floor(hh)).padStart(2,'0')+':'+String(Math.floor(hh%1*60)).padStart(2,'0')}
+  $('#sunr').oninput=e=>setSun(+e.target.value);setSun(55);applyFilt();
+  function size(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  addEventListener('resize',size);size();if(cam.aspect<1){st.tr=150;st.r=200}
+  let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting,{threshold:.01}).observe(box);
+  const v=new THREE.Vector3();
+  let loopErr=false;
+  (function loop(){requestAnimationFrame(loop);if(!vis||loopErr)return;try{
+    if(mode==='in'){stepIn();renderer.render(iscene,cam);return}
+    clouds.forEach(c=>{c.position.x+=.03;if(c.position.x>260)c.position.x=-260});
+    if(doll){const k=Math.min(1,(performance.now()-doll.t0)/1000),e=1-Math.pow(1-k,3);doll.root.scale.y=doll.S*(.001+e)}
+    st.r+=(st.tr-st.r)*(st.fly?.09:.06);if(st.fly){st.tx+=0;}if(!drag&&!cur&&!st.fly)st.th+=.0007;place();renderer.render(scene,cam);
+    if(cur){v.copy(cur.position);v.y=4;v.project(cam);const w=box.clientWidth,h=box.clientHeight;tag.style.display=v.z<1?'block':'none';tag.style.left=(v.x*.5+.5)*w+'px';tag.style.top=(-v.y*.5+.5)*h+'px'}
+  }catch(err){loopErr=true;fb('3D алдаа гарлаа: '+(err&&err.message||err))}})();
+}
+
+/* ---------- INTERIOR ---------- */
+function buildInterior(reset){
+  const t=BY[sel];if(!t.img)return;
+  $('#itypes').innerHTML=FULL.map(x=>`<button class="chip ${x.id===sel?'on':''}" data-id="${x.id}">${x.id}</button>`).join('');
+  $('#ibg').src='img/'+t.img+'_render.jpg';
+  const cards=[{k:'Гадна төрх',h:lbl(t)+' · '+t.kind,rows:[['Нийт талбай',areaTxt(t)],['Түвшин',t.levels.length+' давхар/зоорь']]}].concat(t.levels.map(l=>({k:'Давхрын байгууламж',h:l[0],rows:l[1].slice().sort((a,b)=>b[1]-a[1]).slice(0,4).map(r=>[r[0],fmt(r[1])+' м²'])})));
+  buildInterior.cards=cards;
+  $('#idots').innerHTML=cards.map(()=>'<i></i>').join('');
+  buildInterior.idx=-1;onScroll();
+}
+$('#itypes').onclick=e=>{const c=e.target.closest('.chip');if(c)selectType(c.dataset.id)};
+function setCard(i){
+  const cs=buildInterior.cards;if(!cs||i===buildInterior.idx)return;buildInterior.idx=i;const c=cs[i],el=$('#icard');
+  el.classList.add('sw');setTimeout(()=>{el.innerHTML=`<div class="k">${c.k}</div><h3>${c.h}</h3><table>${c.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;el.classList.remove('sw')},i<0?0:200);
+  $$('#idots i').forEach((d,k)=>d.classList.toggle('on',k===i));$('#icnt').textContent=String(i+1).padStart(2,'0')+' / '+String(cs.length).padStart(2,'0');
+}
+
+/* ---------- FLOORS ---------- */
+let lv=0;
+function buildFloors(){
+  const t=BY[sel];if(!t.img)return;lv=Math.min(lv,t.levels.length-1);
+  $('#fChips').innerHTML=FULL.map(x=>`<button class="chip ${x.id===sel?'on':''}" data-id="${x.id}">${x.id}</button>`).join('');
+  const shp=t.sheets?'img/'+t.sheets[lv]+'.jpg':'img/'+t.img+'_plans.jpg';$('#isoimg').src=t.sheets?shp:'img/'+t.img+'_iso.jpg';$('#sheetimg').src=shp;
+  $('#lvtabs').innerHTML=t.levels.map((l,i)=>`<button class="chip ${i===lv?'on':''}" data-i="${i}">${l[0]}</button>`).join('');
+  const L=t.levels[lv][1];const tot=L.reduce((s,r)=>s+r[1],0);
+  $('#rooms').innerHTML=L.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')+`<tr class="tot"><td>Өрөөний нийлбэр</td><td>${fmt(tot)} м²</td></tr>`;
+}
+$('#fChips').onclick=e=>{const c=e.target.closest('.chip');if(c)selectType(c.dataset.id)};
+$('#lvtabs').onclick=e=>{const c=e.target.closest('.chip');if(c){lv=+c.dataset.i;buildFloors()}};
+$('#sheet').onclick=()=>lightbox($('#sheetimg').src);
+
+/* ---------- scroll ---------- */
+function prog(el){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+function onScroll(){
+  const p=prog($('#hero'));setHero(Math.min(HERO.length-1,Math.floor(p*HERO.length)));$('#hProg').style.width=(p*100)+'%';
+  const q=prog($('#interior'));const cs=buildInterior.cards;
+  if(cs){setCard(Math.min(cs.length-1,Math.floor(q*cs.length)));
+    $('#ibg').style.transform=`translate3d(${(.5-q)*-5}%,0,0) scale(${1+q*.18})`}
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+
+/* ---------- form ---------- */
+$('#ft').innerHTML=TYPES.map(t=>`<option value="${t.id}">${lbl(t)} · ${areaTxt(t)}</option>`).join('');
+$('#form').onsubmit=e=>{e.preventDefault();toast('Демо: хүсэлтийг хүлээн авлаа гэж үзнэ (хаана ч илгээгдээгүй)');e.target.reset();$('#ft').value=sel};
+
+/* ---------- boot ---------- */
+setHero(0);selectType('1');onScroll();
+try{if(window.THREE)initXP();else{$('#xfb').style.display='grid'}}catch(e){const f=$('#xfb');f.style.display='grid';f.textContent='3D ачаалж чадсангүй: '+e.message}
+</script></body></html>

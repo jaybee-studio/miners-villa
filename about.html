@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бидний тухай — Люксвүүд Групп</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.pg{--brown:#8a5a22;--cream:#ece4d8;--zeus:#1d1813;--soya:#6b6256;--hi:#f2f2f7;--ln:rgba(29,24,19,.14)}
+.pg .sec{padding:76px;border-radius:30px;min-width:0}
+.pg .eye{color:var(--brown);font-weight:600;letter-spacing:2.55px;font-size:12.8px}
+.pg h2.t{font-weight:600;font-size:54px;line-height:58.8px;margin-top:14px;max-width:none;color:var(--hi)}
+.pg .muted{color:var(--soya);font-size:17px;line-height:27.2px}
+.pg h3.sub{font-weight:600;font-size:25.5px;line-height:27.6px;color:var(--hi)}
+/* hero */
+.hero{position:relative;border-radius:32px;overflow:hidden;min-height:870px;display:flex;flex-direction:column;border:1px solid var(--line);
+background:radial-gradient(ellipse 330px 330px at 50% 6%,rgba(255,235,200,.10),transparent 70%),radial-gradient(ellipse 7% 6% at 62% 78%,rgba(201,164,108,.35),transparent 65%),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 2px,transparent 2px 48px),linear-gradient(160deg,#3a3027,#1d1814 48%,#0c0a09)}
+.hero .bg{position:absolute;inset:0;opacity:.4}
+.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wm{position:relative;margin-top:84px;text-align:center;font:600 min(236px,16.2vw)/1.1 Roboto,sans-serif;letter-spacing:.12em;padding-left:.12em;color:rgba(255,255,255,.26);white-space:nowrap;user-select:none}
+.wsub{position:relative;text-align:center;font-size:16px;letter-spacing:6px;color:rgba(244,239,232,.7);margin-top:12px;white-space:pre-wrap}
+.hg{position:relative;margin-top:auto;padding:56px 44px 97px;display:grid;grid-template-columns:1.1fr 1fr 260px;gap:28px;align-items:end}
+.hg h1{font-weight:600;font-size:41.6px;line-height:44.9px;color:var(--tx)}
+.hg p{font-size:15.2px;line-height:24.3px;color:var(--tx);opacity:.78;margin-top:12px;max-width:430px}
+.hcta{display:flex;justify-content:center}
+.hbtn{display:inline-flex;align-items:center;gap:30px;background:var(--tx);color:#14110e;border-radius:100px;height:50px;padding:0 8px 0 22px;font-weight:500;font-size:14.4px;transition:.2s}
+.hbtn:hover{transform:translateY(-2px)}
+.hbtn i{width:34px;height:34px;border-radius:50%;background:#14110e;color:var(--tx);display:grid;place-items:center;font-style:normal}
+.hst{display:flex;flex-direction:column;gap:12px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(9px);border-radius:18px;padding:16px 20px}
+.stat b{display:block;font-weight:600;font-size:33.6px;line-height:35.3px;color:var(--tx)}
+.stat span{display:block;font-size:12.5px;line-height:16.9px;color:var(--tx);opacity:.72}
+/* about */
+.pg .about{background:var(--panel);display:flex;gap:68px;align-items:center;padding:76px}
+.pg .about .col{flex:1;min-width:0}
+.pg .about h2{font-weight:600;font-size:48.4px;line-height:58.8px;color:#f3eee6;margin-top:22px}
+.pg .about .lead{font-size:17px;line-height:27.2px;color:var(--soya);margin-top:24px;max-width:612px}
+.pil{display:grid;grid-template-columns:1fr 1fr;gap:14.9px;margin-top:22px}
+.pil div{background:var(--cream);border-radius:17px;padding:19px}
+.pil b{display:block;font-weight:700;font-size:16.2px;line-height:25.9px;color:var(--zeus)}
+.pil span{display:block;font-size:13.9px;line-height:20.2px;color:var(--soya);margin-top:6px}
+.abpic{position:relative;width:514px;height:582px;flex:none;border-radius:21px;overflow:hidden}
+.abpic.ph{background:linear-gradient(125deg,#cdb99d,#a98e69)}
+.abpic .sn{position:absolute;left:19px;top:388px;background:rgba(14,13,11,.7);backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.16);border-radius:17px;padding:15px 19px;color:var(--tx);z-index:2}
+.abpic .sn small{display:block;font-size:11.9px;line-height:19px;opacity:.7}
+.abpic .sn b{display:block;font-weight:600;font-size:25.5px;line-height:40.8px}
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-top:40px}
+.dir{background:var(--cream);border-radius:23px;padding:27.6px;min-height:236px}
+.dir .ic{width:51px;height:51px;border-radius:15px;background:rgba(138,90,34,.12);display:grid;place-items:center;color:var(--brown);margin-bottom:12px}
+.dir .ic svg{width:26px;height:26px}
+.dir h3{font-weight:600;font-size:25.5px;line-height:27.6px;color:var(--zeus)}
+.dir p{font-size:15.3px;line-height:24.5px;color:var(--soya);margin-top:12px}
+.dist{display:flex;gap:17px;margin-top:17px}
+.dist div{flex:1;min-width:0;display:flex;gap:21px;align-items:center;border:1px solid var(--ln);border-radius:23px;padding:25.5px 27.6px}
+.dist b{font-weight:700;font-size:51px;line-height:51px;color:var(--brown);min-width:100px}
+.dist span{font-size:15.6px;line-height:25px;color:var(--hi)}.dist span strong{font-weight:700}
+/* roadmap */
+.pg .road{background:var(--panel);padding:64px 48px}
+.road .rh{font-weight:600;font-size:13px;letter-spacing:1.04px;color:#c8964a}
+.road h2{font-weight:600;font-size:48px;line-height:1.2;color:var(--hi);margin-top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tabs button{font:400 14px/1.2 Roboto,sans-serif;color:#cfc6b6;background:none;border:1px solid #4a4132;border-radius:999px;padding:9px 18px;cursor:pointer;transition:.2s}
+.tabs button:hover{border-color:#8a6a3a}
+.tabs button.on{background:#a8763a;border-color:#a8763a;color:#fff;font-weight:600}
+.rail{display:flex;gap:8px;height:520px;margin-top:24px;overflow-x:auto;scrollbar-width:thin}
+.rc{flex:none;width:64px;height:520px;background:#211d17;border:1px solid #3a3328;border-radius:14px;padding:13px 0 0;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:border-color .2s,background .2s;font:inherit;color:inherit;text-align:center}
+.rc:hover{border-color:#6b4f27}
+.rc.lv{background:#2a2113;border-color:#6b4f27}
+.th{width:28px;height:28px;border-radius:6px;position:relative;overflow:hidden;background:linear-gradient(135deg,#5a4630,#2a221b);flex:none}
+.th.d{border:1px dashed #4a4132}
+.th img,.ex .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rc .yr,.rc .nm{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.rc .yr{color:#c8964a;font-size:13px;margin-top:16px}
+.rc .nm{color:#e8e0d2;font-size:14px;margin-top:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:#5cb85c;margin:16px 0 21px;flex:none}
+.rc.lv .dot{background:#e0a030}
+.ex{flex:1 1 0;min-width:300px;height:520px;background:#2a2318;border:1px solid #8a6a3a;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.ex .im{height:210px;border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(135deg,#5a4630,#2a221b 60%,#14110e);flex:none}
+.ex .in{padding:12px 8px 0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ex .y{font-size:24px;color:#c8964a}
+.ex .d{font-size:17px;line-height:1.3;color:var(--hi)}
+.ex .c{font-size:13px;color:#9a917f}
+.bd{font-weight:600;font-size:12px;border-radius:999px;padding:4px 12px;border:1px solid #2d4a2d;background:#1f2b1f;color:#7fbf7f}
+.bd.lv{background:#3a2c14;border-color:#6b4f27;color:#e0b060}
+.ex .more{font-weight:600;font-size:14px;color:#c8964a;padding:0 0 4px 8px}
+/* uurkhaichin */
+.uk{display:flex;flex-direction:column;gap:0}
+.ft{display:flex;gap:59.5px;align-items:center}
+.ft .col{flex:1;min-width:0}
+.ft .muted{margin-top:22px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12.8px;margin-top:22px}
+.kp div{background:var(--cream);border-radius:17px;padding:17px 19px 19px}
+.kp b{display:block;font-weight:600;font-size:32.3px;line-height:35.6px;color:var(--zeus)}
+.kp span{display:block;font-size:13.3px;line-height:21.2px;color:var(--soya)}
+.ft .when{margin-top:22px}
+.aer{flex:1;min-width:0;height:447px;border-radius:21px;position:relative;overflow:hidden;background:linear-gradient(135deg,#cdb99d,#a98e69)}
+.aer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mix{padding-top:27.6px;margin-top:22px}
+.bar2{display:flex;gap:3.2px;height:62.7px;margin-top:14px;padding-top:3.2px;border-radius:15px;overflow:hidden}
+.bar2 div{display:flex;align-items:center;padding:0 14.9px;font-weight:600;font-size:13.6px;color:#14110e;min-width:0}
+.leg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 25px;margin-top:14px;font-size:15px;color:var(--hi)}
+.leg span{display:flex;gap:10.6px;align-items:center}.leg i{width:12.8px;height:12.8px;border-radius:3px;flex:none}
+.mix .note{font-size:15.3px;line-height:24.5px;color:var(--soya);margin-top:14px}
+.cols{display:flex;gap:59.5px;padding-top:32px}
+.cols>div{flex:1;min-width:0}
+.ticks{list-style:none;padding:0;margin-top:19px;display:flex;flex-direction:column;gap:12.8px}
+.ticks li{position:relative;padding-left:27.6px;font-size:15.6px;line-height:23.4px;color:var(--soya)}
+.ticks li:before{content:"";position:absolute;left:0;top:5px;width:12px;height:7px;border-left:2px solid var(--brown);border-bottom:2px solid var(--brown);transform:rotate(-45deg)}
+.docs{margin-top:19px;border-top:1px solid var(--ln)}
+.doc{display:grid;grid-template-columns:1fr auto;column-gap:17px;row-gap:4px;padding:14.9px 0;border-bottom:1px solid var(--ln);align-items:center}
+.doc span{font-size:15.3px;line-height:24.5px;color:var(--hi)}
+.doc small{grid-column:1;font-size:12.8px;line-height:20.4px;color:var(--soya)}
+.doc time{grid-column:2;grid-row:1/span 2;font-size:14.5px;color:var(--brown);white-space:nowrap}
+.hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);margin:22px 0 22px}
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:21px}
+.gt{position:relative;min-height:180px;border-radius:17px;overflow:hidden;border:1px solid rgba(255,255,255,.7);border-top-width:2px;display:flex;align-items:flex-end;padding:15px 17px;background:linear-gradient(135deg,#4a3a2c,#2a221b 55%,#14110e)}
+.gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gt:after{content:"";position:absolute;inset:0;background:rgba(26,23,19,.6)}
+.gt span{position:relative;z-index:1;font-size:11.9px;line-height:19px;letter-spacing:1.67px;text-transform:uppercase;color:#fff;opacity:.75;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+/* license */
+.pg .lic{background:#fbf8f3;display:grid;grid-template-columns:1fr 1.2fr;gap:59.5px;border:0}
+.lic h2.t{color:var(--zeus)}
+.lic .muted{margin-top:22px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:12.8px;margin-top:28px}
+.team div{background:var(--cream);border-radius:17px;padding:19px 19px 37px}
+.team b{display:block;font-weight:600;font-size:34px;line-height:34px;color:var(--zeus)}
+.team span{display:block;font-size:13.3px;line-height:17.9px;color:var(--soya);margin-top:6px}
+.ll{border-top:1px solid var(--ln);align-self:start}
+.ll div{display:flex;gap:17px;padding:13.8px 0 14.9px;border-bottom:1px solid var(--ln);margin-bottom:19px}
+.ll b{flex:none;width:82.9px;font-weight:600;font-size:15px;line-height:22.5px;color:var(--brown)}
+.ll span{font-size:15px;line-height:22.5px;color:var(--soya)}
+.pg .contact h2{margin:36px 0 36px}
+.pg .contact{min-height:515px;align-items:center}
+.pg .cpic{width:548px;min-height:362px}
+@media(max-width:1100px){
+.pg .sec{padding:40px 24px}.pg .road{padding:40px 20px}.pg .about{flex-direction:column;align-items:stretch;gap:36px}
+.pg h2.t{font-size:36px;line-height:42px}.pg .about h2{font-size:34px;line-height:42px}
+.hero{min-height:0}.wm{margin-top:48px;font-size:15.5vw}.wsub{font-size:12px;letter-spacing:3px;padding:0 16px}
+.hg{grid-template-columns:1fr;padding:48px 24px 32px}.hcta{justify-content:flex-start}
+.abpic{width:100%;height:420px}.abpic .sn{top:auto;bottom:16px}
+.dirs{grid-template-columns:repeat(2,1fr)}.dist{flex-direction:column}
+.road h2{font-size:32px}.ft{flex-direction:column;align-items:stretch;gap:32px}.aer{height:320px;flex:none}
+.cols{flex-direction:column;gap:40px}.gal{grid-template-columns:repeat(2,1fr)}.leg{grid-template-columns:repeat(2,1fr)}
+.pg .lic{grid-template-columns:1fr;gap:40px}.pg .contact{flex-direction:column;align-items:stretch}.pg .cpic{width:100%;min-height:260px}
+.pg .head{flex-direction:column;align-items:flex-start}}
+@media(max-width:640px){
+.dirs,.kp,.team,.pil{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.leg{grid-template-columns:1fr}
+.hg h1{font-size:30px;line-height:34px}.stat b{font-size:28px}.road h2{font-size:26px}
+.doc{grid-template-columns:1fr}.doc time{grid-column:1;grid-row:auto}.dist div{flex-direction:column;align-items:flex-start;gap:8px}
+.pg h2.t{font-size:30px;line-height:36px}.pg .about h2{font-size:28px;line-height:36px}.pg .contact h2{font-size:34px;line-height:40px}
+.bar2 div{padding:0 6px;font-size:11px}.ex{min-width:260px}.ll div{flex-direction:column;gap:4px}}
+</style></head><body class="pg">
+<header class="bar"><div class="in">
+ <a class="logo" href="index.html"><img src="assets/logo.png" alt="Luxwood Group" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a>
+ <nav class="nav"><a href="news.html">Мэдээ мэдээлэл</a><b>Бидний тухай</b><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" target="_blank" rel="noopener">Miners Villa ↗</a><span class="globe"></span></nav>
+</div></header>
+<main>
+<header class="hero" id="top">
+ <div class="bg"><img src="assets/about-hero.png" alt="" onerror="this.remove()"></div>
+ <div class="wm">LUXWOOD</div>
+ <div class="wsub">ГРУПП  ·  БАРИЛГА  ·  WPC МАТЕРИАЛ  ·  ДИЗАЙН</div>
+ <div class="hg">
+  <div><h1>Улс, хувийн хэвшлийн<br>төслийг 14 жил<br>тасралтгүй барьж байна.</h1>
+   <p>2012 онд байгуулагдсан “Люксвүүд Групп” ХХК нь барилга угсралт, барилгын материалын худалдаа, тохижилтын ажлыг нэг дор гүйцэтгэдэг.</p></div>
+  <div class="hcta"><a class="hbtn" href="projects.html">Төслүүдийг үзэх <i>→</i></a></div>
+  <div class="hst">
+   <div class="stat"><b>2012</b><span>Байгуулагдсан он, 14 дэх жилдээ</span></div>
+   <div class="stat"><b>668</b><span>Амины орон сууцын айл өрх</span></div>
+   <div class="stat"><b>74</b><span>Үндсэн ажилтан (2026.02)</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="sec about" id="about">
+ <div class="col">
+  <div class="eye">Бидний тухай</div>
+  <h2>Бид зөвхөн барилга бүтээдэггүй<br>Бид ирээдүйн орчныг бүтээнэ</h2>
+  <p class="lead">“Люксвүүд групп” ХХК нь 2012 онд байгуулагдаж барилга угсралт, барилгын материалын худалдааны чиглэлээр үйл ажиллагаагаа 14 дэх жилдээ тасралтгүй явуулж байна. Улсын болон хувийн байгууллагын захиалгаар томоохон төслүүдийг гүйцэтгэхийн зэрэгцээ өөрөө төсөл хэрэгжүүлдэг.</p>
+  <div class="pil">
+   <div><b>Барилга угсралт</b><span>Улс, хувийн байгууллагын захиалгат томоохон төсөл.</span></div>
+   <div><b>Төсөл хэрэгжүүлэлт</b><span>Өөрийн хөрөнгөөр барьж, худалдан борлуулах төсөл.</span></div>
+   <div><b>Материалын дистрибьютор</b><span>БНХАУ, БНПУ-ын үйлдвэрүүдийн онцгой эрхт төлөөлөгч.</span></div>
+   <div><b>Тохижилт</b><span>Дистрибьютор материалаар хийсэн тохижилтын ажил.</span></div>
+  </div>
+ </div>
+ <div class="abpic ph"><img src="assets/about-house.png" alt="" onerror="this.remove()">
+  <div class="sn"><small>Үүсгэн байгуулагдсан</small><b>2012.06.15</b></div></div>
+</section>
+
+<section class="sec" id="directions">
+ <div class="head"><div><div class="eye">Үйл ажиллагаа</div><h2 class="t">Таван чиглэлээр ажилладаг.</h2></div><p class="muted">Бүртгэлд заасан үйл ажиллагааны чиглэлүүд.</p></div>
+ <div class="dirs">
+  <article class="dir"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg></div><h3>Үл хөдлөх хөрөнгө</h3><p>Амины орон сууц, оффис, техникийн байр, спорт цогцолбор, дэд бүтэц.</p></article>
+  <article class="dir"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></div><h3>Барилга, үйлдвэрлэл</h3><p>Дээврийн засвар, сендвич хана солих, интерьер, орчны тохижилт.</p></article>
+  <article class="dir"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><h3>Барилгын<br>материалын худалдаа</h3><p>БНХАУ-ын барилгын материал, БНПУ-ын керамик плитан.</p></article>
+  <article class="dir"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><h3>Аялал жуулчлал</h3><p>Шар цавын палеонтологийн олдворт газрын байгууламж, тохижилт зэрэг ажил.</p></article>
+ </div>
+ <div class="dist">
+  <div><b>2012</b><span>оноос <strong>БНХАУ-ын</strong> барилгын материалын Монгол дахь онцгой эрхт дистрибьютор.</span></div>
+  <div><b>2016</b><span>оноос <strong>БНПУ-ын</strong> керамик плитаны үйлдвэрүүдийн Монгол дахь онцгой эрхт дистрибьютор.</span></div>
+ </div>
+</section>
+
+<section class="sec road" id="roadmap">
+ <div class="rh">ТӨСЛИЙН БҮРТГЭЛ</div>
+ <h2>13 гэрээ, 2012-оос 2026 он хүртэл.</h2>
+ <div class="tabs" id="tabs"><button class="on" data-f="all">Бүгд (13)</button><button data-f="done">Дууссан (12)</button><button data-f="live">Хэрэгжиж буй (1)</button></div>
+ <div class="rail" id="rail"></div>
+</section>
+
+<section class="sec uk" id="uurkhaichin">
+ <div class="ft">
+  <div class="col">
+   <div class="eye">Хэрэгжиж буй төсөл</div>
+   <h2 class="t">“Уурхайчин-3” амины орон сууцны хороолол</h2>
+   <p class="muted">Улсын баатар “Эрдэнэт үйлдвэр” ТӨҮГ-ын ажилчдыг орон сууцжуулах хөтөлбөрийн хүрээнд Орхон аймгийн Баян-Өндөр сумын Цагаанчулуут уулын зүүн энгэрт баригдаж байна. Люксвүүд групп нь төслийн ерөнхий гүйцэтгэгч. Дэд бүтцийг захиалагчийн хөрөнгөөр, амины орон сууцны барилга угсралтыг гүйцэтгэгчийн хөрөнгөөр хийж, худалдан борлуулна.</p>
+   <div class="kp">
+    <div><b>668</b><span>айл өрх</span></div>
+    <div><b>30,8 га</b><span>нийт талбай</span></div>
+    <div><b>2 450</b><span>хүн амтай байхаар төлөвлөсөн (2035)</span></div>
+    <div><b>1,8 км</b><span>Эрдэнэт хотын төв талбайгаас</span></div>
+   </div>
+   <p class="muted when">Төслийн хугацаа: 2020.05.20 – 2027.12.31</p>
+  </div>
+  <div class="aer"><img src="assets/uurkhaichin-aerial.png" alt="" onerror="this.remove()"></div>
+ </div>
+ <div class="mix">
+  <h3 class="sub">Айлын төрөл</h3>
+  <div class="bar2"><div style="flex:173;background:#c9a46c">186</div><div style="flex:76;background:#9fb58a">63</div><div style="flex:68;background:#d0b9a0">68</div><div style="flex:300;background:#8aa0b4">300</div></div>
+  <div class="leg"><span><i style="background:#c9a46c"></i>Сингл хаус · 173 айл</span><span><i style="background:#9fb58a"></i>Твин хаус · 76 айл</span><span><i style="background:#d0b9a0"></i>Таун хаус · 68 айл</span><span><i style="background:#8aa0b4"></i>Мульт хаус · 300 айл</span></div>
+  <p class="note">Нийт 6 загвар, 110,77–296,97 м² хүртэлх талбайн 21 төрлийн сонголттой.</p>
+ </div>
+ <div class="cols">
+  <div><h3 class="sub">Хорооллын давуу тал</h3>
+   <ul class="ticks">
+    <li>Цахилгаан, дулаан, цэвэр, бохир усны төвийн шугамд бүрэн холбогдсон</li>
+    <li>Үер, борооны ус зайлуулах нэгдсэн систем</li>
+    <li>2 урсгалтай авто зам, 1,5 м явган зам, дугуйн зам</li>
+    <li>Зам дагуу гэрэлтүүлэг, хотхоны хэмжээнд камержуулалт</li>
+    <li>Нас насны онцлогт тохирсон тоглоомын болон амралтын талбай</li>
+    <li>Айл бүр автомашины дулаан зогсоолтой</li>
+    <li>Нэгдсэн хашаа, харуул хамгаалалттай</li>
+    <li>Өмнө нь суурьшил байгаагүй эрүүл, утаагүй бүс</li>
+   </ul></div>
+  <div><h3 class="sub">Баталгаажсан бичиг баримт</h3>
+   <div class="docs">
+    <div class="doc"><span>Инженер геологийн судалгаа</span><small>Барилгын хөгжлийн төв</small><time>2020.06.26</time></div>
+    <div class="doc"><span>Архитектур төлөвлөлтийн даалгавар</span><small>Орхон аймгийн Ерөнхий архитектор</small><time>2020.07.30</time></div>
+    <div class="doc"><span>Хэсэгчилсэн ерөнхий төлөвлөгөө</span><small>Орхон аймгийн Ерөнхий архитектор</small><time>2021.03.26</time></div>
+    <div class="doc"><span>Байгаль орчны нөлөөллийн нарийвчилсан үнэлгээ</span><small>Байгаль орчин, аялал жуулчлалын яам</small><time>2021.04.01</time></div>
+    <div class="doc"><span>Барилгын зураг төсөл</span><small>Барилгын хөгжлийн төв</small><time>2021.06.23</time></div>
+    <div class="doc"><span>Дэд бүтцийн зураг төсөл (авто зам, шугам сүлжээ, үерийн ус, цахилгаан холбоо)</span><small>Барилгын хөгжлийн төв, Зам тээврийн хөгжлийн төв</small><time>2021.05.31 – 07.01</time></div>
+   </div></div>
+ </div>
+ <div class="hr"></div>
+ <h3 class="sub">Ажлын явцын зураг</h3>
+ <div class="gal" id="gal"></div>
+</section>
+
+<section class="sec lic" id="license">
+ <div><div class="eye">Тусгай зөвшөөрөл</div>
+  <h2 class="t">Барилга угсралтын тусгай зөвшөөрөл</h2>
+  <p class="muted">Хүчинтэй хугацаа: 2024.05.21 – 2029.05.21</p>
+  <div class="team">
+   <div><b>74</b><span>үндсэн ажилтан, 2026 оны 2 сарын байдлаар</span></div>
+   <div><b>120–170</b><span>зуны улиралд ажиллах хүч</span></div>
+   <div><b>39</b><span>Бангладеш улсын ажилтан</span></div>
+  </div></div>
+ <div class="ll">
+  <div><b>БА-3.1</b><span>Цутгамал болон угсармал төмөр бетон арагт бүтээцэн, иж бүрэн цутгамал бүтээцэн барилгын угсралт, өргөтгөл, засвар шинэчлэлт, тохижилтын ажил</span></div>
+  <div><b>БА-6.1</b><span>Барилга байгууламжийн дотор ус хангамж, ариутгах татуургын шугам сүлжээ, тоног төхөөрөмж, гадна салбар шугам сүлжээний угсралт</span></div>
+  <div><b>БА-6.2</b><span>Дотор халалт, салхивчийн шугам сүлжээ, хөргөх байгууламж, тоног төхөөрөмж, гадна салбар шугам сүлжээний угсралт</span></div>
+  <div><b>БА-6.3</b><span>Дотор гэрэлтүүлэг, цахилгаан хангамжийн угсралт, тоног төхөөрөмж, гадна салбар шугам сүлжээний угсралт</span></div>
+  <div><b>БА-7.1</b><span>Барилга байгууламжийн засвар, засал чимэглэл, интерьер, орчны тохижилтын ажил</span></div>
+ </div>
+</section>
+
+<section class="sec contact" id="contact">
+ <div style="flex:1;min-width:0"><div class="eye">Холбоо барих</div><h2>Бидэнтэй холбогдоорой.</h2>
+  <div class="info"><div><small>Утас</small><span>(976) 7017-7007</span></div><div><small>Имэйл</small><span>office@luxwood.mn</span></div><div><small>Вэбсайт</small><span>www.luxwood.mn</span></div><div><small>Хаяг</small><span>Улаанбаатар, Сүхбаатар дүүрэг, 3-р хороо, Усны гудамж-28, Рояал тауэр барилга, 6 давхар, 603 тоот</span></div></div></div>
+ <div class="cpic ph"><img src="assets/contact.png" alt="" onerror="this.remove()"></div>
+</section>
+<footer><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="#license">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
+</main>
+<script>
+var R=[
+["2012–2013","Цонжин Болдог цогцолбор","Төв аймаг, Эрдэнэ сум, Цонжин Болдог цогцолборын зоогийн газартай оффисын барилга угсралт","Түмэн хишигтэн ХХК",0],
+["2013","Эрдэнэт фүүдс оффис","","",0],
+["2013","Амарбуянт хийд","","",0],
+["2013–2014","Боловсрол хотхон","","",0],
+["2014–2015","Ровен таун хаус","","",0],
+["2015–2016","Мэдээлэл холбоо · 10 сум","","",0],
+["2016","Шар цавын палеонтологи","","",0],
+["2016–2017","Мэдээлэл холбоо · 15 сум","","",0],
+["2017","Борнуур борлуулах цэг","","",0],
+["2018","Агуулахын дээвэр","","",0],
+["2018–2019","Сэндвич хана солих","","",0],
+["2015–2021","Спорт цогцолбор","","",0],
+["2020–2026","Уурхайчин-3","Уурхайчин-3 хорооллын дэд бүтэц, 668 айлын амины орон сууцны барилга угсралт","Эрдэнэт үйлдвэр ТӨҮГ",1]
+];
+var filt="all",act=12;
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function th(i){return '<span class="th'+(i>4&&i<12?' d':'')+'"><img src="assets/roadmap-p'+(i+1)+'.png" alt="" onerror="this.remove()"></span>'}
+function render(){
+ var h="",list=R.map(function(r,i){return i}).filter(function(i){return filt=="all"||(filt=="live")==!!R[i][4]});
+ if(list.indexOf(act)<0)act=list[0];
+ list.forEach(function(i){var r=R[i];
+  if(i==act){h+='<div class="ex"><div><div class="im"><img src="assets/roadmap-p'+(i+1)+'.png" alt="" onerror="this.remove()"></div><div class="in"><div class="y">'+r[0]+'</div><div class="d">'+esc(r[2]||r[1])+'</div>'+(r[3]?'<div class="c">'+esc(r[3])+'</div>':'')+'<div class="bd'+(r[4]?' lv':'')+'">'+(r[4]?'Хэрэгжиж буй':'Дууссан')+'</div></div></div><div class="more">Дэлгэрэнгүй →</div></div>'}
+  else h+='<button class="rc'+(r[4]?' lv':'')+'" data-i="'+i+'" aria-label="'+esc(r[1])+'">'+th(i)+'<span class="yr">'+r[0]+'</span><span class="nm">'+esc(r[1])+'</span><span class="dot"></span></button>';
+ });
+ document.getElementById("rail").innerHTML=h;
+}
+document.getElementById("rail").addEventListener("click",function(e){var b=e.target.closest(".rc");if(b){act=+b.dataset.i;render()}});
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filt=b.dataset.f;
+ [].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)});render()});
+render();
+var G=["Гадна дулаан, цэвэр ус хангамжийн шугам сүлжээ","Гадна ландшафт","Хороолол доторх авто зам","Дулааны шугам","Загвар 1 барилга","Загвар 2A, 2Б барилга","Загвар 3А, 4А барилга","Загвар 3Б, 4Б барилга","Загвар 5А, 5Б барилга","Загвар 6 барилга"];
+document.getElementById("gal").innerHTML=G.map(function(t,i){return '<div class="gt"><img src="assets/progress-'+(i+1)+'.png" alt="" onerror="this.remove()"><span>'+t+'</span></div>'}).join("");
+</script></body></html>

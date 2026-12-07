@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мэдээ мэдээлэл — Люксвүүд Групп</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.n-intro{position:relative;min-height:249px;border-radius:32px;overflow:hidden;background:var(--ink);border:1px solid var(--line);display:flex;align-items:center;padding:40px 64px}
+.n-intro .bg{position:absolute;right:0;top:0;bottom:0;width:66%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.n-intro .bg.ph{background:linear-gradient(135deg,#2a221b,#14110e)}
+.n-intro .tx{position:relative;z-index:1;max-width:460px}
+.n-intro .eye{font-size:11px;font-weight:700;color:#d5b17b;letter-spacing:0;text-transform:none}
+.n-intro h1{font-weight:400;font-size:48px;line-height:1.15;color:#f4f3f0;margin:6px 0 20px}
+.n-intro p{font-size:15px;line-height:21.7px;color:#c5c6c8}
+.n-top{display:grid;grid-template-columns:782fr 492fr;gap:30px;align-items:start}
+.feat{position:relative;border:1px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden;height:444px;background:var(--ink);display:block}
+.feat .ph{position:absolute;left:0;right:0;top:0;height:330px}
+.feat .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(14,13,11,.95) 100%)}
+.feat .tag{position:absolute;left:25px;top:26px;z-index:2;background:rgba(40,40,40,.8);border-radius:6px;padding:4px 10px;font-weight:700;font-size:13px;color:#e3c594}
+.feat .body{position:absolute;left:24px;right:24px;top:283px;z-index:2}
+.feat time{display:block;font-size:12px;color:#ddd1b8}
+.feat h3{font-weight:400;font-size:26.5px;line-height:29px;color:#f1f0ec;margin:0 0 20px}
+.feat p{font-size:13.8px;line-height:19px;color:#c5c6c8;max-width:560px}
+.feat .go{position:absolute;right:12px;bottom:12px;width:20px;height:20px;margin:0;background:none;border:1px solid #fff;color:#fff;z-index:2}
+.feat .go svg{width:12px;height:12px}
+.feat .go{width:41px;height:41px;right:24px;bottom:34px;background:none;border:0}
+.feat .go svg{width:41px;height:41px}
+.rec{border-top:1px solid rgba(255,255,255,.16)}
+.rec a{display:flex;gap:19px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16);position:relative;transition:.2s}
+.rec a:hover{background:rgba(255,255,255,.04)}
+.rec .ph{width:136px;height:82px;flex:none;border-radius:12px}
+.rec small{display:block;font-size:8.8px;color:#d3b27b;letter-spacing:.3px}
+.rec time{display:block;font-size:10.2px;color:#a5a7a8;margin:3px 0 6px}
+.rec h4{font-weight:400;font-size:13.6px;line-height:19px;color:#e7e7e7}
+.rec .ar{margin-left:auto;flex:none;color:#d3b27b;width:14px;height:12px}
+.n-tabs{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.tabs{display:flex;gap:16px;flex-wrap:wrap}
+.tab{font:400 10.1px/1 Roboto,sans-serif;padding:12px 30px;border-radius:100px;border:1px solid #6b6256;background:none;color:#c6c7c8;cursor:pointer;transition:.2s}
+.tab:hover{border-color:var(--gold)}
+.tab.on{background:linear-gradient(180deg,#ecd1a3,#c9a46c);border-color:#d8b985;color:#252322}
+.n-tabs .arrows{display:flex;gap:22px}
+.n-tabs .arr{width:33px;height:33px;border-color:#fff;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.nc{background:var(--ink);border:1px solid rgba(255,255,255,.16);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:376px;transition:.25s}
+.nc:hover{transform:translateY(-4px);border-color:rgba(201,164,108,.5)}
+.nc .ph{height:172px;border-radius:0}
+.nc .m{display:flex;justify-content:space-between;gap:8px;padding:0 18px;margin-top:13px;font-size:9px}
+.nc .m b{font-weight:400;color:#d0ae76}.nc .m time{font-size:10.2px;color:#777c7f}
+.nc h4{font-weight:400;font-size:15px;line-height:20.5px;color:#f2f2f2;padding:0 18px;margin-top:14px}
+.nc p{font-size:12.3px;line-height:19.3px;color:#c5c6c8;padding:0 18px;margin-top:12px}
+.nc .more{margin-top:auto;padding:0 18px 22px;color:#d6b078;font-size:10.8px;display:flex;align-items:center;gap:14px}
+.nc .more svg{width:12px;height:10px}
+.nc[hidden]{display:none}
+.news-sub{position:relative;border-radius:0;min-height:163px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:30px 64px;background:linear-gradient(180deg,#2a241d,#14110e)}
+.news-sub .ph{position:absolute;inset:0;opacity:.55}
+.news-sub:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,13,11,.85),rgba(14,13,11,.35))}
+.news-sub>div,.news-sub form{position:relative;z-index:2}
+.news-sub .eye{font-weight:400;font-size:10.8px;letter-spacing:0;color:#ddb97e}
+.news-sub h2{font-weight:400;font-size:26.5px;line-height:31px;color:#f3f1ed;margin:6px 0 14px}
+.news-sub p{font-size:13.8px;line-height:19.3px;color:#c5c6c8;max-width:500px}
+.news-sub form{display:flex;gap:8px;flex:none}
+.news-sub label{display:flex;align-items:center;gap:12px;width:242px;height:40px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:0 14px;color:#c5c6c8;background:rgba(14,13,11,.6)}
+.news-sub label svg{width:16px;height:12px;flex:none}
+.news-sub input{background:none;border:0;outline:0;color:#fff;font:400 10px Roboto,sans-serif;width:100%}
+.news-sub input::placeholder{color:#c5c6c8}
+.news-sub button{height:40px;width:113px;border:0;border-radius:8px;background:linear-gradient(180deg,#ecd1a3,#c9a46c);color:#2a2722;font:400 11px Roboto,sans-serif;cursor:pointer}
+.news-sub .ok{position:absolute;left:0;right:0;bottom:-22px;font-size:12px;color:#ddb97e}
+@media(max-width:1100px){
+.n-intro{padding:40px 24px}.n-intro .bg{width:100%;opacity:.5}.n-intro h1{font-size:38px}
+.n-top{grid-template-columns:1fr}
+.cards{grid-template-columns:repeat(2,1fr)}
+.news-sub{flex-direction:column;align-items:flex-start;padding:30px 24px}
+.n-tabs{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:640px){
+.n-intro h1{font-size:32px}
+.feat{height:auto;padding-bottom:24px}.feat .ph{position:relative;height:210px}
+.feat .body{position:relative;left:auto;right:auto;top:auto;padding:0 18px;margin-top:-70px}
+.feat h3{font-size:21px;line-height:25px;margin-bottom:14px}
+.feat .tag{top:16px;left:16px}.feat .go{display:none}
+.rec .ph{width:104px;height:70px}
+.cards{grid-template-columns:1fr}
+.tabs{gap:10px}.tab{padding:11px 16px}
+.news-sub form{flex-direction:column;width:100%}.news-sub label{width:100%}.news-sub button{width:100%}
+}
+</style></head><body>
+<header class="bar"><div class="in">
+ <a class="logo" href="index.html"><img src="assets/logo.png" alt="Luxwood Group" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a>
+ <nav class="nav"><b>Мэдээ мэдээлэл</b><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" target="_blank" rel="noopener">Miners Villa ↗</a><span class="globe"></span></nav>
+</div></header>
+<main>
+<section class="n-intro">
+ <div class="bg ph"><img src="assets/news-hero.png" alt="" onerror="this.remove()"></div>
+ <div class="tx"><div class="eye">NEWS</div><h1>Мэдээ мэдээлэл</h1>
+ <p>Luxwood Group болон түүний охин компаниудын шинэ ажил, төслийн явц, хамтын ажиллагаа, салбарын чиг хандлагын талаарх хамгийн сүүлийн үеийн мэдээллийг хүлээн аваарай.</p></div>
+</section>
+
+<section class="n-top">
+ <a class="feat" href="#">
+  <div class="ph"><img src="assets/news-featured.png" alt="" onerror="this.remove()"></div>
+  <span class="tag">ТӨСӨЛ</span>
+  <div class="body"><time>2025.08.12</time><h3>Miners Villa төслийн бүтээн байгуулалтын явц 60%-д хүрлээ</h3>
+  <p>Эрдэнэт хотын хамгийн шилдэг байршилд хэрэгжиж буй Miners Villa хаус хотхоны бүтээн байгуулалтын ажил төлөвлөгөөний дагуу үргэлжилж байна.</p></div>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10" fill="#fff" stroke="none"/><path d="M6.5 12h10M12.5 8l4 4-4 4" stroke="#111"/></svg></span>
+ </a>
+ <div class="rec" id="rec"></div>
+</section>
+
+<section class="n-tabs">
+ <div class="tabs" id="tabs"></div>
+ <div class="arrows"><button class="arr" id="prev" aria-label="Өмнөх"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button class="arr" id="next" aria-label="Дараах"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></div>
+</section>
+<section class="cards" id="cards"></section>
+
+<section class="news-sub">
+ <div class="ph"><img src="assets/news-newsletter.png" alt="" onerror="this.remove()"></div>
+ <div><div class="eye">— МЭДЭЭЛЛИЙН МЭДЭЭЛЭЛ</div><h2>Шинэ мэдээг хамгийн түрүүнд аваарай</h2>
+ <p>Luxwood Group-ийн хамгийн сүүлийн үеийн мэдээ, төслүүдийн мэдээллийг имэйл хаягаараа хүлээн авна уу.</p></div>
+ <form id="sub"><label><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1"><rect x=".5" y=".5" width="15" height="11" rx="1.5"/><path d="M1 1.5l7 5.5 7-5.5"/></svg><input type="email" required placeholder="Имэйл хаягаа оруулна уу" aria-label="Имэйл"></label><button type="submit">Бүртгүүлэх</button></form>
+</section>
+
+<footer><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="#">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
+</main>
+<script>
+var AR='<svg viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 6h12M8 1.5L12.5 6 8 10.5"/></svg>';
+var R=[["КОМПАНИЙН МЭДЭЭ","2025.08.05","Luxwood Group 2025 оны<br>шинэ стратеги төлөвлөгөөгөө танилцууллаа"],["БАРИЛГА, ҮЙЛДВЭРЛЭЛ","2025.07.28","Барилгын материалын шинэ<br>цуврал бүтээгдэхүүн зах зээлд гарлаа"],["НИЙГМИЙН ХАРИУЦЛАГА","2025.07.20","Эрдэнэт хотод ногоон байгууламж<br>нэмэх төсөл эхэллээ"],["ХАМТЫН АЖИЛЛАГАА","2025.07.15","Олон улсын түншүүдтэй стратегийн<br>хамтын ажиллагаа өргөжлөө"]];
+document.getElementById("rec").innerHTML=R.map(function(r,i){return '<a href="#"><div class="ph"><img src="assets/news-recent'+(i+1)+'.png" alt="" onerror="this.remove()"></div><div><small>'+r[0]+'</small><time>'+r[1]+'</time><h4>'+r[2]+'</h4></div><span class="ar">'+AR+'</span></a>'}).join("");
+var C=[["КОМПАНИЙН МЭДЭЭ","2025.08.01","Luxwood Group шинэ оффисын төвдөө нүүж орлоо","Ажилтнуудын тав тух, үр бүтээмжийг дээшлүүлэх зорилгоор шинэ оффисын төвд нүүж орлоо."],["ТӨСӨЛ","2025.07.18","Miners Villa – Загварын байшингийн үзэсгэлэнгийн нээлт боллоо","Хаусны загвар, төлөвлөлт, интерьерийн шийдлүүдийг танилцуулах үзэсгэлэн амжилттай зохион байгуулагдлаа."],["БАРИЛГА, ҮЙЛДВЭРЛЭЛ","2025.07.10","EPS + Stone FIBER фасадны материалын анхны багц ирлээ","Өндөр дулаан тусгаарлалттай, галд тэсвэртэй, орчин үеийн фасадны материалыг төслийн барилгад ашиглана."],["НИЙГМИЙН ХАРИУЦЛАГА","2025.06.25","Эрдэнэт хотын хүүхдийн спортын талбайг тохижууллаа","Орон нутгийн хүүхэд залуусын эрүүл мэнд, чөлөөт цагийг дэмжих зорилгоор спортын талбайг тохижуулж дууслаа."]];
+var T=[["Бүгд",""],["Компанийн мэдээ","КОМПАНИЙН МЭДЭЭ"],["Төслүүд","ТӨСӨЛ"],["Барилга, үйлдвэрлэл","БАРИЛГА, ҮЙЛДВЭРЛЭЛ"],["Нийгмийн хариуцлага","НИЙГМИЙН ХАРИУЦЛАГА"],["Хамтын ажиллагаа","ХАМТЫН АЖИЛЛАГАА"]];
+var cards=document.getElementById("cards"),tabs=document.getElementById("tabs");
+cards.innerHTML=C.map(function(c,i){return '<a class="nc" href="#" data-c="'+c[0]+'"><div class="ph"><img src="assets/news-card'+(i+1)+'.png" alt="" onerror="this.remove()"></div><div class="m"><b>'+c[0]+'</b><time>'+c[1]+'</time></div><h4>'+c[2]+'</h4><p>'+c[3]+'</p><span class="more">Дэлгэрэнгүй '+AR+'</span></a>'}).join("");
+tabs.innerHTML=T.map(function(t,i){return '<button class="tab'+(i?'':' on')+'" data-c="'+t[1]+'">'+t[0]+'</button>'}).join("");
+function filt(c){[].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.getAttribute("data-c")===c)});[].forEach.call(cards.children,function(n){n.hidden=!!c&&n.getAttribute("data-c")!==c})}
+tabs.onclick=function(e){var b=e.target.closest(".tab");if(b)filt(b.getAttribute("data-c"))};
+var ti=0;function step(d){var o=[""].concat(T.slice(1).map(function(t){return t[1]}));ti=(ti+d+o.length)%o.length;filt(o[ti])}
+document.getElementById("prev").onclick=function(){step(-1)};
+document.getElementById("next").onclick=function(){step(1)};
+document.getElementById("sub").onsubmit=function(e){e.preventDefault();var s=document.createElement("div");s.className="ok";s.textContent="Баярлалаа!";this.appendChild(s);this.reset()};
+</script></body></html>
