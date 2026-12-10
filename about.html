@@ -148,6 +148,8 @@ background:radial-gradient(ellipse 330px 330px at 50% 6%,rgba(255,235,200,.10),t
 .doc{grid-template-columns:1fr}.doc time{grid-column:1;grid-row:auto}.dist div{flex-direction:column;align-items:flex-start;gap:8px}
 .pg h2.t{font-size:30px;line-height:36px}.pg .about h2{font-size:28px;line-height:36px}.pg .contact h2{font-size:34px;line-height:40px}
 .bar2 div{padding:0 6px;font-size:11px}.ex{min-width:260px}.ll div{flex-direction:column;gap:4px}}
+.hero .wm{--lx:50%;--ly:50%;background:radial-gradient(circle 160px at var(--lx) var(--ly),#fff1d3 0%,#c8ab8f 35%,rgba(255,255,255,.26) 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+@media(prefers-reduced-motion:reduce){.hero .wm{background:none;color:rgba(255,255,255,.26)}}
 </style></head><body class="pg">
 <header class="bar"><div class="in">
  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Luxwood Group" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a>
@@ -315,4 +317,4 @@ document.getElementById("tabs").addEventListener("click",function(e){var b=e.tar
 render();
 var G=["Гадна дулаан, цэвэр ус хангамжийн шугам сүлжээ","Гадна ландшафт","Хороолол доторх авто зам","Дулааны шугам","Загвар 1 барилга","Загвар 2A, 2Б барилга","Загвар 3А, 4А барилга","Загвар 3Б, 4Б барилга","Загвар 5А, 5Б барилга","Загвар 6 барилга"];
 document.getElementById("gal").innerHTML=G.map(function(t,i){return '<div class="gt"><img src="assets/progress-'+(i+1)+'.png" alt="" onerror="this.remove()"><span>'+t+'</span></div>'}).join("");
-</script></body></html>
+</script><script>(()=>{const h=document.querySelector('.hero'),w=h?.querySelector('.wm');if(!w)return;h.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=w.getBoundingClientRect();w.style.setProperty('--lx',e.clientX-r.left+'px');w.style.setProperty('--ly',e.clientY-r.top+'px')});h.addEventListener('pointerleave',()=>{w.style.setProperty('--lx','50%');w.style.setProperty('--ly','50%')})})();</script></body></html>
