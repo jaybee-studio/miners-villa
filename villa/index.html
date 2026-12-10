@@ -489,7 +489,7 @@ function initXP(){
   HOUSES.forEach((h,idx)=>{
     const g=new THREE.Group();g.position.set((h.x-.5)*W,0,(h.y-.5)*D);g.userData={h,idx};
     let geo;
-    if(h.r){const [w,d,a]=h.r;geo=blockGeo(h.t,w*S,d*S);g.rotation.y=-a*Math.PI/180}
+    if(h.r){const [w,d,a]=h.r;geo=blockGeo(h.t,w*S,d*S);g.rotation.y=a*Math.PI/180}
     else{geo=houseGeo(h.t);g.rotation.y=rowRotation(h)}
     const m=new THREE.Mesh(geo,baseM[h.t]);m.castShadow=true;m.receiveShadow=true;m.userData.g=g;g.add(m);pick.push(m);scene.add(g);hgroups.push(g);
   });
