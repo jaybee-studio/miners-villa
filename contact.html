@@ -32,19 +32,19 @@
 .cc{min-width:0}
 .cc p{font-size:14px}
 .cc a,.ci a{ text-decoration:underline;text-underline-offset:3px }
-a:focus-visible,button:focus-visible{outline:2px solid #dbb578;outline-offset:4px}
+main a:focus-visible,main button:focus-visible{outline:2px solid #dbb578;outline-offset:4px}
 .cta{gap:clamp(24px,6vw,120px)}
 .cta h2{width:auto;flex:1;min-width:0;font-size:clamp(36px,4vw,58px)}
 .cta .ci{width:auto;flex:1;min-width:0;line-height:1.6;overflow-wrap:anywhere}
 footer nav{flex-wrap:wrap;gap:12px 25px}
 footer span{color:#a5a7a8}
-.nav .current{background:rgba(51,51,51,.66);border-top:2px solid #ff8d28}
-.menu-toggle{display:none;background:transparent;color:#fff;border:1px solid #777;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
-@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-toggle{display:block}.nav.open{display:flex;position:absolute;top:100%;left:0;right:0;background:#131312;flex-direction:column;align-items:stretch;padding:16px 24px;max-height:70vh;overflow:auto}.cta h2,.cta .ci{flex:auto}}
+
+
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cta h2,.cta .ci{flex:auto}}
 @media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.cc{padding:28px 18px}.chead h1{font-size:32px}.cta h2{font-size:36px}}
 
 /* Contact typography */
-body{font-family:Roboto,Arial,sans-serif;font-weight:400;line-height:1.6}
+main{font-family:Roboto,Arial,sans-serif;font-weight:400;line-height:1.6}
 .chead .eye{font-size:12px;font-weight:500;line-height:1.5;letter-spacing:2.16px}
 .chead h1{font-size:40px;font-weight:500;line-height:1.2;letter-spacing:-.02em}
 .chead p{font-size:15px;font-weight:400;line-height:1.6}
@@ -52,7 +52,7 @@ body{font-family:Roboto,Arial,sans-serif;font-weight:400;line-height:1.6}
 .cc p{font-size:14px;font-weight:400;line-height:1.6}
 .cta h2{font-size:44px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
 .cta .ci{font-size:16px;font-weight:400;line-height:1.6}
-.nav,.menu-toggle{font-size:15px;line-height:1.5;font-weight:400}
+
 footer span,footer nav{font-size:12px;line-height:1.5;font-weight:400}
 @media(max-width:640px){
 .chead .eye{font-size:11px}
@@ -63,7 +63,7 @@ footer span,footer nav{font-size:12px;line-height:1.5;font-weight:400}
 </style></head><body>
 <header class="bar"><div class="in">
  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Luxwood Group" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a>
- <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="contact-nav">Цэс ☰</button><nav class="nav" id="contact-nav" aria-label="Үндсэн цэс"><a href="news.html">Мэдээ мэдээлэл</a><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a class="current" href="contact.html" aria-current="page">Холбоо барих</a><a href="villa/" target="_blank" rel="noopener">Miners Villa ↗</a></nav>
+ <nav class="nav"><a href="news.html">Мэдээ мэдээлэл</a><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><b aria-current="page">Холбоо барих</b><a href="villa/" target="_blank" rel="noopener">Miners Villa ↗</a><span class="globe"></span></nav>
 </div></header>
 <main>
 <section class="sec c1">
@@ -82,10 +82,4 @@ footer span,footer nav{font-size:12px;line-height:1.5;font-weight:400}
 </section>
 <footer><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a></nav></footer>
 </main>
-<script>
-const toggle=document.querySelector('.menu-toggle'), nav=document.getElementById('contact-nav');
-function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}
-toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();toggle.focus()}});
-nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
-</script></body></html>
+</body></html>
