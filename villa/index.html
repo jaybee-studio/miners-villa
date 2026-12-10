@@ -393,7 +393,7 @@ const FURN={
 't4a-0':[['counter',22,53,75,13],['counter',82,77,16,30],['island',21,85,36,18],['table',28,147,40,21],['sofa',82,190,18,63,'e'],['table',48,208,19,26],['car',158,25,38,100],['wc',168,185,10,12],['sink',140,193,10,8],['stair',142,215,78,42,'e'],['wardrobe',102,55,12,50]],
 't4a-1':[['bed',12,58,50,32,'n'],['desk',11,98,20,15],['wardrobe',11,127,46,22],['wardrobe',14,162,83,11],['bed',34,203,57,44,'e'],['bed',141,30,56,60,'n'],['wardrobe',157,147,53,13],['desk',161,100,33,15],['wc',175,190,9,10],['tub',180,168,30,28],['stair',129,217,70,40,'w']]
 };
-[0,1,2].forEach(i=>FURN['t3b-'+i]=FURN['t3a-'+i]);
+// 3B has distinct plans; do not reuse unverified 3A furniture coordinates.
 
 /* ---------- 3D ---------- */
 let xpSync=null;
@@ -470,8 +470,8 @@ function initXP(){
     return geoCache[id]=toGeo(g,-D0*.12);
   }
   function blockGeo(id,L,Dp){
-    const key=id+'|'+L.toFixed(1)+'|'+Dp.toFixed(1);if(geoCache[key])return geoCache[key];
-    const g=mkG(),body=new THREE.Color(BY[id].color).lerp(CW,.26),uw=id==='6'?2.1:1.5,n=Math.max(2,Math.round(L/uw)),w=L/n,H=id==='6'?3.5:3.3,d=Dp*.9;
+    const key=id+'|'+L.toFixed(3)+'|'+Dp.toFixed(3);if(geoCache[key])return geoCache[key];
+    const g=mkG(),body=new THREE.Color(BY[id].color).lerp(CW,.26),uw=id==='6'?2.1:1.5,n=Math.max(1,Math.round(L/uw)),w=L/n,H=id==='6'?3.5:3.3,d=Dp*.9;
     for(let k=0;k<n;k++){
       const cx=-L/2+w*(k+.5),zo=k%2?.12:-.08,alt=k%2,zf=zo+d/2;
       bxg(g,cx,0,zo,w*.985,H*.5,d,alt?body:body.clone().lerp(CW,.3));
@@ -483,12 +483,14 @@ function initXP(){
     return geoCache[key]=toGeo(g,0);
   }
   const bg=new THREE.BoxGeometry(1,1,1);
-  const pick=[],hgroups=[],rot=-16*Math.PI/180;
+  const pick=[],hgroups=[];
+  // Map rows run diagonally in either direction; infer the local row axis from same-type neighbours.
+  function rowRotation(h){const ns=HOUSES.filter(q=>q!==h&&q.t===h.t&&!q.r).map(q=>({dx:(q.x-h.x)*W,dz:(q.y-h.y)*D})).filter(q=>Math.abs(q.dx)>1.4&&Math.abs(q.dx)<5&&Math.abs(q.dz)<2.2&&Math.abs(q.dz/q.dx)<.65).sort((a,b)=>Math.hypot(a.dx,a.dz)-Math.hypot(b.dx,b.dz));const q=ns[0];return q?-Math.atan(q.dz/q.dx):-16*Math.PI/180;}
   HOUSES.forEach((h,idx)=>{
     const g=new THREE.Group();g.position.set((h.x-.5)*W,0,(h.y-.5)*D);g.userData={h,idx};
     let geo;
-    if(h.r){const [w,d,a]=h.r;geo=blockGeo(h.t,w*S*.9,d*S*.9);g.rotation.y=a*Math.PI/180}
-    else{geo=houseGeo(h.t);g.rotation.y=rot}
+    if(h.r){const [w,d,a]=h.r;geo=blockGeo(h.t,w*S,d*S);g.rotation.y=-a*Math.PI/180}
+    else{geo=houseGeo(h.t);g.rotation.y=rowRotation(h)}
     const m=new THREE.Mesh(geo,baseM[h.t]);m.castShadow=true;m.receiveShadow=true;m.userData.g=g;g.add(m);pick.push(m);scene.add(g);hgroups.push(g);
   });
   // orbit
@@ -594,8 +596,8 @@ function initXP(){
   function setDollLevel(i){doll.lv=i;doll.levels.forEach((l,k)=>{l.g.visible=k<=i;l.walls.scale.y=(k===i)?1.3/LH:1;l.ce.visible=k<i})}
   function hideDoll(){if(!doll)return;scene.remove(doll.root);doll.g.visible=true;doll.hid.forEach(o=>o.visible=true);doll=null;st.fly=0}
   function showDoll(g){
-    hideDoll();const id=g.userData.h.t;if(!BY[id].img||BY[id].nop||!PLANS||g.userData.h.r)return false;
-    const h=makeHouse(id,true),S=.3;h.root.scale.set(S,.001,S);h.root.rotation.y=rot;h.root.position.copy(g.position);h.root.position.y=.03;scene.add(h.root);
+    hideDoll();const id=g.userData.h.t;if(!BY[id].img||BY[id].nop||!PLANS?.[BY[id].img]?.length||g.userData.h.r)return false;
+    const h=makeHouse(id,true);const local=g.children[0].geometry;local.computeBoundingBox();const footprint=local.boundingBox.getSize(new THREE.Vector3());const S=Math.min(footprint.x/Math.max(...h.levels.map(l=>l.Wm)),footprint.z/Math.max(...h.levels.map(l=>l.Hm)));h.root.scale.set(S,.001,S);h.root.rotation.y=g.rotation.y;h.root.position.copy(g.position);h.root.position.y=.03;scene.add(h.root);
     g.visible=false;doll={root:h.root,levels:h.levels,g,id,S,t0:performance.now(),lv:0,hid:[]};hgroups.forEach(o=>{if(o!==g&&!o.userData.h.r&&o.position.distanceTo(g.position)<4.6){o.visible=false;doll.hid.push(o)}});setDollLevel(Math.min(1,h.levels.length-1));
     st.tx=g.position.x;st.tz=g.position.z;st.tr=8;st.ph=.55;st.fly=1;return true;
   }
@@ -615,7 +617,7 @@ function initXP(){
     const t=BY[I.type];const lv=t.levels[I.lv];const p=I.levels[I.lv].p;
     hud.classList.toggle('orbit',I.top);
     hud.innerHTML=`<div class="ih-top"><button class="chip" id="iexit">← Хотхон руу</button><div class="ih-title"><div class="eyebrow">${lbl(t)} · ${t.kind}</div><b>${lv[0]}</b></div></div>
-    <div class="ih-lv">${t.levels.map((l,i)=>`<button class="chip ${i===I.lv?'on':''}" data-i="${i}">${l[0].replace(' давхар','')}</button>`).join('')}<span class="ih-sep"></span><button class="chip ${I.top?'':'on'}" id="iwalk">Алхах</button><button class="chip ${I.top?'on':''}" id="iorbit">Давхрын зураг</button></div>
+    <div class="ih-lv">${t.levels.slice(0,I.levels.length).map((l,i)=>`<button class="chip ${i===I.lv?'on':''}" data-i="${i}">${l[0].replace(' давхар','')}</button>`).join('')}<span class="ih-sep"></span><button class="chip ${I.top?'':'on'}" id="iwalk">Алхах</button><button class="chip ${I.top?'on':''}" id="iorbit">Давхрын зураг</button></div>
     <div class="ih-map" id="imap" style="aspect-ratio:${p.w}/${p.h}"><img src="${p.tex}" alt="Давхрын төлөвлөгөө" draggable="false"><i id="idot"></i></div>
     <div class="ih-card"><div class="k">Өрөөнүүд</div><table>${lv[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')}</table></div>
     <div class="ih-hint">${I.top?'Чирж эргүүлнэ · Скролл / хуруугаар томруулна · Өрөө дээр дарж орно':'Чирж эргэнэ · W A S D / сумаар алхана · Зураг дээр дарж шилжинэ'}</div>
@@ -632,6 +634,7 @@ function initXP(){
     const id=g.userData.h.t;
     if(!BY[id].img||BY[id].nop){toast('Энэ загварын дотор талын мэдээлэл байхгүй байна');return}
     if(!PLANS){toast('Төлөвлөгөө ачаалж байна, дахин оролдоно уу');return}
+    if(!PLANS[BY[id].img]?.length){toast('Энэ загварын 3D дотор төлөвлөгөө одоогоор байхгүй байна');return}
     $('#xpanel').classList.remove('on');$('#xtag').style.display='none';
     st.tx=g.position.x;st.tz=g.position.z;st.tr=7;st.ph=1.15;st.fly=1;
     setTimeout(()=>{fade.style.opacity=1},750);
@@ -703,7 +706,7 @@ function initXP(){
     clouds.forEach(c=>{c.position.x+=.03;if(c.position.x>260)c.position.x=-260});
     if(doll){const k=Math.min(1,(performance.now()-doll.t0)/1000),e=1-Math.pow(1-k,3);doll.root.scale.y=doll.S*(.001+e)}
     st.r+=(st.tr-st.r)*(st.fly?.09:.06);if(st.fly){st.tx+=0;}if(!drag&&!cur&&!st.fly)st.th+=.0007;place();renderer.render(scene,cam);
-    if(cur){v.copy(cur.position);v.y=4;v.project(cam);const w=box.clientWidth,h=box.clientHeight;tag.style.display=v.z<1?'block':'none';tag.style.left=(v.x*.5+.5)*w+'px';tag.style.top=(-v.y*.5+.5)*h+'px'}
+    if(cur){const bounds=new THREE.Box3().setFromObject(cur);v.copy(cur.position);v.y=bounds.max.y+.25;v.project(cam);const w=box.clientWidth,h=box.clientHeight;tag.style.display=v.z>-1&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1?'block':'none';tag.style.left=(v.x*.5+.5)*w+'px';tag.style.top=(-v.y*.5+.5)*h+'px'}
   }catch(err){loopErr=true;fb('3D алдаа гарлаа: '+(err&&err.message||err))}})();
 }
 
