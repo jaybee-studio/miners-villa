@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Miners Villa · Борлуулалтын удирдлага</title>
+<style>
+:root{--ink:#182d23;--text:#1d3027;--muted:#526358;--line:#dcd5c5;--paper:#fffdf7;--plaster:#f3efe4;--green:#214a37;--gold:#e5c692}
+*{box-sizing:border-box}body{margin:0;background:var(--plaster);color:var(--text);font:15px/1.5 system-ui,sans-serif}[hidden]{display:none!important}
+button,input{font:inherit}button,.back{cursor:pointer;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-decoration:none;font-weight:650}button:focus-visible,input:focus-visible,.back:focus-visible{outline:3px solid #a4722b;outline-offset:2px}button:hover{border-color:#527559}button.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.brand{color:var(--gold);font-weight:750;letter-spacing:.13em;font-size:12px}.login{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.editorial{color:#fcf3df;background:var(--ink);padding:clamp(26px,7vw,110px);display:flex;flex-direction:column;justify-content:center}.editorial h1{font:normal clamp(38px,5vw,74px)/1.06 Georgia,serif;max-width:12ch;margin:12px 0}.editorial p{max-width:44ch;color:#e4ddcd}.authwrap{display:grid;place-items:center;padding:22px}.auth,.panel{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px}.auth{max-width:410px}.auth h2,h2,h3,p{margin:0}.auth label{display:block;margin:12px 0 6px;font-weight:650}.auth input,.search{width:100%;padding:9px;border:1px solid #a8b0a7;border-radius:8px;background:#fff}.auth button{width:100%;margin-top:13px}.sub{color:var(--muted);font-size:13px}.error{color:#a12a20;margin-top:8px}.top{background:var(--ink);color:#fbf1db;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(18px,calc((100vw - 1280px)/2))}
+main{max-width:1316px;margin:auto;padding:17px 18px 38px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.head h1{margin:0;font:normal 37px/1.12 Georgia,serif}.demo{background:#ede0bf;color:#654c25;font-size:12px;font-weight:750;padding:5px 9px;border-radius:5px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.metrics button{text-align:left}.metrics b{display:block;font:normal 29px/1.12 Georgia,serif}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:12px;align-items:start}.panel{min-width:0;padding:16px}.headrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.search{max-width:270px}.table{display:grid;gap:4px}.row{display:grid;grid-template-columns:1fr .7fr 1.2fr minmax(108px,auto);align-items:center;gap:6px;width:100%;text-align:left;font-size:14px}.row[aria-pressed=true]{color:var(--text);background:#e7ede5;border-color:#6b8a75}.column{border:0;background:none;padding:3px 12px;color:var(--muted);font-size:12px;cursor:initial}.badge{display:inline-block;justify-self:start;background:#ddebdc;color:#2e553a;border-radius:15px;padding:3px 8px;font-size:12px;font-weight:700}.reserved{background:#f3e0b5;color:#5c431d}.sold{background:#e6e8e3;color:#4a554e}.detail h2{font:normal 32px/1.15 Georgia,serif;margin:6px 0 9px}.detail hr{border:0;border-top:1px solid var(--line);margin:14px 0}.detail dl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.detail dd{margin:0;font-weight:650}.detail dt{color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.history{margin-top:12px}.history summary{cursor:pointer;font-weight:650}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:800px){.login,.layout{grid-template-columns:1fr}.editorial{padding:28px}.editorial h1{max-width:none}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:470px){.row{grid-template-columns:1fr 1fr}.column{display:none}.head h1{font-size:31px}.top{padding-inline:12px}.search{max-width:none}}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+<section class="editorial"><div class="brand">MINERS VILLA · /ADMIN/</div><h1>Борлуулалтын удирдлага</h1><p>Айлын төлөв, ирсэн хүсэлт, гэрээний бэлтгэлээ нэг самбараас хяна.</p></section>
+<div class="authwrap">
+<form class="auth" id="gate" autocomplete="off">
+<h2>Нэвтрэх</h2><p class="sub">Демо: <b>admin</b> гэж оруулаад нууц үгийг хоосон үлдээнэ.</p>
+<label for="username">Нэвтрэх нэр</label><input id="username" required autocomplete="off" spellcheck="false" autocapitalize="none" value="admin">
+<label for="password">Нууц үг</label><input type="password" id="password" autocomplete="new-password" aria-describedby="demo-note">
+<p class="sub" id="demo-note">Жишээ өгөгдөлтэй. Жинхэнэ нууц үгээ энд бүү оруулаарай.</p>
+<p id="error" class="error" role="alert" hidden></p><button class="primary">Нэвтрэх</button>
+</form>
+</div></div>
+<div id="workspace" hidden>
+<header class="top"><span class="brand">MINERS VILLA · БОРЛУУЛАЛТ</span><button id="logout">Гарах</button></header>
+<main><div class="head"><div><h1 id="title" tabindex="-1">Борлуулалтын самбар</h1><p class="sub">Айлын төлөв, хүсэлт, гэрээний явц</p></div><span class="demo">ДЕМО · ӨГӨГДӨЛ ЭНЭ ХӨТӨЧИД</span></div>
+<div class="metrics" id="metrics" aria-label="Төлвөөр шүүх"></div>
+<div class="layout"><section class="panel"><div class="headrow"><h2>Айлын бүртгэл</h2><input class="search" type="search" id="search" aria-label="Айлын дугаар эсвэл загвараар хайх" placeholder="Айлын дугаар, загвар…"></div><div class="table" id="units"></div></section>
+<aside class="panel detail" id="detail" aria-label="Сонгосон айлын мэдээлэл"></aside></div>
+<details class="panel history"><summary>Өөрчлөлтийн түүх</summary><div id="history"></div></details>
+<p class="visually-hidden" id="feedback" role="status"></p></main>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SESSION='mv-admin-session-demo-v1', STORE='mv-admin-data-demo-v1';
+const status={free:'Сул',reserved:'Захиалгатай',sold:'Зарагдсан'};
+const stages={new:'Шинэ хүсэлт',held:'Захиалга баталгаажсан',draft:'Гэрээний ноорог бэлэн',booked:'Оффисын цаг товлосон',signed:'Гарын үсэг зурсан гэж бүртгэсэн',closed:'Хүсэлт хаагдсан'};
+const seed=()=>({units:[
+ {id:'Ж-501',type:'5A',area:'212.73',price:495000000,state:'free',step:'new',version:0},
+ {id:'Ж-502',type:'5B',area:'266.09',price:610000000,state:'reserved',step:'booked',version:1},
+ {id:'Ж-601',type:'6A',area:'126.00',price:290000000,state:'sold',step:'signed',version:1},
+ {id:'Ж-602',type:'6B',area:'125.21',price:285000000,state:'free',step:null,version:0}
+],events:[]});
+let data=seed(),authed=false,filter='all',active='Ж-501';
+try{const raw=localStorage.getItem(STORE);if(raw)data=JSON.parse(raw);authed=sessionStorage.getItem(SESSION)==='yes'}catch{}
+const fmt=n=>new Intl.NumberFormat('mn-MN').format(n)+' ₮';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shell(focus=false){$('login').hidden=authed;$('workspace').hidden=!authed;if(authed){draw();if(focus)$('title').focus()}else if(focus)$('username').focus()}
+$('gate').addEventListener('submit',e=>{
+ e.preventDefault();
+ const ok=$('username').value.trim()==='admin'&&$('password').value==='';
+ $('password').value='';
+ if(!ok){$('error').textContent='Демо нэвтрэх нэр: admin. Нууц үгийг хоосон үлдээнэ.';$('error').hidden=false;return}
+ $('error').hidden=true;authed=true;try{sessionStorage.setItem(SESSION,'yes')}catch{}shell(true)
+});
+$('logout').onclick=()=>{authed=false;try{sessionStorage.removeItem(SESSION)}catch{}$('search').value='';filter='all';$('units').replaceChildren();$('detail').replaceChildren();$('history').replaceChildren();shell(true)};
+$('search').addEventListener('input',()=>draw());
+const act=(key,label,pri=true)=>'<button data-action="'+key+'"'+(pri?' class="primary"':'')+'>'+label+'</button>';
+function draw(){
+ if(!authed)return;
+ const q=$('search').value.trim().toLocaleLowerCase(),found=data.units.filter(x=>(filter==='all'||filter===x.state)&&(x.id+' '+x.type).toLocaleLowerCase().includes(q));
+ if(!found.some(x=>x.id===active))active=found[0]?.id||null;
+ $('metrics').innerHTML=['all',...Object.keys(status)].map(k=>'<button data-filter="'+k+'" aria-pressed="'+(filter===k)+'"><b>'+data.units.filter(x=>k==='all'||x.state===k).length+'</b>'+(status[k]||'Бүх айл')+'</button>').join('');
+ $('units').innerHTML='<div class="row column"><span>Дугаар</span><span>Загвар</span><span>Жишээ үнэ</span><span>Төлөв</span></div>'+found.map(x=>'<button class="row" data-id="'+esc(x.id)+'" aria-pressed="'+(x.id===active)+'"><b>'+esc(x.id)+'</b><span>'+esc(x.type)+'</span><span>'+fmt(x.price)+'</span><span class="badge '+x.state+'">'+status[x.state]+'</span></button>').join('')+(found.length?'':'<p class="sub">Тохирох айл олдсонгүй.</p>');
+ const u=found.find(x=>x.id===active);
+ const controls=!u?'':u.step==='new'?act('hold','Захиалга батлах')+act('close','Хүсэлт хаах',false):u.step==='held'?act('draft','Ноорог бэлдэх')+act('close','Хүсэлт хаах',false):u.step==='draft'?act('draft','Ноорог шинэчлэх')+act('close','Хүсэлт хаах',false):u.step==='booked'?act('sign','Гарын үсэг зурсан')+act('close','Хүсэлт хаах',false):'';
+ $('detail').innerHTML=u?'<span class="badge '+u.state+'">'+status[u.state]+'</span><h2>'+esc(u.id)+' · '+esc(u.type)+'</h2><dl><dt>Талбай</dt><dd>'+esc(u.area)+' м²</dd><dt>Жишээ үнэ</dt><dd>'+fmt(u.price)+'</dd></dl><hr><h3>Хүсэлт, гэрээ</h3><p class="sub">'+(stages[u.step]||'Ирсэн хүсэлт байхгүй.')+'</p>'+(u.version?'<p class="sub">Ноорог v'+Number(u.version)+'</p>':'')+(controls?'<div class="actions">'+controls+'</div>':''):'<p class="sub">Айл сонгоход дэлгэрэнгүй мэдээлэл гарна.</p>';
+ $('history').innerHTML=data.events.length?'<ul>'+data.events.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="sub">Одоогоор өөрчлөлт хийгээгүй.</p>';
+}
+$('workspace').addEventListener('click',e=>{
+ if(!authed)return;
+ const f=e.target.closest('[data-filter]'),row=e.target.closest('[data-id]'),b=e.target.closest('[data-action]');
+ if(f){filter=f.dataset.filter;draw();document.querySelector('[data-filter="'+filter+'"]').focus();return}
+ if(row){active=row.dataset.id;draw();document.querySelector('[data-id="'+active+'"]').focus();return}
+ if(!b)return;
+ const u=data.units.find(x=>x.id===active);if(!u)return;
+ switch(b.dataset.action){
+ case 'hold':if(u.step!=='new'||u.state!=='free')return;u.step='held';u.state='reserved';break;
+ case 'draft':if(!['held','draft'].includes(u.step)||u.state!=='reserved')return;u.step='draft';u.version++;break;
+ case 'sign':if(u.step!=='booked'||u.state!=='reserved'||!confirm('Оффист заасан гэрээнд гарын үсэг зурсан уу? Демо төлөвийг «Зарагдсан» болгоно.'))return;u.step='signed';u.state='sold';break;
+ case 'close':if(!['new','held','draft','booked'].includes(u.step)||!confirm('Энэ жишээ хүсэлтийг хаах уу? Айл «Сул» төлөвт шилжинэ.'))return;u.step='closed';u.state='free';break;
+ default:return;
+ }
+ const label=u.id+' · '+stages[u.step]+(u.step==='draft'?' (v'+u.version+')':'');
+ data.events.unshift(new Intl.DateTimeFormat('sv-SE',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ulaanbaatar'}).format(new Date())+' · '+label);
+ try{localStorage.setItem(STORE,JSON.stringify(data))}catch{}
+ draw();$('feedback').textContent=label;
+});
+shell();
+</script>
+</body></html>
