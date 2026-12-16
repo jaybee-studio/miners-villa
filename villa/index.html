@@ -208,37 +208,74 @@ footer{padding:28px max(20px,env(safe-area-inset-left,0px));border-top:1px solid
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hbg img{transition:none}}
 </style>
+<style>
+#catalog{scroll-margin-top:90px}.mv-flow{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0;color:var(--mut);font-size:.87rem}.mv-flow b{color:var(--fg)}
+.mv-catalog-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start;margin:18px 0}
+.mv-panel{min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:clamp(14px,2vw,23px)}.mv-visual{margin:0;min-width:0}.mv-visual>img,.mv-visual>canvas{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:14px;background:#e5ddd1}.mv-visual>canvas{touch-action:pan-y;cursor:grab}.mv-visual>canvas[hidden],.mv-visual>img[hidden],#mv-place[hidden],#mv-review[hidden]{display:none}.mv-visual figcaption{margin:8px 0;color:var(--mut);font-size:.85rem}.mv-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mv-actions button:disabled{opacity:.5;cursor:not-allowed}
+#mv-title{font-size:clamp(1.6rem,4vw,3rem);margin-top:10px}.mv-meta{font-size:1rem;margin:6px 0;color:var(--mut)}.mv-panel details{margin:15px 0}.mv-panel summary{cursor:pointer;padding:6px 0}.mv-panel details>ul{list-style:none;padding:0;margin:0}.mv-panel details li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}.mv-panel details li span:last-child{white-space:nowrap}
+#mv-place{scroll-margin-top:90px}.mv-map{position:relative;overflow:hidden;aspect-ratio:1360/1020;border-radius:14px;background:#c8c4ba;margin:12px 0}.mv-map>img,.mv-map>svg{position:absolute;width:100%;height:100%;inset:0}.mv-map>img{object-fit:fill}.mv-map text{pointer-events:none;fill:#fff;font-weight:bold;paint-order:stroke;stroke:#222;stroke-width:2px}.mv-map circle{cursor:pointer;fill:#522414;stroke:#fff;stroke-width:2.5px}.mv-map circle.mv-selected{fill:#e4572e;stroke-width:3.5px}.mv-location-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.mv-note{font-size:.87rem;color:var(--mut);margin:10px 0;line-height:1.5}.mv-inline{font-size:1rem;margin:10px 0}#mv-review{border:1px solid var(--line);border-radius:14px;padding:12px;white-space:pre-wrap;margin:8px 0;font:inherit}#mv-floor-plan{width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:#f5f1e9;margin:8px 0}
+@media(max-width:760px){.mv-catalog-grid{grid-template-columns:minmax(0,1fr)}.mv-location-controls{grid-template-columns:minmax(0,1fr)}.mv-location-controls>.btn{width:100%;justify-content:center}}
+#catalog button[hidden]{display:none!important}</style>
+<style id="mv-premium">
+:root{--bg:#101a16;--bg2:#18241d;--fg:#f5f0e5;--mut:#b8c1b3;--line:#788f793d;--acc:#d6b47e;--glass:#132019e8;--display:Georgia,'Times New Roman',serif;--body:Manrope,system-ui,sans-serif}
+body{margin:0;font-size:16px}section[id]{scroll-margin-top:80px}.wrap{max-width:1350px;padding-inline:clamp(20px,4.5vw,72px)}.eyebrow{font-size:.73rem;font-weight:700;letter-spacing:.16em}
+h2{font-size:clamp(2.1rem,4.5vw,4.4rem);letter-spacing:-.045em}h3{letter-spacing:-.03em}
+.btn{min-height:44px;padding:10px 19px;border-radius:6px;font-size:.89rem;justify-content:center}.btn.pri{background:#e1c592;color:#172219;border-color:#e1c592}.btn.pri:hover{background:#f0d8ab;border-color:#f0d8ab}.btn:focus-visible{outline-offset:3px}
+nav{min-height:70px;padding-inline:clamp(20px,4.5vw,72px);background:#111d17eb;border-bottom:1px solid #b8c1b329;backdrop-filter:blur(18px);gap:12px}.logo{font-family:var(--body);font-size:.74rem;letter-spacing:.16em;font-weight:800;display:flex;align-items:center;gap:9px}.logo b{display:grid;place-items:center;width:28px;height:28px;border:1px solid #d6b47e8c;font-size:.68rem}.links a{font-size:.69rem;font-weight:750}.links a:hover{color:var(--acc)}
+#hero{height:auto;background:#142019}.mv-hero-shell{position:relative;min-height:clamp(650px,91svh,990px);display:grid;align-items:end;overflow:hidden}.hbg{position:absolute;height:auto;inset:0}.hbg img{object-position:center;transform:none;transition:opacity .65s ease}.hbg img.on{transform:none}.hshade{background:linear-gradient(90deg,#0c1712eb 0%,#0c1712a1 35%,#0c171218 78%),linear-gradient(0deg,#101b16fa 0%,#14201821 50%,#14201810 86%,#0c171267 100%);pointer-events:none}.mv-hero-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.72fr);gap:clamp(32px,7vw,100px);align-items:end;padding-top:146px;padding-bottom:clamp(42px,9vh,100px)}
+.hcopy{position:static;max-width:none;padding:0}.hcopy h1{font-size:clamp(3rem,6.8vw,7.1rem);letter-spacing:-.052em;font-weight:400;margin:16px 0 18px;line-height:.94;text-wrap:initial}.hcopy h1 em{font-style:italic;font-weight:400;color:#e7c996}.hcopy p{display:block;color:#e4e6dc;max-width:44ch;margin:0 0 23px;font-size:clamp(.98rem,1.25vw,1.13rem)}.hcopy .row .btn{min-height:50px}.hcopy .row .btn:not(.pri){background:#142018a8}
+.hpanel{position:static;transform:none;width:auto;border-radius:10px;padding:18px;box-shadow:0 14px 44px #09120f5e;background:#101d16e8;border:1px solid #d7bf9050}.hpanel .lab{font-size:.65rem;letter-spacing:.13em;color:#d1d8cd}.hnum{font-size:clamp(2.65rem,4.7vw,5rem);letter-spacing:-.05em}.hnum small{font-family:var(--body);font-size:.65rem;letter-spacing:.11em}.hkind{font-size:.95rem}.hpanel .stats{display:grid;border-radius:4px}.hpanel .stats div{background:#1e2c22}.hpanel .stats span{font-size:.64rem;letter-spacing:.08em}.hpanel .stats b{font-size:1rem;font-family:var(--body);font-weight:630}
+.hpanel .chips{gap:5px}.hpanel .chip{border-radius:5px;min-height:32px;font-size:.7rem}.hpanel .chip.on{background:#ddbf88;color:#18231a;border-color:#ddbf88}.hpanel .btn{min-height:42px}
+.band{padding-block:0;background:#15231a;border-color:#c9b68840}.band .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.band .wrap>div{padding:clamp(17px,3vw,30px) clamp(10px,2.4vw,30px);border-inline-start:1px solid #b8c1b32b}.band .wrap>div:last-child{border-inline-end:1px solid #b8c1b32b}.band b{font-family:var(--display);font-size:clamp(1.35rem,3vw,2.9rem);color:#eed6ae;line-height:1.06;white-space:nowrap}.band span{font-size:.76rem;line-height:1.35;color:#d2d9ce}
+section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead p{font-size:1rem}
+#catalog{--bg2:#fffaf0;--fg:#22352a;--mut:#56675a;--line:#31514136;--acc:#79542a;color-scheme:light;background:#eee9dd;color:var(--fg)}
+#catalog .btn.pri,#catalog .mv-kind[aria-pressed=true]{background:#224434;color:#fffaf0;border-color:#224434}#catalog .btn.pri:hover{background:#315742;border-color:#315742}
+.mv-section-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.65fr);gap:18px;align-items:end}.mv-section-intro p{color:var(--mut);margin:0 0 3px;max-width:36ch}
+.mv-flow{margin:23px 0 16px;gap:8px}.mv-flow span{flex:1;min-width:120px;display:flex;gap:8px;align-items:center;padding:8px 11px;border:1px solid #31514138;border-radius:5px;color:#4f6252;font-size:.78rem}.mv-flow span[aria-current=step]{background:#214333;color:#f7f3e6}.mv-flow i{font-style:normal;font-size:.65rem;letter-spacing:.08em;opacity:.76}
+.mv-kind-strip{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 10px}.mv-kind{padding:7px 12px;min-height:41px;font-size:.85rem;color:var(--fg);background:#f8f4e9;border:1px solid #31514147;border-radius:5px}.mv-kind:hover{border-color:#214333}
+.mv-model-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px;margin-bottom:17px}.mv-model-tile{background:#f8f3e8;border:1px solid #38544249;border-radius:6px;padding:9px 10px;text-align:left;color:#22352a;min-height:58px}.mv-model-tile span,.mv-model-tile small{display:block;line-height:1.3}.mv-model-tile span{font-weight:750;font-size:.88rem}.mv-model-tile small{font-size:.73rem;color:#516054}.mv-model-tile[aria-pressed=true]{background:#e4ece1;border-color:#315d45;box-shadow:inset 0 -2px 0 #315d45}
+.mv-catalog-grid{gap:16px;margin-top:8px;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr)}.mv-panel{border-radius:9px;box-shadow:0 10px 22px #233e210b}.mv-visual img,.mv-visual canvas{border-radius:9px}.mv-visual figcaption{font-size:.79rem}.mv-meta{font-weight:650}.mv-panel label,#contact label{font-size:.75rem;text-transform:none;letter-spacing:.035em}
+#catalog select,#contact input{width:100%;border-radius:6px;min-height:46px;font-size:1rem}#catalog select{background:#fcf7ed;color:#22352a;border-color:#3151416d}
+#catalog :focus-visible{outline:2px solid #735222}
+#mv-floor-plan{max-height:285px;border:1px solid #3d5a4633}.mv-map{border-radius:8px}.mv-map circle{fill:#234635}.mv-map circle.mv-selected{fill:#946529}
+#plan{background:#14251c}.mapbox,.mp .card{border-radius:9px}.legend .lg{min-height:42px}
+#contact{background:#14251c}.cgrid{gap:clamp(18px,6vw,80px)}#contact form{border:1px solid #b8c1b32e;border-radius:9px;background:#1b2d22;padding:clamp(14px,3vw,30px)}#mv-order-summary{margin:0 0 4px;color:#e7d4b4;font-weight:650}#mv-submit:disabled{opacity:.49;cursor:not-allowed}footer{background:#101a16}
+@media(max-width:820px){nav{min-height:62px}.mv-hero-shell{min-height:0;display:block}.hbg{height:470px}.hshade{background:linear-gradient(0deg,#142019 0%,#142019 9%,#142019db 29%,#0c171269 60%,#0c171241 100%)}.mv-hero-grid{display:grid;grid-template-columns:1fr;gap:22px;padding-top:clamp(165px,31vw,255px);padding-bottom:24px}.hcopy h1{font-size:clamp(2.75rem,9.6vw,5.2rem);margin:9px 0 12px}.hcopy p{max-width:39ch;font-size:.93rem;margin-bottom:16px}.hpanel{padding:14px}.hnum{font-size:2.65rem}.band .wrap{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:20px}.band .wrap>div{border:1px solid #b8c1b31b}.mv-section-intro{grid-template-columns:1fr}.mv-catalog-grid{grid-template-columns:1fr}.mv-flow span{min-width:min(145px,100%)}}
+@media(max-width:360px){.logo{font-size:.65rem}.logo b{width:23px;height:23px}nav>.btn{font-size:.76rem;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hbg img{transition:none!important}#catalog *,#contact *{scroll-behavior:auto!important}}
+@media(max-width:760px){.mv-model-strip{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:110px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px}.mv-model-tile{scroll-snap-align:start}.mv-model-tile:focus-visible{outline-offset:0}}
+</style>
 </head><body><nav>
   <a class="logo" href="#top"><b>◆</b> MINERS VILLA</a>
-  <div class="links"><a href="#hero">Загвар</a><a href="#plan">Генплан</a><a href="#xp">3D</a><a href="#interior">Дотор</a><a href="#floors">Давхар</a><a href="#contact">Холбоо</a></div>
-  <a class="btn pri" href="#contact">Үзлэгт бүртгүүлэх</a>
+  <div class="links"><a href="#catalog">Загварууд</a><a href="#plan">Генплан</a><a href="#xp">3D</a><a href="#interior">Дотор</a><a href="#floors">Давхар</a><a href="#contact">Холбоо</a></div>
+  <a class="btn pri" href="#catalog">Загвар сонгох</a>
 </nav>
 
-<section id="hero" class="pin"><div class="stick" id="top">
+<section id="hero"><div class="mv-hero-shell" id="top">
   <div class="hbg" id="hbg"></div><div class="hshade"></div>
-  <div class="hcopy">
-    <div class="eyebrow">Орхон аймаг · Баянөндөр сум</div>
-    <h1>Уулын хөвөөнд<br>таны гэр</h1>
-    <p>Miners Villa хаус хотхон. Сингл, твин, таун болон мульт хаусын арван загвар, 184.75 – 296.97 м² талбайтай. Доош гүйлгэж загвар бүрийг үзнэ үү.</p>
-    <div class="row"><a class="btn pri" href="#plan">Генплан үзэх</a><a class="btn" href="#xp">3D-ээр нэвтрэх</a></div>
+  <div class="wrap mv-hero-grid">
+    <div class="hcopy">
+      <div class="eyebrow">Орхон аймаг · Баян-Өндөр сум</div>
+      <h1>Уулын хөвөөнд<br><em>таны гэр.</em></h1>
+      <p>Miners Villa-ийн хаусны загваруудыг харьцуулж, давхрын план үзээд генплан дээр өөрт тохирох байршлаа сонгоорой.</p>
+      <div class="row"><a class="btn pri" href="#catalog">Хаусны загвар үзэх</a><a class="btn" href="#xp">3D хотхон үзэх</a></div>
+    </div>
+    <aside class="hpanel">
+      <div class="lab">Загварын тойм <span class="hcnt" id="hCnt"></span></div>
+      <div class="hnum"><span id="hNum">1</span><small>ЗАГВАР</small></div>
+      <div class="hkind" id="hKind"></div>
+      <div class="chips" id="hChips" aria-label="Гадна төрх сонгох"></div>
+      <div class="stats"><div><span>Талбай</span><b id="hArea"></b></div><div><span>Түвшин</span><b id="hLv"></b></div></div>
+      <button class="btn pri" id="hGo" style="width:100%;justify-content:center">Энэ загварын дэлгэрэнгүй</button>
+    </aside>
   </div>
-  <aside class="hpanel" aria-live="polite">
-    <div class="lab">Сонгосон загвар <span class="hcnt" id="hCnt"></span></div>
-    <div class="hnum"><span id="hNum">1</span><small>ЗАГВАР</small></div>
-    <div class="hkind" id="hKind"></div>
-    <div class="chips" id="hChips"></div>
-    <div class="stats"><div><span>Талбай</span><b id="hArea"></b></div><div><span>Түвшин</span><b id="hLv"></b></div></div>
-    <button class="btn pri" id="hGo" style="width:100%;justify-content:center">Давхрын төлөвлөгөө үзэх</button>
-  </aside>
-  <div class="hint">Гүйлгэх ↓</div>
-  <div class="hprog"><i id="hProg"></i></div>
 </div></section>
 
 <div class="band"><div class="wrap">
-  <div><b>10</b><span>Загвар</span></div>
-  <div><b>184.75</b><span>Хамгийн жижиг, м²</span></div>
-  <div><b>296.97</b><span>Хамгийн том, м²</span></div>
-  <div><b>2–3</b><span>Давхар, зоорьтой / зоорьгүй</span></div>
+  <div><b>21</b><span>Сууцны сонголт</span></div>
+  <div><b>100.77</b><span>Бага талбай · м²</span></div>
+  <div><b>296.97</b><span>Том талбай · м²</span></div>
+  <div><b>3D</b><span>Хотхон ба давхрын план</span></div>
 </div></div>
 
 <section class="pad" id="plan"><div class="wrap">
@@ -278,16 +315,35 @@ footer{padding:28px max(20px,env(safe-area-inset-left,0px));border-top:1px solid
   </div>
 </div></section>
 
+<section class="pad" id="catalog"><div class="wrap">
+<div class="mv-section-intro"><div><div class="eyebrow">Miners Villa · Загварын каталог</div><h2>Өөрт тохирох хаусаа сонго</h2></div><p>Өрөөний зохион байгуулалт, талбайг загвар бүрээр харьцуул. Дараа нь генпланаас байршлаа сонгоно.</p></div>
+<div class="mv-flow" aria-label="Сонголтын дараалал"><span data-mv-step="1" aria-current="step"><i>01</i> Загвар</span><span data-mv-step="2"><i>02</i> Байршил</span><span data-mv-step="3"><i>03</i> Хүсэлт</span></div>
+<div class="mv-kind-strip" id="mv-kind-strip" aria-label="Хаусны төрлөөр шүүх"></div>
+<div class="mv-model-strip" id="mv-model-strip" aria-label="Шүүсэн хаусны загварууд"></div>
+<div class="mv-catalog-grid">
+<figure class="mv-visual"><img id="mv-hero-image" alt=""><canvas id="mv-solo-canvas" aria-label="Сонгосон загварын интерактив 3D" hidden></canvas><figcaption id="mv-caption"></figcaption>
+<div class="mv-actions"><button class="btn" type="button" id="mv-toggle-3d">Гадна 3D-г эргүүлж үзэх</button><button class="btn" type="button" id="mv-rotate-left" hidden aria-label="Зүүн тийш эргүүлэх">↶</button><button class="btn" type="button" id="mv-rotate-right" hidden aria-label="Баруун тийш эргүүлэх">↷</button></div></figure>
+<div class="mv-panel"><label for="mv-model">Хаусны загвар<select id="mv-model"></select></label><h3 id="mv-title" tabindex="-1"></h3><p class="mv-meta" id="mv-meta"></p>
+<div class="mv-actions"><button class="btn pri" type="button" id="mv-choose">Энэ загварыг сонгох</button><a class="btn" href="#catalog" id="mv-link">Загварын холбоос</a></div>
+<label for="mv-floor">Давхар, план<select id="mv-floor"></select></label><a id="mv-plan-link" href="#catalog" target="_blank" rel="noopener noreferrer" aria-label="Давхрын планыг томоор нээх"><img id="mv-floor-plan" alt="Сонгосон давхрын план" loading="lazy"></a>
+<details><summary>Өрөө, талбайн жагсаалт</summary><ul id="mv-rooms"></ul></details>
+</div></div>
+<div class="mv-panel" id="mv-place" hidden><div class="eyebrow">Алхам 2 · Байршил</div><h3 id="mv-place-title" tabindex="-1">Генплан дээр байршлаа сонго</h3><p class="mv-note" id="mv-location-note"></p>
+<div class="mv-map"><img id="mv-map-image" alt="Miners Villa генплан"><svg id="mv-location-map" viewBox="0 0 1360 1020" aria-hidden="true"></svg></div>
+<div class="mv-location-controls"><label for="mv-location">Генплан дээрх байршил<select id="mv-location"></select></label><button class="btn pri" id="mv-go-contact" type="button" disabled>Хүсэлтээ үргэлжлүүлэх</button></div><p class="mv-note">Тэмдэглэгээ нь генпланы лавлах цэг. Албан ёсны дугаар, үнэ, сул эсэхийг батлаагүй.</p></div></div></section>
 <section class="pad contact" id="contact"><div class="wrap cgrid">
-  <div><div class="eyebrow">Үзлэг</div><h2>Загвараа сонгоод<br>бидэнтэй уулзаарай</h2><p class="mut" style="max-width:40ch;margin-top:16px">Нэр, утсаа үлдээвэл сонгосон загварын мэдээллийг тайлбарлан хүргэнэ.</p></div>
+  <div><div class="eyebrow">Алхам 3 · Захиалгын хүсэлт</div><h2>Сонголтоо хянах</h2><p class="mut" style="max-width:45ch;margin-top:16px">Эхлээд хаусны загвар, дараа нь генпланаас байршлаа сонгоно. Энэ preview захиалга баталгаажуулахгүй.</p><a class="btn" href="#catalog" style="margin-top:13px">Загвар сонгох</a></div>
   <form id="form">
-    <label for="fn">Нэр<input id="fn" required autocomplete="name"></label>
-    <label for="fp">Утас<input id="fp" required inputmode="tel" autocomplete="tel"></label>
-    <label for="ft">Загвар<select id="ft"></select></label>
-    <button class="btn pri" style="justify-content:center">Бүртгүүлэх</button>
-    <div class="note">Энэ бол демо хуудас: форм серверт холбогдоогүй, мэдээлэл хаана ч илгээгдэхгүй.</div>
+    <p class="mv-inline" id="mv-order-summary" role="status">Одоогоор загвар, байршил сонгоогүй.</p>
+    <label for="fn">Нэр<input id="fn" required autocomplete="name" maxlength="80"></label>
+    <label for="fp">Утас<input id="fp" type="tel" required inputmode="tel" autocomplete="tel" maxlength="20"></label>
+    <select id="ft" hidden aria-hidden="true"></select>
+    <button class="btn pri" id="mv-submit" style="justify-content:center" disabled>Хүсэлтийн ноорог харах</button>
+    <div class="note">Энэ preview серверт холбогдоогүй. Хувийн мэдээлэл илгээхгүй, хадгалахгүй.</div>
+    <output id="mv-review" tabindex="-1" hidden aria-live="polite"></output>
   </form>
 </div></section>
+<dialog id="mv-sheet-modal" style="width:min(94vw,1000px);max-height:92vh;border:1px solid #9b9285;border-radius:14px;padding:12px;background:#f5f1e9;color:#211b17"><form method="dialog"><button class="btn" aria-label="Планыг хаах">Хаах</button></form><img alt="" style="width:100%;margin-top:10px"></dialog>
 <footer><span>Орхон аймаг, Баянөндөр сум · Miners Villa төсөл</span><span>Зураг, талбайн мэдээлэл: төслийн танилцуулга</span></footer>
 <div class="lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
@@ -341,14 +397,14 @@ let heroIdx=-1;
 function setHero(i){
   if(i===heroIdx)return;heroIdx=i;const t=BY[HERO[i]];
   $$('#hbg img').forEach((im,k)=>im.classList.toggle('on',k===i));
-  $('#hNum').textContent=t.id;$('#hKind').textContent=t.kind;$('#hArea').textContent=t.id==='6'?'101–136 м²/айл':areaTxt(t);$('#hLv').textContent=t.id==='6'?'3 давхар':t.levels.length+' давхар/зоорь';$('#hCnt').textContent=String(i+1).padStart(2,'0')+' / '+String(HERO.length).padStart(2,'0');
+  $('#hNum').textContent=t.id;$('#hKind').textContent=t.kind;$('#hArea').textContent=t.id==='6'?'100.77–198.52 м²':areaTxt(t);$('#hLv').textContent=t.id==='6'?'1–2 түвшин / айл':t.levels.length+' түвшин';$('#hCnt').textContent=String(i+1).padStart(2,'0')+' / '+String(HERO.length).padStart(2,'0');
   $$('#hChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===t.id));
 }
-$('#hChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const i=HERO.indexOf(c.dataset.id);const h=$('#hero');const span=h.offsetHeight-innerHeight;window.scrollTo({top:h.offsetTop+span*(i+.5)/HERO.length,behavior:'smooth'})};
-$('#hGo').onclick=()=>{selectType(HERO[heroIdx]);goto('#floors')};
+$('#hChips').onclick=e=>{const c=e.target.closest('.chip');if(c)setHero(HERO.indexOf(c.dataset.id))};
+$('#hGo').onclick=()=>{const id=HERO[heroIdx];const dest='#catalog/'+(id==='6'?'6A':id);if(location.hash===dest)goto('#catalog');else location.hash=dest};
 
 /* ---------- MASTERPLAN ---------- */
-const HOUSES=[{"t":"1","x":0.3176,"y":0.0432},{"t":"1","x":0.3494,"y":0.0548},{"t":"1","x":0.381,"y":0.0665},{"t":"1","x":0.4125,"y":0.0784},{"t":"1","x":0.4443,"y":0.0907},{"t":"1","x":0.4758,"y":0.1037},{"t":"1","x":0.5075,"y":0.1172},{"t":"1","x":0.539,"y":0.1297},{"t":"1","x":0.3082,"y":0.1343},{"t":"1","x":0.3398,"y":0.1403},{"t":"1","x":0.5707,"y":0.1424},{"t":"1","x":0.2652,"y":0.1421},{"t":"1","x":0.3714,"y":0.1523},{"t":"1","x":0.6022,"y":0.1543},{"t":"1","x":0.2348,"y":0.1554},{"t":"1","x":0.4029,"y":0.1643},{"t":"1","x":0.6339,"y":0.1667},{"t":"1","x":0.2041,"y":0.1682},{"t":"1","x":0.4346,"y":0.1762},{"t":"1","x":0.6656,"y":0.1775},{"t":"1","x":0.1736,"y":0.181},{"t":"1","x":0.4661,"y":0.1888},{"t":"1","x":0.6974,"y":0.1905},{"t":"1","x":0.4979,"y":0.2014},{"t":"1","x":0.729,"y":0.2024},{"t":"1","x":0.7608,"y":0.2139},{"t":"1","x":0.3153,"y":0.2186},{"t":"1","x":0.7922,"y":0.2261},{"t":"1","x":0.5645,"y":0.2278},{"t":"1","x":0.3465,"y":0.2307},{"t":"1","x":0.2676,"y":0.2309},{"t":"1","x":0.824,"y":0.2381},{"t":"1","x":0.5958,"y":0.24},{"t":"1","x":0.3785,"y":0.2425},{"t":"1","x":0.2366,"y":0.2446},{"t":"1","x":0.8557,"y":0.2504},{"t":"1","x":0.6276,"y":0.2524},{"t":"1","x":0.4098,"y":0.2543},{"t":"1","x":0.2064,"y":0.2572},{"t":"1","x":0.6593,"y":0.2639},{"t":"1","x":0.8871,"y":0.2629},{"t":"1","x":0.4417,"y":0.2663},{"t":"1","x":0.1756,"y":0.27},{"t":"1","x":0.919,"y":0.2761},{"t":"1","x":0.4726,"y":0.2791},{"t":"1","x":0.7046,"y":0.2786},{"t":"1","x":0.7363,"y":0.2902},{"t":"1","x":0.7675,"y":0.302},{"t":"1","x":0.7995,"y":0.3136},{"t":"1","x":0.831,"y":0.3257},{"t":"1","x":0.8625,"y":0.3377},{"t":"1","x":0.8943,"y":0.3508},{"t":"2A","x":0.3151,"y":0.0926},{"t":"2A","x":0.3466,"y":0.1037},{"t":"2A","x":0.3786,"y":0.1162},{"t":"2A","x":0.4102,"y":0.1286},{"t":"2A","x":0.4416,"y":0.1412},{"t":"2A","x":0.6028,"y":0.2047},{"t":"2A","x":0.6348,"y":0.2162},{"t":"2A","x":0.7436,"y":0.2561},{"t":"2A","x":0.775,"y":0.2679},{"t":"2A","x":0.8069,"y":0.2799},{"t":"2A","x":0.8386,"y":0.293},{"t":"4B","x":0.5336,"y":0.2614},{"t":"4B","x":0.3206,"y":0.2669},{"t":"4B","x":0.5564,"y":0.2697},{"t":"4B","x":0.2779,"y":0.274},{"t":"4B","x":0.3434,"y":0.2738},{"t":"4B","x":0.5792,"y":0.2781},{"t":"4B","x":0.2559,"y":0.2831},{"t":"4B","x":0.3658,"y":0.2824},{"t":"4B","x":0.6019,"y":0.2862},{"t":"4B","x":0.3883,"y":0.2909},{"t":"4B","x":0.2338,"y":0.2923},{"t":"4B","x":0.6241,"y":0.2957},{"t":"4B","x":0.4107,"y":0.3001},{"t":"4B","x":0.2123,"y":0.3025},{"t":"4B","x":0.6469,"y":0.3032},{"t":"4B","x":0.4334,"y":0.3086},{"t":"4B","x":0.456,"y":0.3173},{"t":"4B","x":0.6829,"y":0.3157},{"t":"4B","x":0.7055,"y":0.3228},{"t":"4B","x":0.728,"y":0.3313},{"t":"4B","x":0.7506,"y":0.3401},{"t":"4B","x":0.7732,"y":0.3489},{"t":"4B","x":0.7956,"y":0.3581},{"t":"4B","x":0.3637,"y":0.3665},{"t":"4B","x":0.8186,"y":0.3662},{"t":"4B","x":0.2644,"y":0.3681},{"t":"4B","x":0.3863,"y":0.3749},{"t":"4B","x":0.8413,"y":0.3748},{"t":"4B","x":0.4091,"y":0.3818},{"t":"4B","x":0.8636,"y":0.383},{"t":"4B","x":0.4312,"y":0.3915},{"t":"4B","x":0.8862,"y":0.3927},{"t":"4B","x":0.4849,"y":0.4114},{"t":"4B","x":0.5077,"y":0.4194},{"t":"4B","x":0.5302,"y":0.4274},{"t":"4B","x":0.5526,"y":0.4368},{"t":"4B","x":0.5751,"y":0.4454},{"t":"4B","x":0.5975,"y":0.4529},{"t":"6","x":0.36861,"y":0.4697,"r":[135.23,69.55,-14]},{"t":"6","x":0.23438,"y":0.4839,"r":[195.11,69.55,19]},{"t":"6","x":0.35511,"y":0.5483,"r":[104.32,67.61,-14]},{"t":"6","x":0.23366,"y":0.57102,"r":[195.11,69.55,19]},{"t":"6","x":0.34233,"y":0.62595,"r":[73.41,67.61,-15]},{"t":"6","x":0.25213,"y":0.64962,"r":[137.16,69.55,19]},{"t":"6","x":0.4652,"y":0.66193,"r":[202.84,73.41,-15]},{"t":"6","x":0.42969,"y":0.73958,"r":[142.95,73.41,-15]},{"t":"3B","x":0.5257,"y":0.2914},{"t":"3B","x":0.5483,"y":0.2994},{"t":"3B","x":0.2906,"y":0.3051},{"t":"3B","x":0.3348,"y":0.3047},{"t":"3B","x":0.5708,"y":0.3101},{"t":"3B","x":0.2681,"y":0.3133},{"t":"3B","x":0.3571,"y":0.3126},{"t":"3B","x":0.594,"y":0.3178},{"t":"3B","x":0.2469,"y":0.3237},{"t":"3B","x":0.6167,"y":0.3262},{"t":"3B","x":0.3796,"y":0.3235},{"t":"3B","x":0.4016,"y":0.3313},{"t":"3B","x":0.2248,"y":0.3337},{"t":"3B","x":0.6384,"y":0.3342},{"t":"3B","x":0.4238,"y":0.3363},{"t":"3B","x":0.203,"y":0.3422},{"t":"3B","x":0.6746,"y":0.3463},{"t":"3B","x":0.1807,"y":0.3506},{"t":"3B","x":0.4476,"y":0.3497},{"t":"3B","x":0.6974,"y":0.3518},{"t":"3B","x":0.7208,"y":0.3629},{"t":"3B","x":0.7431,"y":0.3717},{"t":"3B","x":0.7647,"y":0.3794},{"t":"3B","x":0.2992,"y":0.3888},{"t":"3B","x":0.7875,"y":0.3879},{"t":"3B","x":0.3328,"y":0.3898},{"t":"3B","x":0.81,"y":0.3966},{"t":"3B","x":0.3554,"y":0.3985},{"t":"3B","x":0.2775,"y":0.3976},{"t":"3B","x":0.3785,"y":0.4062},{"t":"3B","x":0.2562,"y":0.4067},{"t":"3B","x":0.8329,"y":0.4058},{"t":"3B","x":0.4008,"y":0.4129},{"t":"3B","x":0.8557,"y":0.4137},{"t":"3B","x":0.2338,"y":0.4164},{"t":"3B","x":0.4232,"y":0.4223},{"t":"3B","x":0.2121,"y":0.4249},{"t":"3B","x":0.1905,"y":0.4349},{"t":"3B","x":0.4768,"y":0.4436},{"t":"3B","x":0.168,"y":0.444},{"t":"3B","x":0.4993,"y":0.4513},{"t":"3B","x":0.5215,"y":0.4603},{"t":"3B","x":0.5441,"y":0.4683},{"t":"3B","x":0.5669,"y":0.4767},{"t":"3B","x":0.5895,"y":0.4834},{"t":"3B","x":0.4546,"y":0.4876},{"t":"5B","x":0.4827,"y":0.5296,"r":[119,27,-15]},{"t":"5B","x":0.5747,"y":0.5629,"r":[120,27,-16]},{"t":"5B","x":0.4578,"y":0.604,"r":[120,27,-16]},{"t":"5B","x":0.5499,"y":0.6372,"r":[120,27,-15]},{"t":"4A","x":0.5085,"y":0.3359},{"t":"4A","x":0.5312,"y":0.3452},{"t":"4A","x":0.5535,"y":0.3545},{"t":"4A","x":0.5762,"y":0.3629},{"t":"4A","x":0.5988,"y":0.3702},{"t":"4A","x":0.6213,"y":0.3787},{"t":"4A","x":0.6572,"y":0.3909},{"t":"4A","x":0.6805,"y":0.398},{"t":"4A","x":0.7024,"y":0.4067},{"t":"4A","x":0.7257,"y":0.4155},{"t":"4A","x":0.7478,"y":0.4243},{"t":"4A","x":0.77,"y":0.4331},{"t":"4A","x":0.7928,"y":0.4414},{"t":"4A","x":0.8157,"y":0.4525},{"t":"4A","x":0.6328,"y":0.4646},{"t":"4A","x":0.6555,"y":0.4737},{"t":"4A","x":0.6784,"y":0.4818},{"t":"4A","x":0.7004,"y":0.4908},{"t":"4A","x":0.7236,"y":0.4993},{"t":"4A","x":0.7456,"y":0.5089},{"t":"2B","x":0.2766,"y":0.0918},{"t":"2B","x":0.2434,"y":0.1025},{"t":"2B","x":0.2126,"y":0.115},{"t":"2B","x":0.182,"y":0.1281},{"t":"2B","x":0.4746,"y":0.1531},{"t":"2B","x":0.5059,"y":0.1661},{"t":"2B","x":0.5377,"y":0.1793},{"t":"2B","x":0.3228,"y":0.185},{"t":"2B","x":0.2839,"y":0.1866},{"t":"2B","x":0.3544,"y":0.1964},{"t":"2B","x":0.2533,"y":0.1996},{"t":"2B","x":0.386,"y":0.2084},{"t":"2B","x":0.2222,"y":0.2131},{"t":"2B","x":0.4177,"y":0.2206},{"t":"2B","x":0.1916,"y":0.2257},{"t":"2B","x":0.6677,"y":0.2278},{"t":"2B","x":0.4494,"y":0.2332},{"t":"2B","x":0.7124,"y":0.245},{"t":"2B","x":0.4808,"y":0.2454},{"t":"2B","x":0.8706,"y":0.3058},{"t":"2B","x":0.1861,"y":0.3157},{"t":"2B","x":0.1566,"y":0.3306},{"t":"2B","x":0.2936,"y":0.3563},{"t":"2B","x":0.3357,"y":0.3586},{"t":"3A","x":0.5024,"y":0.369},{"t":"3A","x":0.5248,"y":0.3779},{"t":"2B","x":0.2386,"y":0.382},{"t":"3A","x":0.5474,"y":0.3861},{"t":"2B","x":0.2102,"y":0.3941},{"t":"3A","x":0.5701,"y":0.3944},{"t":"3A","x":0.5926,"y":0.4022},{"t":"2B","x":0.1769,"y":0.4079},{"t":"3A","x":0.6151,"y":0.4101},{"t":"3A","x":0.6513,"y":0.423},{"t":"3A","x":0.6741,"y":0.4308},{"t":"3A","x":0.6967,"y":0.4387},{"t":"3A","x":0.7192,"y":0.4471},{"t":"3A","x":0.742,"y":0.4552},{"t":"3A","x":0.7642,"y":0.464},{"t":"3A","x":0.7869,"y":0.4723},{"t":"3A","x":0.6269,"y":0.4975},{"t":"3A","x":0.6494,"y":0.5055},{"t":"3A","x":0.6721,"y":0.5139},{"t":"3A","x":0.6944,"y":0.5229},{"t":"3A","x":0.7173,"y":0.5312},{"t":"5A","x":0.4921,"y":0.5032,"r":[120,27,-13]},{"t":"5A","x":0.5838,"y":0.5311,"r":[120,27,-13]},{"t":"5A","x":0.6532,"y":0.5621,"r":[63,27,-13]},{"t":"5A","x":0.4669,"y":0.5768,"r":[120,27,-13]},{"t":"5A","x":0.5588,"y":0.6095,"r":[120,27,-13]}];
+const HOUSES=[{"t":"1","x":0.3176,"y":0.0432},{"t":"1","x":0.3494,"y":0.0548},{"t":"1","x":0.381,"y":0.0665},{"t":"1","x":0.4125,"y":0.0784},{"t":"1","x":0.4443,"y":0.0907},{"t":"1","x":0.4758,"y":0.1037},{"t":"1","x":0.5075,"y":0.1172},{"t":"1","x":0.539,"y":0.1297},{"t":"1","x":0.3082,"y":0.1343,"az":-2},{"t":"1","x":0.3398,"y":0.1403,"az":-16},{"t":"1","x":0.5707,"y":0.1424},{"t":"1","x":0.2652,"y":0.1421},{"t":"1","x":0.3714,"y":0.1523},{"t":"1","x":0.6022,"y":0.1543},{"t":"1","x":0.2348,"y":0.1554},{"t":"1","x":0.4029,"y":0.1643},{"t":"1","x":0.6339,"y":0.1667},{"t":"1","x":0.2041,"y":0.1682},{"t":"1","x":0.4346,"y":0.1762},{"t":"1","x":0.6656,"y":0.1775},{"t":"1","x":0.1736,"y":0.181},{"t":"1","x":0.4661,"y":0.1888},{"t":"1","x":0.6974,"y":0.1905},{"t":"1","x":0.4979,"y":0.2014},{"t":"1","x":0.729,"y":0.2024},{"t":"1","x":0.7608,"y":0.2139},{"t":"1","x":0.3153,"y":0.2186},{"t":"1","x":0.7922,"y":0.2261},{"t":"1","x":0.5645,"y":0.2278},{"t":"1","x":0.3465,"y":0.2307},{"t":"1","x":0.2676,"y":0.2309},{"t":"1","x":0.824,"y":0.2381},{"t":"1","x":0.5958,"y":0.24},{"t":"1","x":0.3785,"y":0.2425},{"t":"1","x":0.2366,"y":0.2446},{"t":"1","x":0.8557,"y":0.2504},{"t":"1","x":0.6276,"y":0.2524},{"t":"1","x":0.4098,"y":0.2543},{"t":"1","x":0.2064,"y":0.2572},{"t":"1","x":0.6593,"y":0.2639},{"t":"1","x":0.8871,"y":0.2629},{"t":"1","x":0.4417,"y":0.2663},{"t":"1","x":0.1756,"y":0.27},{"t":"1","x":0.919,"y":0.2761},{"t":"1","x":0.4726,"y":0.2791},{"t":"1","x":0.7046,"y":0.2786},{"t":"1","x":0.7363,"y":0.2902},{"t":"1","x":0.7675,"y":0.302},{"t":"1","x":0.7995,"y":0.3136},{"t":"1","x":0.831,"y":0.3257},{"t":"1","x":0.8625,"y":0.3377},{"t":"1","x":0.8943,"y":0.3508},{"t":"2A","x":0.3151,"y":0.0926},{"t":"2A","x":0.3466,"y":0.1037},{"t":"2A","x":0.3786,"y":0.1162},{"t":"2A","x":0.4102,"y":0.1286},{"t":"2A","x":0.4416,"y":0.1412},{"t":"2A","x":0.6028,"y":0.2047},{"t":"2A","x":0.6348,"y":0.2162},{"t":"2A","x":0.7436,"y":0.2561},{"t":"2A","x":0.775,"y":0.2679},{"t":"2A","x":0.8069,"y":0.2799},{"t":"2A","x":0.8386,"y":0.293},{"t":"4B","x":0.5336,"y":0.2614},{"t":"4B","x":0.3206,"y":0.2669},{"t":"4B","x":0.5564,"y":0.2697},{"t":"4B","x":0.2779,"y":0.274},{"t":"4B","x":0.3434,"y":0.2738},{"t":"4B","x":0.5792,"y":0.2781},{"t":"4B","x":0.2559,"y":0.2831},{"t":"4B","x":0.3658,"y":0.2824},{"t":"4B","x":0.6019,"y":0.2862},{"t":"4B","x":0.3883,"y":0.2909},{"t":"4B","x":0.2338,"y":0.2923},{"t":"4B","x":0.6241,"y":0.2957},{"t":"4B","x":0.4107,"y":0.3001},{"t":"4B","x":0.2123,"y":0.3025},{"t":"4B","x":0.6469,"y":0.3032},{"t":"4B","x":0.4334,"y":0.3086},{"t":"4B","x":0.456,"y":0.3173},{"t":"4B","x":0.6829,"y":0.3157},{"t":"4B","x":0.7055,"y":0.3228},{"t":"4B","x":0.728,"y":0.3313},{"t":"4B","x":0.7506,"y":0.3401},{"t":"4B","x":0.7732,"y":0.3489},{"t":"4B","x":0.7956,"y":0.3581},{"t":"4B","x":0.3637,"y":0.3665},{"t":"4B","x":0.8186,"y":0.3662},{"t":"4B","x":0.2644,"y":0.3681},{"t":"4B","x":0.3863,"y":0.3749},{"t":"4B","x":0.8413,"y":0.3748},{"t":"4B","x":0.4091,"y":0.3818},{"t":"4B","x":0.8636,"y":0.383},{"t":"4B","x":0.4312,"y":0.3915},{"t":"4B","x":0.8862,"y":0.3927},{"t":"4B","x":0.4849,"y":0.4114},{"t":"4B","x":0.5077,"y":0.4194},{"t":"4B","x":0.5302,"y":0.4274},{"t":"4B","x":0.5526,"y":0.4368},{"t":"4B","x":0.5751,"y":0.4454},{"t":"4B","x":0.5975,"y":0.4529},{"t":"6","x":0.36861,"y":0.4697,"r":[135.23,69.55,-14]},{"t":"6","x":0.23438,"y":0.4839,"r":[195.11,69.55,19]},{"t":"6","x":0.35511,"y":0.5483,"r":[104.32,67.61,-14]},{"t":"6","x":0.23366,"y":0.57102,"r":[195.11,69.55,19]},{"t":"6","x":0.34233,"y":0.62595,"r":[73.41,67.61,-15]},{"t":"6","x":0.25213,"y":0.64962,"r":[137.16,69.55,19]},{"t":"6","x":0.4652,"y":0.66193,"r":[202.84,73.41,-15]},{"t":"6","x":0.42969,"y":0.73958,"r":[142.95,73.41,-15]},{"t":"3B","x":0.5257,"y":0.2914},{"t":"3B","x":0.5483,"y":0.2994},{"t":"3B","x":0.2906,"y":0.3051},{"t":"3B","x":0.3348,"y":0.3047},{"t":"3B","x":0.5708,"y":0.3101},{"t":"3B","x":0.2681,"y":0.3133},{"t":"3B","x":0.3571,"y":0.3126},{"t":"3B","x":0.594,"y":0.3178},{"t":"3B","x":0.2469,"y":0.3237},{"t":"3B","x":0.6167,"y":0.3262},{"t":"3B","x":0.3796,"y":0.3235},{"t":"3B","x":0.4016,"y":0.3313},{"t":"3B","x":0.2248,"y":0.3337},{"t":"3B","x":0.6384,"y":0.3342},{"t":"3B","x":0.4238,"y":0.3363},{"t":"3B","x":0.203,"y":0.3422},{"t":"3B","x":0.6746,"y":0.3463},{"t":"3B","x":0.1807,"y":0.3506},{"t":"3B","x":0.4476,"y":0.3497},{"t":"3B","x":0.6974,"y":0.3518},{"t":"3B","x":0.7208,"y":0.3629},{"t":"3B","x":0.7431,"y":0.3717},{"t":"3B","x":0.7647,"y":0.3794},{"t":"3B","x":0.2992,"y":0.3888},{"t":"3B","x":0.7875,"y":0.3879},{"t":"3B","x":0.3328,"y":0.3898},{"t":"3B","x":0.81,"y":0.3966},{"t":"3B","x":0.3554,"y":0.3985},{"t":"3B","x":0.2775,"y":0.3976},{"t":"3B","x":0.3785,"y":0.4062},{"t":"3B","x":0.2562,"y":0.4067},{"t":"3B","x":0.8329,"y":0.4058},{"t":"3B","x":0.4008,"y":0.4129},{"t":"3B","x":0.8557,"y":0.4137},{"t":"3B","x":0.2338,"y":0.4164},{"t":"3B","x":0.4232,"y":0.4223},{"t":"3B","x":0.2121,"y":0.4249},{"t":"3B","x":0.1905,"y":0.4349},{"t":"3B","x":0.4768,"y":0.4436},{"t":"3B","x":0.168,"y":0.444},{"t":"3B","x":0.4993,"y":0.4513},{"t":"3B","x":0.5215,"y":0.4603},{"t":"3B","x":0.5441,"y":0.4683},{"t":"3B","x":0.5669,"y":0.4767},{"t":"3B","x":0.5895,"y":0.4834},{"t":"5B","x":0.4827,"y":0.5296,"r":[119,27,-15]},{"t":"5B","x":0.5747,"y":0.5629,"r":[120,27,-16]},{"t":"5B","x":0.4578,"y":0.604,"r":[120,27,-16]},{"t":"5B","x":0.5499,"y":0.6372,"r":[120,27,-15]},{"t":"4A","x":0.5085,"y":0.3359},{"t":"4A","x":0.5312,"y":0.3452},{"t":"4A","x":0.5535,"y":0.3545},{"t":"4A","x":0.5762,"y":0.3629},{"t":"4A","x":0.5988,"y":0.3702},{"t":"4A","x":0.6213,"y":0.3787},{"t":"4A","x":0.6572,"y":0.3909},{"t":"4A","x":0.6805,"y":0.398},{"t":"4A","x":0.7024,"y":0.4067},{"t":"4A","x":0.7257,"y":0.4155},{"t":"4A","x":0.7478,"y":0.4243},{"t":"4A","x":0.77,"y":0.4331},{"t":"4A","x":0.7928,"y":0.4414},{"t":"4A","x":0.8157,"y":0.4525},{"t":"4A","x":0.6328,"y":0.4646},{"t":"4A","x":0.6555,"y":0.4737},{"t":"4A","x":0.6784,"y":0.4818},{"t":"4A","x":0.7004,"y":0.4908},{"t":"4A","x":0.7236,"y":0.4993},{"t":"4A","x":0.7456,"y":0.5089},{"t":"2B","x":0.2766,"y":0.0918},{"t":"2B","x":0.2434,"y":0.1025},{"t":"2B","x":0.2126,"y":0.115},{"t":"2B","x":0.182,"y":0.1281},{"t":"2B","x":0.4746,"y":0.1531},{"t":"2B","x":0.5059,"y":0.1661},{"t":"2B","x":0.5377,"y":0.1793},{"t":"2B","x":0.3228,"y":0.185},{"t":"2B","x":0.2839,"y":0.1866},{"t":"2B","x":0.3544,"y":0.1964},{"t":"2B","x":0.2533,"y":0.1996},{"t":"2B","x":0.386,"y":0.2084},{"t":"2B","x":0.2222,"y":0.2131},{"t":"2B","x":0.4177,"y":0.2206},{"t":"2B","x":0.1916,"y":0.2257},{"t":"2B","x":0.6677,"y":0.2278},{"t":"2B","x":0.4494,"y":0.2332},{"t":"2B","x":0.7124,"y":0.245},{"t":"2B","x":0.4808,"y":0.2454},{"t":"2B","x":0.8706,"y":0.3058},{"t":"2B","x":0.1861,"y":0.3157},{"t":"2B","x":0.1566,"y":0.3306},{"t":"2B","x":0.2936,"y":0.3563},{"t":"2B","x":0.3357,"y":0.3586},{"t":"3A","x":0.5024,"y":0.369},{"t":"3A","x":0.5248,"y":0.3779},{"t":"2B","x":0.2386,"y":0.382},{"t":"3A","x":0.5474,"y":0.3861},{"t":"2B","x":0.2102,"y":0.3941},{"t":"3A","x":0.5701,"y":0.3944},{"t":"3A","x":0.5926,"y":0.4022},{"t":"2B","x":0.1769,"y":0.4079},{"t":"3A","x":0.6151,"y":0.4101},{"t":"3A","x":0.6513,"y":0.423},{"t":"3A","x":0.6741,"y":0.4308},{"t":"3A","x":0.6967,"y":0.4387},{"t":"3A","x":0.7192,"y":0.4471},{"t":"3A","x":0.742,"y":0.4552},{"t":"3A","x":0.7642,"y":0.464},{"t":"3A","x":0.7869,"y":0.4723},{"t":"3A","x":0.6269,"y":0.4975},{"t":"3A","x":0.6494,"y":0.5055},{"t":"3A","x":0.6721,"y":0.5139},{"t":"3A","x":0.6944,"y":0.5229},{"t":"3A","x":0.7173,"y":0.5312},{"t":"5A","x":0.4921,"y":0.5032,"r":[120,27,-13]},{"t":"5A","x":0.5838,"y":0.5311,"r":[120,27,-13]},{"t":"5A","x":0.6532,"y":0.5621,"r":[63,27,-13]},{"t":"5A","x":0.4669,"y":0.5768,"r":[120,27,-13]},{"t":"5A","x":0.5588,"y":0.6095,"r":[120,27,-13]}];
 const counts={};HOUSES.forEach(h=>counts[h.t]=(counts[h.t]||0)+1);
 const lg=$('#legend');
 lg.innerHTML=TYPES.map(t=>`<button class="lg" data-id="${t.id}"><i style="background:${t.color}"></i><span>${t.id} загвар</span><em>${t.area?fmt(t.area)+' м²':'блок'}</em></button>`).join('');
@@ -381,19 +437,22 @@ function selectType(id){
 
 
 const FURN={
-'t1-0':[['car',123,47,35,81],['car',170,47,35,81],['tank',52,8,20,14],['stair',10,28,92,22,'e'],['wc',5,55,10,12],['sink',52,56,12,12],['bed',8,100,52,40,'w']],
+'t1-0':[['car',123,47,35,81],['car',170,47,35,81],['tank',52,8,20,14],['stair',10,28,92,22,'e'],['wc',5,55,10,12],['sink',52,56,12,12]],
 't1-1':[['stair',8,25,70,24,'e'],['wc',120,10,10,12],['sink',138,10,16,8],['sofa',149,95,17,48,'e'],['table',128,110,17,20],['table',186,102,14,38],['counter',157,8,63,12],['island',179,38,38,16],['desk',14,88,18,18],['sofa',89,107,15,22,'e']],
-'t1-2':[['stair',8,12,66,18,'e'],['bed',28,52,34,45,'n'],['bed',138,80,42,45,'e'],['bed',25,115,45,40,'n'],['wardrobe',118,70,9,55],['wc',112,8,10,10],['tub',118,28,18,14],['wc',160,10,10,10],['sink',178,10,18,8]],
+'t1-2':[['stair',8,12,66,18,'e'],['wardrobe',118,70,9,55],['wc',112,8,10,10],['tub',118,28,18,14],['wc',160,10,10,10],['sink',178,10,18,8]],
 't2a-0':[['table',60,100,22,14]],
 't2a-1':[['car',22,28,38,75],['table',70,103,20,35],['sofa',118,102,18,52,'w'],['table',143,115,14,10],['counter',15,122,48,9],['wc',105,45,10,10],['sink',110,20,10,8],['stair',128,20,18,60,'s']],
-'t2a-2':[['bed',8,24,48,42,'n'],['bed',20,115,42,42,'n'],['desk',8,93,14,20],['bed',117,128,40,28,'e'],['wc',106,38,10,10],['sink',108,60,12,8],['stair',148,20,22,60,'s']],
+'t2a-2':[['desk',8,93,14,20],['wc',106,38,10,10],['sink',108,60,12,8],['stair',148,20,22,60,'s']],
 't3a-0':[['car',27,70,40,95],['tank',150,110,18,18],['stair',95,10,78,24,'e']],
 't3a-1':[['counter',14,8,80,11],['island',9,50,45,12],['table',14,80,37,15],['sofa',69,110,18,60,'e'],['table',38,133,19,20],['stair',100,8,78,35,'e'],['wc',130,68,9,10],['tub',157,62,18,32],['desk',147,138,28,14]],
-'t3a-2':[['bed',6,10,45,42,'n'],['bed',8,115,48,50,'w'],['wardrobe',5,80,50,14],['bed',123,135,47,35,'e'],['wardrobe',115,105,55,10],['wc',118,68,9,10],['sink',122,85,12,8],['tub',155,62,14,26],['stair',95,10,72,45,'e']],
+'t3a-2':[['wardrobe',5,80,50,14],['wardrobe',115,105,55,10],['wc',118,68,9,10],['sink',122,85,12,8],['tub',155,62,14,26],['stair',95,10,72,45,'e']],
 't4a-0':[['counter',22,53,75,13],['counter',82,77,16,30],['island',21,85,36,18],['table',28,147,40,21],['sofa',82,190,18,63,'e'],['table',48,208,19,26],['car',158,25,38,100],['wc',168,185,10,12],['sink',140,193,10,8],['stair',142,215,78,42,'e'],['wardrobe',102,55,12,50]],
-'t4a-1':[['bed',12,58,50,32,'n'],['desk',11,98,20,15],['wardrobe',11,127,46,22],['wardrobe',14,162,83,11],['bed',34,203,57,44,'e'],['bed',141,30,56,60,'n'],['wardrobe',157,147,53,13],['desk',161,100,33,15],['wc',175,190,9,10],['tub',180,168,30,28],['stair',129,217,70,40,'w']]
+'t4a-1':[['desk',11,98,20,15],['wardrobe',14,162,83,11],['wardrobe',157,147,53,13],['desk',161,100,33,15],['wc',175,190,9,10],['tub',180,168,30,28],['stair',129,217,70,40,'w']]
 };
-// 3B has distinct plans; do not reuse unverified 3A furniture coordinates.
+// These 3B stair footprints are traced from the matching cropped plan images, not from 3A.
+FURN['t3b-0']=[['stair',97,10,76,42,'w']];
+FURN['t3b-1']=[['stair',100,35,73,22,'e']];
+FURN['t3b-2']=[['stair',101,11,68,39,'w']];
 
 /* ---------- 3D ---------- */
 let xpSync=null;
@@ -450,22 +509,82 @@ function initXP(){
   function toGeo(g,dz){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.p,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.n,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(g.c,3));geo.setIndex(g.i);if(dz)geo.translate(0,0,dz);return geo}
   const HP={'1':[2.9,3.2],'2A':[2.7,2.9],'2B':[3.1,3.3],'3A':[2.6,2.9],'3B':[2.7,3.0],'4A':[2.3,2.7],'4B':[3.1,3.4]};
   const geoCache={};
+  // Footprint proportions use the outer occupied wall bounds of the traced plan.
+  // Masterplan scale stays as before, so houses do not grow into adjacent parcels.
+  const planBounds=p=>{
+    const xs=p.rects.flatMap(([x,y,w,h])=>[x,x+w]),ys=p.rects.flatMap(([x,y,w,h])=>[y,y+h]);
+    if(!xs.length)return {w:p.w*p.mpp,d:p.h*p.mpp};
+    return {w:(Math.max(...xs)-Math.min(...xs))*p.mpp,d:(Math.max(...ys)-Math.min(...ys))*p.mpp};
+  };
+  let PLANS=null;
+  fetch('plans.json').then(r=>{if(!r.ok)throw Error('Plan response');return r.json()}).then(d=>{
+    PLANS=d;
+    // Rebuild the shared exterior meshes once, without moving the map points.
+    for(const t of TYPES)delete geoCache[t.id];
+    const previous=new Set();
+    for(const g of hgroups)if(!g.userData.h.r){
+      const m=g.children[0];previous.add(m.geometry);m.geometry=houseGeo(g.userData.h.t);
+    }
+    for(const geo of previous)if(mvSolo?.obj.geometry!==geo)geo.dispose();
+  }).catch(()=>{});
+  // Map dimensions are illustrative map units; interior values use each traced plan's scale.
+  const facade={
+    '1': [1.28,1.12,.86,.05,0], '2A':[1.23,1.04,.96,.03,1],
+    '2B':[1.22,1.02,.90,-.04,1], '3A':[1.22,1.04,.82,.11,0], '3B':[1.18,1.10,.92,-.05,1],
+    '4A':[1.19,1.02,.82,-.08,0], '4B':[1.29,1.12,.91,.04,1]
+  };
+  const FRAME=new THREE.Color(0x342e29), GLASS=new THREE.Color(0x567381), CAP=new THREE.Color(0xf2e5d4);
+  function glazing(g,x,y,z,w,h,div=2){
+    bxg(g,x,y,z,w,h,.046,FRAME);
+    const bw=w/div;
+    for(let i=0;i<div;i++)bxg(g,x-w/2+bw*(i+.5),y+.023,z+.024,bw-.025,h-.046,.012,i%2?CG:GLASS);
+    bxg(g,x,y-.022,z+.021,w+.04,.025,.060,CAP);
+  }
+  function balcony(g,x,y,z,w,d){
+    bxg(g,x,y-.044,z,w,.084,d,CC);
+    bxg(g,x,y+.045,z+d*.5,w,.32,.016,GLASS);
+    bxg(g,x,y+.365,z+d*.5,w+.025,.032,.042,FRAME);
+    const n=Math.max(2,Math.ceil(w/.45));
+    for(let i=0;i<=n;i++)bxg(g,x-w*.5+w*i/n,y+.02,z+d*.5,.028,.36,.029,FRAME);
+    for(const k of [-1,1]){
+      bxg(g,x+k*w*.5,y+.045,z+d*.25,.016,.32,d*.50,GLASS);
+      bxg(g,x+k*w*.5,y+.365,z+d*.25,.038,.032,d*.55,FRAME);
+    }
+  }
   function houseGeo(id){
     if(geoCache[id])return geoCache[id];
-    const [W0,D0]=HP[id]||[2.6,2.9],g=mkG();const body=new THREE.Color(BY[id].color).lerp(CW,.26);
+    let [W0,D0]=HP[id]||[2.6,2.9];
+    const plans=PLANS?.[BY[id].img],groundIndex=BY[id].levels[0]?.[0].startsWith('Зоор')?1:0;
+    if(plans?.[groundIndex]){
+      const dim=planBounds(plans[groundIndex]);
+      // 2A is drawn as two mirrored dwellings on this map.
+      const target=(id==='2A'?2:1)*dim.w/dim.d,current=W0/D0;
+      const factor=Math.sqrt(Math.max(.82,Math.min(1.16,target/current)));
+      W0*=factor;D0/=factor;
+    }
+    const g=mkG();const body=new THREE.Color(BY[id].color).lerp(CW,.26);
     const units=id==='2A'?2:1,uw=W0/units;
     for(let u=0;u<units;u++){
-      const mir=(id==='2A'&&u===1)?-1:1,cx=(u-(units-1)/2)*uw,gh=id==='4A'?1.15:1.3,uh=id==='4A'?1.0:1.1,gd=D0*.86,zg=-D0*.07,zgf=zg+gd/2,zu=D0*.02,zuf=zu+D0*.4;
-      bxg(g,cx,0,zg,uw*.98,gh,gd,body);                                   // ground volume (type colour)
-      bxg(g,cx+mir*uw*.08,gh,zu,uw*.82,uh,D0*.8,CW);                      // cantilevered upper volume
-      bxg(g,cx-mir*uw*.3,gh,zuf+.005,uw*.2,uh,.05,CWOOD);                 // timber accent
-      bxg(g,cx+mir*uw*.08,gh+uh,zu,uw*.9,.09,D0*.88,CD);                  // flat roof slab
-      bxg(g,cx-mir*uw*.22,0,zgf+.012,uw*.38,.85,.04,CC);                  // garage door
-      bxg(g,cx+mir*uw*.24,.32,zgf+.012,uw*.3,.58,.04,CG);                 // ground glazing
-      bxg(g,cx+mir*uw*.1,gh+.28,zuf+.012,uw*.56,.5,.04,CG);               // upper ribbon window
-      bxg(g,cx+mir*uw*.18,gh+uh+.09,zu-D0*.18,uw*.16,.22,uw*.16,CD);      // roof vent
-      bxg(g,cx+mir*uw*.2,0,D0*.62,uw*.5,.05,D0*.26,CS);                   // terrace
-      bxg(g,cx-mir*uw*.22,0,D0*.72,uw*.4,.025,D0*.36,CA);                 // driveway
+      const [gh,uh,cap,shift,side]=facade[id];const mir=(id==='2A'&&u===1)?-1:1,cx=(u-(units-1)/2)*uw;
+      const gd=D0*.84,zg=-D0*.06,zfront=zg+gd/2,zu=-D0*.035,zupper=zu+D0*.37,ux=cx+shift*uw*mir;
+      const aw=uw*cap;
+      bxg(g,cx,0,zg,uw*.98,.12,gd,CA);
+      bxg(g,cx,.12,zg,uw*.98,gh-.12,gd,CW);
+      bxg(g,ux,gh,zu,aw,uh,D0*.74,side?body:CW);
+      bxg(g,cx,gh-.07,zg,uw*.992,.09,gd*1.015,CC);
+      bxg(g,ux,gh+uh,zu,aw+.10,.075,D0*.78,CD);
+      bxg(g,ux,gh+uh+.075,zu,aw+.09,.055,D0*.765,CS);
+      if(!side)bxg(g,ux,gh+uh+.130,zu-D0*.359,aw+.08,.11,.059,CD);
+      const garage=cx-mir*uw*.24;
+      bxg(g,garage,.10,zfront+.022,uw*.40,gh*.74,.045,FRAME);
+      for(let j=0;j<5;j++)bxg(g,garage,.14+j*gh*.128,zfront+.049,uw*.37,gh*.107,.017,CC);
+      glazing(g,cx+mir*uw*.22,.33,zfront+.012,uw*.32,gh*.53,2);
+      bxg(g,cx,.13,zfront+.046,uw*.13,gh*.65,.032,FRAME);
+      for(let j=0;j<5;j++)bxg(g,ux-mir*aw*(.45-j*.035),gh+.045,zupper+.027,aw*.018,uh*.91,.065,CWOOD);
+      glazing(g,ux+mir*aw*.13,gh+.24,zupper+.012,aw*.61,uh*.62,3);
+      balcony(g,ux+mir*aw*.18,gh+.09,zupper+D0*.080,aw*.71,D0*.17);
+      bxg(g,cx+mir*uw*.22,0,D0*.48,uw*.48,.065,D0*.22,CS);
+      bxg(g,garage,0,D0*.58,uw*.43,.027,D0*.35,CA);
     }
     return geoCache[id]=toGeo(g,-D0*.12);
   }
@@ -477,12 +596,61 @@ function initXP(){
       bxg(g,cx,0,zo,w*.985,H*.5,d,alt?body:body.clone().lerp(CW,.3));
       bxg(g,cx,H*.5,zo,w*.985,H*.5,d,alt?CW:CS);
       bxg(g,cx,H,zo,w*.99,.09,d*1.04,CD);
-      if(id==='6'||id==='5B'||id==='5A'){bxg(g,cx,.12,zf+.012,w*.52,.72,.04,id==='6'?CG:CC);bxg(g,cx,H*.5+.3,zf+.012,w*.6,.62,.04,CG);bxg(g,cx+w*.36,H*.5-.05,zf+.02,.05,.5,.5,CWOOD)}
+      bxg(g,cx,H*.5-.055,zo,w*.992,.095,d*1.025,CC);
+      bxg(g,cx,H+.085,zo-d*.47,w*.99,.11,.07,CS);
+      if(id==='6'){
+        glazing(g,cx,.41,zf+.012,w*.67,.80,3);
+        glazing(g,cx,H*.5+.37,zf+.012,w*.66,.74,3);
+      }else{
+        bxg(g,cx-w*.13,.14,zf+.018,w*.45,.83,.05,FRAME);
+        for(let j=0;j<5;j++)bxg(g,cx-w*.13,.19+j*.145,zf+.048,w*.40,.115,.017,CC);
+        bxg(g,cx+w*.22,.13,zf+.024,w*.18,1.12,.06,FRAME);
+        glazing(g,cx,H*.5+.26,zf+.012,w*.64,.83,3);
+      }
+      balcony(g,cx,H*.5+.055,zf+Math.min(d*.15,.42),w*.76,Math.min(d*.30,.84));
+      for(let j=0;j<3;j++)bxg(g,cx+w*(.34+j*.035),H*.5+.04,zf+.031,w*.015,1.24,.072,CWOOD);
       bxg(g,cx,0,zf+.5,w*.7,.02,1.0,CA);
     }
     return geoCache[key]=toGeo(g,0);
   }
   const bg=new THREE.BoxGeometry(1,1,1);
+  let mvSolo=null;
+  window.minersVillaSolo=(canvas,id)=>{
+    if(!BY[id])return null;
+    if(!mvSolo||mvSolo.canvas!==canvas){
+      const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+      r.setPixelRatio(Math.min(devicePixelRatio,1.65));r.outputEncoding=THREE.sRGBEncoding;
+      const scn=new THREE.Scene();scn.background=new THREE.Color(0xece4d8);
+      scn.add(new THREE.HemisphereLight(0xfff8ee,0x976b47,1.10));
+      const light=new THREE.DirectionalLight(0xfff7e8,1.32);light.position.set(7,11,4);scn.add(light);
+      const fill=new THREE.DirectionalLight(0xc5e0ff,.36);fill.position.set(-5,4,-4);scn.add(fill);
+      const cam=new THREE.PerspectiveCamera(39,1,.05,100);
+      const obj=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78}));scn.add(obj);
+      const floor=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:0xd8c9b5,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.014;scn.add(floor);
+      const v={canvas,r,scn,cam,obj,floor,angle:.65,tilt:.46,dist:10,target:new THREE.Vector3()};
+      function draw(){
+        if(canvas.hidden)return;
+        const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+        const a=w/h;if(v.cam.aspect!==a||v.lastW!==w||v.lastH!==h){v.cam.aspect=a;v.cam.updateProjectionMatrix();v.r.setSize(w,h,false);v.lastW=w;v.lastH=h}
+        v.cam.position.set(v.target.x+Math.sin(v.angle)*Math.cos(v.tilt)*v.dist,v.target.y+Math.sin(v.tilt)*v.dist,v.target.z+Math.cos(v.angle)*Math.cos(v.tilt)*v.dist);
+        v.cam.lookAt(v.target);v.r.render(v.scn,v.cam);
+      }
+      v.draw=draw;
+      v.rotate=d=>{v.angle+=d;draw()};
+      let start=null;
+      canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;start=e.clientX;canvas.setPointerCapture(e.pointerId)});
+      canvas.addEventListener('pointermove',e=>{if(start===null)return;v.rotate((e.clientX-start)*.011);start=e.clientX});
+      for(const name of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(name,()=>start=null);
+      if(typeof ResizeObserver==='function')new ResizeObserver(draw).observe(canvas);
+      mvSolo=v;
+    }
+    const v=mvSolo;
+    v.obj.geometry=['6','5A','5B'].includes(id)?blockGeo(id,id==='6'?8.5:5.8,id==='6'?4.4:3.2):houseGeo(id);
+    const box3=new THREE.Box3().setFromObject(v.obj),size=box3.getSize(new THREE.Vector3());box3.getCenter(v.target);
+    v.floor.scale.set(Math.max(size.x,size.z)*.78,Math.max(size.x,size.z)*.78,1);
+    v.dist=Math.max(size.x,size.y,size.z)*2.05+1;v.angle=.64;v.draw();
+    return v;
+  };
   const pick=[],hgroups=[];
   // Map rows run diagonally in either direction; infer the local row axis from same-type neighbours.
   function rowRotation(h){const ns=HOUSES.filter(q=>q!==h&&q.t===h.t&&!q.r).map(q=>({dx:(q.x-h.x)*W,dz:(q.y-h.y)*D})).filter(q=>Math.abs(q.dx)>1.4&&Math.abs(q.dx)<5&&Math.abs(q.dz)<2.2&&Math.abs(q.dz/q.dx)<.65).sort((a,b)=>Math.hypot(a.dx,a.dz)-Math.hypot(b.dx,b.dz));const q=ns[0];return q?-Math.atan(q.dz/q.dx):-16*Math.PI/180;}
@@ -490,7 +658,10 @@ function initXP(){
     const g=new THREE.Group();g.position.set((h.x-.5)*W,0,(h.y-.5)*D);g.userData={h,idx};
     let geo;
     if(h.r){const [w,d,a]=h.r;geo=blockGeo(h.t,w*S,d*S);g.rotation.y=a*Math.PI/180}
-    else{geo=houseGeo(h.t);g.rotation.y=rowRotation(h)}
+    else{
+      // The corner parcels 2.5 / 2.6 use bearings traced from map.webp.
+      geo=houseGeo(h.t);g.rotation.y=Number.isFinite(h.az)?h.az*Math.PI/180:rowRotation(h);
+    }
     const m=new THREE.Mesh(geo,baseM[h.t]);m.castShadow=true;m.receiveShadow=true;m.userData.g=g;g.add(m);pick.push(m);scene.add(g);hgroups.push(g);
   });
   // orbit
@@ -537,7 +708,6 @@ function initXP(){
   const pl=new THREE.PointLight(0xffe2bd,1.1,10,1.2);iscene.add(pl);
   const ig=new THREE.Group();iscene.add(ig);
   const og=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0xa9b394,roughness:1}));og.rotation.x=-Math.PI/2;og.position.y=-.35;iscene.add(og);
-  let PLANS=null;fetch('plans.json').then(r=>r.json()).then(d=>PLANS=d).catch(()=>{});
   const wallM=new THREE.MeshStandardMaterial({color:0xe6ddd0,roughness:.95}),slabM=new THREE.MeshStandardMaterial({color:0xcfc6b9,roughness:.9}),ceilM=new THREE.MeshStandardMaterial({color:0xeae4dc,roughness:1,side:THREE.DoubleSide});
   const LH=2.8,LS=3.1;
   const I={type:null,lv:0,yaw:0,pitch:0,top:false,oy:.7,op:.9,od:12,odMax:30,lastPos:null,lastLv:-1,pos:new THREE.Vector3(),levels:[],keys:{}};
@@ -547,16 +717,67 @@ function initXP(){
   const FM={white:MT(0xf1eee8),wood:MT(0x9b7a55,.6),dark:MT(0x34302c),sofa:MT(0x6c7b8e,.95),bed:MT(0xe6dfd3,.95),head:MT(0x5b4636),car:MT(0x2d3946,.35),glass:MT(0x9ec1d6,.15),counter:MT(0xf2efe9),top:MT(0x39352f,.4),ward:MT(0xcdb894),tank:MT(0xbfc7cf,.4),stair:MT(0xd8d0c4),chair:MT(0x4a4540)};
   const cyl=new THREE.CylinderGeometry(1,1,1,18);
   function bx(g,mat,cx,y0,cz,w,h,d){const b=new THREE.Mesh(bg,mat);b.scale.set(w,h,d);b.position.set(cx,y0+h/2,cz);b.castShadow=true;b.receiveShadow=true;g.add(b);return b}
-  function furnish(g,p,list,cut){
+  const treadM=MT(0xb49b7d,.65),stringM=MT(0x5c5045,.71),railM=MT(0x615145,.42),baseTrimM=MT(0xc2b6a6);
+  const PIVOT_UP=new THREE.Vector3(0,1,0);
+  function strut(g,mat,a,b,width){
+    const d=b.clone().sub(a),len=d.length(),mesh=bx(g,mat,0,0,0,width,len,width);
+    mesh.position.copy(a.clone().add(b).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(PIVOT_UP,d.normalize());
+  }
+  function buildStair(g,cx,cz,W,D,s,cut,terminal){
+    const axis=s==='e'||s==='w',sign=s==='e'||s==='s'?1:-1,L=axis?W:D,span=axis?D:W;
+    if(!(L>.9&&span>.5))return;
+    const group=new THREE.Group();group.name='plan-stair';group.position.set(cx,0,cz);group.rotation.y=axis?(sign>0?0:Math.PI):(sign>0?-Math.PI/2:Math.PI/2);g.add(group);
+    // Uppermost plan shows the stair landing, not a new flight through the roof.
+    const two=!terminal&&span>=1.70&&L>=2.20;
+    const total=terminal?.36:(cut?1.30:LS);
+    const landing=two?Math.min(.81,L*.27):Math.min(.54,L*.19),run=L-landing;
+    const n=terminal?2:two?9:Math.max(9,Math.min(18,Math.round(run/.245)));
+    const width=two?(span-.15)*.5:Math.min(span-.055,1.26);
+    function flight(from,to,start,rise,z,edge){
+      const len=Math.abs(to-from),dir=Math.sign(to-from),depth=len/n;
+      for(let k=0;k<n;k++){
+        const y=start+rise*(k+1)/n,x=from+dir*depth*(k+.5);
+        bx(group,stringM,x,Math.max(0,y-.17),z,depth+.003,Math.min(y,.17),width-.02);
+        bx(group,treadM,x+dir*.009,y-.045,z,depth+.027,.045,width);
+      }
+      const a=new THREE.Vector3(from,start+.83,edge),b=new THREE.Vector3(to,start+rise+.83,edge);
+      if(!terminal){strut(group,railM,a,b,.043);
+        for(let i=0;i<=4;i++){const q=i/4;bx(group,railM,from+(to-from)*q,start+rise*q,edge,.028,.845,.028);}}
+    }
+    const near=-L/2,far=L/2-landing,mid=two?total*.5:total;
+    if(terminal){
+      bx(group,baseTrimM,far+landing*.5,0,0,landing,.055,width);
+      const guardX=far-landing*.23;
+      bx(group,railM,guardX,.83,0,.045,.045,width);
+      for(const k of [-1,1])bx(group,railM,guardX,0,k*(width*.5-.04),.042,.86,.042);
+      return;
+    }
+    const shift=two?(width+.15)*.5:0;
+    flight(near,far,0,mid,-shift,-shift-width*.5+.035);
+    bx(group,treadM,far+landing*.5,mid-.085,0,landing,.085,two?span-.04:width);
+    if(two)flight(far,near,mid,total-mid,shift,shift+width*.5-.035);
+  }
+  // Coordinates are traced from p_<type>_<floor>.jpg. First field is the room number on the drawing.
+  const PLAN_BEDS={"t1-2":[[2,28,49,30,42,"n"],[3,137,77,44,40,"e"],[1,36,113,34,42,"n"]],"t2a-2":[[5,9,23,49,38,"w"],[4,20,125,40,39,"e"],[3,119,130,46,29,"e"]],"t3a-2":[[3,7,11,35,49,"n"],[2,8,117,52,47,"w"],[1,123,139,44,35,"e"]],"t3b-2":[[3,8,10,35,48,"n"],[2,10,115,52,47,"w"],[1,128,140,47,35,"e"]],"t4a-1":[[3,13,58,42,27,"w"],[3,13,127,42,27,"w"],[1,32,204,57,46,"e"],[2,150,28,52,59,"s"]]};
+  function planFurniture(type,i){
+    const key=type.img+'-'+i;
+    const rooms=type.levels[i]?.[1]||[];
+    const beds=(PLAN_BEDS[key]||[]).flatMap(([num,x,y,w,h,side])=>{
+      const room=rooms[num-1]?.[0]||'';
+      return /^(?:Мастер )?Унтлагын өрөө$/iu.test(room)?[['bed',x,y,w,h,side,room,num]]:[];
+    });
+    return [...(FURN[key]||[]),...beds];
+  }
+  function furnish(g,p,list,cut,terminal){
     const m=p.mpp;const solid=['bed','sofa','table','counter','island','car','wardrobe','desk','tank','tub'];
     if(!p.col){p.col=list.filter(f=>solid.includes(f[0])).map(f=>[f[1],f[2],f[3],f[4]])}
-    list.forEach(([t,x,y,w,h,s])=>{
+    list.forEach(([t,x,y,w,h,s,room,num])=>{
       const cx=(x+w/2-p.w/2)*m,cz=(y+h/2-p.h/2)*m,W=w*m,H=h*m;
       if(t==='car'){bx(g,FM.car,cx,.18,cz,W*.94,.55,H*.97);bx(g,FM.glass,cx,.73,cz+H*.04,W*.8,.45,H*.46);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>bx(g,FM.dark,cx+q[0]*W*.47,0,cz+q[1]*H*.3,.14,.4,.6))}
-      else if(t==='bed'){bx(g,FM.bed,cx,0,cz,W,.42,H);bx(g,FM.white,cx,.42,cz,W*.96,.14,H*.96);
+      else if(t==='bed'){const bed=new THREE.Group();bed.name='plan-bed';bed.userData={room,num};g.add(bed);bx(bed,FM.bed,cx,0,cz,W,.42,H);bx(bed,FM.white,cx,.42,cz,W*.96,.14,H*.96);
         const ns=s==='n'||s==='s',sg=(s==='n'||s==='w')?-1:1;
-        if(ns){bx(g,FM.head,cx,0,cz+sg*(H/2-.04),W,.95,.08);[-1,1].forEach(q=>bx(g,FM.white,cx+q*W*.22,.56,cz+sg*(H/2-.3),W*.34,.12,.3))}
-        else{bx(g,FM.head,cx+sg*(W/2-.04),0,cz,.08,.95,H);[-1,1].forEach(q=>bx(g,FM.white,cx+sg*(W/2-.3),.56,cz+q*H*.22,.3,.12,H*.34))}}
+        if(ns){bx(bed,FM.head,cx,0,cz+sg*(H/2-.04),W,.95,.08);[-1,1].forEach(q=>bx(bed,FM.white,cx+q*W*.22,.56,cz+sg*(H/2-.3),W*.34,.12,.3))}
+        else{bx(bed,FM.head,cx+sg*(W/2-.04),0,cz,.08,.95,H);[-1,1].forEach(q=>bx(bed,FM.white,cx+sg*(W/2-.3),.56,cz+q*H*.22,.3,.12,H*.34))}}
       else if(t==='sofa'){bx(g,FM.sofa,cx,0,cz,W,.42,H);const ns=s==='n'||s==='s',sg=(s==='n'||s==='w')?-1:1;const tk=Math.min(.3,Math.min(W,H)*.3);
         if(ns)bx(g,FM.sofa,cx,.42,cz+sg*(H/2-tk/2),W,.45,tk);else bx(g,FM.sofa,cx+sg*(W/2-tk/2),.42,cz,tk,.45,H)}
       else if(t==='table'||t==='desk'){const co=W*H<1.4&&t==='table';const top=co?.36:.72;bx(g,FM.wood,cx,top,cz,W,.05,H);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>bx(g,FM.dark,cx+q[0]*(W/2-.05),0,cz+q[1]*(H/2-.05),.05,top,.05));
@@ -569,19 +790,22 @@ function initXP(){
       else if(t==='sink'){bx(g,FM.counter,cx,0,cz,Math.min(W,.9),.85,.45);bx(g,FM.white,cx,.85,cz,Math.min(W,.9)*.7,.06,.32)}
       else if(t==='tub'){const lw=W>H;bx(g,FM.white,cx,0,cz,lw?Math.min(W,1.8):Math.min(W,.85),.55,lw?Math.min(H,.85):Math.min(H,1.8))}
       else if(t==='tank'){const r=Math.min(W,H)/2;const c=new THREE.Mesh(cyl,FM.tank);c.scale.set(r,1.6,r);c.position.set(cx,.8,cz);c.castShadow=true;g.add(c)}
-      else if(t==='stair'){const ex=s==='e'||s==='w',L=ex?W:H,n=Math.max(6,Math.min(14,Math.round(L/.28))),rise=cut?1.3:2.4,sg=(s==='e'||s==='s')?1:-1;
-        for(let i=0;i<n;i++){const sl=L/n,off=(-L/2+sl*(i+.5))*sg,hh=rise*(i+1)/n;if(ex)bx(g,FM.stair,cx+off,0,cz,sl,hh,H);else bx(g,FM.stair,cx,0,cz+off,W,hh,sl)}}
+      else if(t==='stair')buildStair(g,cx,cz,W,H,s,cut,terminal);
     })
   }
   function makeHouse(id,cut){
     const root=new THREE.Group(),levels=[],P=PLANS[BY[id].img];
     P.forEach((p,i)=>{
       const g=new THREE.Group();g.position.y=i*LS;const m=p.mpp,Wm=p.w*m,Hm=p.h*m;
-      const fl=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshStandardMaterial({map:getTex(p.tex),color:0x8a6a48,roughness:.6}));fl.rotation.x=-Math.PI/2;fl.position.y=.01;fl.receiveShadow=true;g.add(fl);
+      const fl=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshStandardMaterial({map:getTex(p.tex),color:0xd9cec0,roughness:.82}));fl.rotation.x=-Math.PI/2;fl.position.y=.01;fl.receiveShadow=true;g.add(fl);
       const sl=new THREE.Mesh(bg,slabM);sl.scale.set(Wm+.6,.3,Hm+.6);sl.position.y=-.15;sl.receiveShadow=true;g.add(sl);
       const walls=new THREE.Group();g.add(walls);
-      p.rects.forEach(r=>{const w=r[2]*m,d=r[3]*m;const b=new THREE.Mesh(bg,wallM);b.scale.set(w,LH,d);b.position.set((r[0]+r[2]/2-p.w/2)*m,LH/2,(r[1]+r[3]/2-p.h/2)*m);b.castShadow=true;b.receiveShadow=true;walls.add(b)});
-      furnish(g,p,FURN[BY[id].img+'-'+i]||[],cut);
+      p.rects.forEach(r=>{const w=r[2]*m,d=r[3]*m;const b=new THREE.Mesh(bg,wallM);b.scale.set(w,LH,d);b.position.set((r[0]+r[2]/2-p.w/2)*m,LH/2,(r[1]+r[3]/2-p.h/2)*m);b.castShadow=true;b.receiveShadow=true;walls.add(b);
+        // Slim trim adds depth without changing wall collision geometry.
+        if(w>1.0&&d<.45)bx(walls,baseTrimM,b.position.x,0,b.position.z,w,.075,d+.016);
+        if(d>1.0&&w<.45)bx(walls,baseTrimM,b.position.x,0,b.position.z,w+.016,.075,d);
+      });
+      furnish(g,p,planFurniture(BY[id],i),cut,i===P.length-1);
       const ce=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),ceilM);ce.rotation.x=Math.PI/2;ce.position.y=LH;g.add(ce);
       root.add(g);levels.push({g,ce,p,Wm,Hm,walls});
     });
@@ -614,12 +838,12 @@ function initXP(){
     drawHud();
   }
   function drawHud(){
-    const t=BY[I.type];const lv=t.levels[I.lv];const p=I.levels[I.lv].p;
+    const t=BY[I.type];const lv=t.levels[I.lv];const p=I.levels[I.lv].p;const dim=planBounds(p);
     hud.classList.toggle('orbit',I.top);
     hud.innerHTML=`<div class="ih-top"><button class="chip" id="iexit">← Хотхон руу</button><div class="ih-title"><div class="eyebrow">${lbl(t)} · ${t.kind}</div><b>${lv[0]}</b></div></div>
     <div class="ih-lv">${t.levels.slice(0,I.levels.length).map((l,i)=>`<button class="chip ${i===I.lv?'on':''}" data-i="${i}">${l[0].replace(' давхар','')}</button>`).join('')}<span class="ih-sep"></span><button class="chip ${I.top?'':'on'}" id="iwalk">Алхах</button><button class="chip ${I.top?'on':''}" id="iorbit">Давхрын зураг</button></div>
     <div class="ih-map" id="imap" style="aspect-ratio:${p.w}/${p.h}"><img src="${p.tex}" alt="Давхрын төлөвлөгөө" draggable="false"><i id="idot"></i></div>
-    <div class="ih-card"><div class="k">Өрөөнүүд</div><table>${lv[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')}</table></div>
+    <div class="ih-card"><div class="k">Өрөөнүүд · ${t.area?fmt(t.area)+' м² нийт':''}</div><p style="margin:4px 0 8px;color:inherit;font-size:11px">Дүрслэлийн хүрээ: ойр. ${dim.w.toFixed(1)} × ${dim.d.toFixed(1)} м. Энэ нь барилгын баталгаат гадна хэмжээ биш.</p><table>${lv[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')}</table></div>
     <div class="ih-hint">${I.top?'Чирж эргүүлнэ · Скролл / хуруугаар томруулна · Өрөө дээр дарж орно':'Чирж эргэнэ · W A S D / сумаар алхана · Зураг дээр дарж шилжинэ'}</div>
     <div class="dpad"><button data-k="w">▲</button><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>`;
     I.dot=$('#idot');
@@ -744,7 +968,7 @@ $('#sheet').onclick=()=>lightbox($('#sheetimg').src);
 /* ---------- scroll ---------- */
 function prog(el){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
 function onScroll(){
-  const p=prog($('#hero'));setHero(Math.min(HERO.length-1,Math.floor(p*HERO.length)));$('#hProg').style.width=(p*100)+'%';
+
   const q=prog($('#interior'));const cs=buildInterior.cards;
   if(cs){setCard(Math.min(cs.length-1,Math.floor(q*cs.length)));
     $('#ibg').style.transform=`translate3d(${(.5-q)*-5}%,0,0) scale(${1+q*.18})`}
@@ -753,9 +977,155 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 
 /* ---------- form ---------- */
 $('#ft').innerHTML=TYPES.map(t=>`<option value="${t.id}">${lbl(t)} · ${areaTxt(t)}</option>`).join('');
-$('#form').onsubmit=e=>{e.preventDefault();toast('Демо: хүсэлтийг хүлээн авлаа гэж үзнэ (хаана ч илгээгдээгүй)');e.target.reset();$('#ft').value=sel};
+$('#form').onsubmit=e=>e.preventDefault();
 
 /* ---------- boot ---------- */
 setHero(0);selectType('1');onScroll();
 try{if(window.THREE)initXP();else{$('#xfb').style.display='grid'}}catch(e){const f=$('#xfb');f.style.display='grid';f.textContent='3D ачаалж чадсангүй: '+e.message}
-</script></body></html>
+</script><script>
+(()=>{
+'use strict';
+const byId=id=>document.getElementById(id);
+const assetURL=p=>typeof asset==='function'?asset(p):p;
+const control=byId('mv-model'), floor=byId('mv-floor'), place=byId('mv-place'), locations=byId('mv-location'), svg=byId('mv-location-map');
+const total6={A:126,B:125.21,C:192.25,D:189.64,E:116.46,F:136.42,G:178.79,H:198.52,I:189.66,J:126.32,K:100.77,L:120.85};
+const fmtArea=n=>n.toLocaleString('mn-MN',{minimumFractionDigits:2,maximumFractionDigits:2})+' м²';
+const typelist=TYPES.filter(t=>t.id!=='6').map(t=>({...t,base:t.id,levels:t.levels.map(([label,rooms])=>({label,rooms,src:'img/'+t.img+'_plans.jpg'}))}));
+const multi=TYPES.find(t=>t.id==='6');
+for(const [letter,area] of Object.entries(total6)){
+ const levels=multi.levels.flatMap(([label,rooms],i)=>label.startsWith(letter+' айл')?
+ [{label:label.includes('давхар')?label.split(' · ')[1]:'Нэг түвшний план',rooms,src:'img/'+multi.sheets[i]+'.jpg'}]:[]);
+ typelist.push({id:'6'+letter,base:'6',kind:'Мульт хаус',img:multi.img,area,levels});
+}
+const byModel=Object.fromEntries(typelist.map(m=>[m.id,m]));
+const name=m=>m.kind+' · '+m.id;
+const categories=[['all','Бүх загвар'],['Синглхаус','Сингл'],['Твин хаус','Твин'],['Таун хаус','Таун'],['Мульт хаус','Мульт'],['Хаус','Бусад']];
+let filter='all';
+function setStep(n){
+ for(const el of document.querySelectorAll('[data-mv-step]')) if(Number(el.dataset.mvStep)===n)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+}
+function paintFilters(active){
+ const kinds=byId('mv-kind-strip'),models=byId('mv-model-strip');
+ if(!kinds.children.length){
+   for(const [key,label] of categories){
+      const b=document.createElement('button');b.type='button';b.className='mv-kind';b.dataset.key=key;b.textContent=label;
+      b.addEventListener('click',()=>{filter=key;paintFilters(control.value)});kinds.append(b);
+   }
+ }
+ for(const b of kinds.children)b.setAttribute('aria-pressed',String(b.dataset.key===filter));
+ const pool=filter==='all'?typelist:typelist.filter(m=>m.kind===filter);
+ models.replaceChildren(...pool.map(m=>{
+   const b=document.createElement('button'),id=document.createElement('span'),area=document.createElement('small');
+   b.type='button';b.className='mv-model-tile';b.dataset.id=m.id;b.setAttribute('aria-pressed',String(m.id===active));id.textContent=m.id+' загвар';area.textContent=fmtArea(m.area);b.append(id,area);
+   b.addEventListener('click',()=>{renderModel(m.id,true);const title=byId('mv-title');title.focus({preventScroll:true});if(innerWidth<=760)title.scrollIntoView({block:'center'});});
+   return b;
+ }));
+}
+function options(el,rows){
+ el.replaceChildren(...rows.map(([id,label])=>new Option(label,id)));
+}
+options(control,typelist.map(m=>[m.id,name(m)+' · '+fmtArea(m.area)]));
+byId('mv-map-image').src=assetURL('img/map.jpg');
+byId('ft').tabIndex=-1;
+let draft=null,location=null,points=[],solo=null,show3d=false;
+const canvas=byId('mv-solo-canvas'),hero=byId('mv-hero-image'),review=byId('mv-review');
+function dismissReview(){review.hidden=true;review.textContent='';}
+function render3d(m){
+ const t=byId('mv-toggle-3d');const feedback=byId('mv-caption');
+ const caption=m.base==='6'?'Зураг, 3D нь Мульт хаусын жишиг гадна төрх. Сонгосон айлын план тусдаа.':'Төслийн гадна төрх ба генпланы 3D дүрслэл.';
+ hero.hidden=show3d;canvas.hidden=!show3d;feedback.textContent=caption;
+ t.textContent=show3d?'Гадна зураг руу буцах':'Гадна 3D-г эргүүлж үзэх';
+ for(const key of ['mv-rotate-left','mv-rotate-right'])byId(key).hidden=!show3d;
+ if(show3d){
+   try{solo=typeof window.minersVillaSolo==='function'?window.minersVillaSolo(canvas,m.base):null;if(!solo)throw Error('No WebGL');}
+   catch{show3d=false;render3d(m);feedback.textContent=caption+' Энэ төхөөрөмж дээр 3D нээгдсэнгүй.';}
+ }
+}
+function resetLocation(){
+ draft=null;location=null;points=[];place.hidden=true;setStep(1);
+ options(locations,[['','Байршил сонгоно уу']]); svg.replaceChildren();
+ byId('mv-go-contact').disabled=true; byId('mv-order-summary').textContent='Одоогоор загвар, байршил сонгоогүй.';
+ byId('mv-submit').disabled=true;dismissReview();
+}
+function renderFloor(m){
+ const lv=m.levels[Number(floor.value)];if(!lv)return;
+ const img=byId('mv-floor-plan');
+ img.src=assetURL(lv.src);
+ img.alt=name(m)+' · '+lv.label;
+ const link=byId('mv-plan-link');
+ link.href=typeof asset==='function'?lv.src:lv.src;
+ if(typeof asset==='function'){
+   // The offline package opens its own embedded sheet, not a relative network path.
+   link.href='#catalog';
+   link.removeAttribute('target');
+   link.onclick=e=>{
+     e.preventDefault();
+     const modal=byId('mv-sheet-modal');modal.querySelector('img').src=assetURL(lv.src);
+     modal.querySelector('img').alt=img.alt;modal.showModal();
+   };
+ }
+ byId('mv-rooms').replaceChildren(...lv.rooms.map(([label,area])=>{
+   const row=document.createElement('li'),n=document.createElement('span'),a=document.createElement('span');
+   n.textContent=label.replace('АЦ','ариун цэврийн өрөө').replace(/^ариун/,'Ариун');a.textContent=fmtArea(area);row.append(n,a);return row;
+ }));
+}
+function renderModel(id,updateAddress){
+ const m=byModel[id];if(!m)return;
+ if(draft?.id!==id)resetLocation();
+ control.value=id;if(filter!=='all'&&filter!==m.kind)filter='all';paintFilters(id);byId('mv-title').textContent=name(m);byId('mv-meta').textContent='Нийт талбай: '+fmtArea(m.area)+' · '+m.levels.length+' түвшин';
+ hero.src=assetURL('img/'+m.img+'_render.jpg');hero.alt=name(m)+' · гадна төрх';
+ byId('mv-link').href='#catalog/'+id;
+ if(updateAddress&&locationHash()!==id){try{history.replaceState(null,'','#catalog/'+id)}catch{}}
+ options(floor,m.levels.map((l,i)=>[String(i),l.label]));renderFloor(m);render3d(m);
+}
+function locationHash(){const m=window.location.hash.match(/^#catalog\/([1-6][A-L]?)$/);return m?.[1]||null}
+function syncHash(){const id=locationHash();if(id&&byModel[id]){renderModel(id,false);byId('catalog').scrollIntoView();}}
+function pickLocation(id){
+ location=points.find(p=>p.key===id)||null;setStep(location?3:2);
+ locations.value=location?.key||'';byId('mv-go-contact').disabled=!location;
+ for(const c of svg.querySelectorAll('circle'))c.classList.toggle('mv-selected',c.dataset.point===id);
+ byId('mv-submit').disabled=!location;
+ byId('mv-order-summary').textContent=location?name(draft)+' · '+location.title+(draft.base==='6'?' · хүссэн блок':''):'Загвар: '+name(draft)+' · Байршил сонгоно уу.';
+ dismissReview();
+}
+function chooseModel(){
+ draft=byModel[control.value];byId('ft').value=draft.base;
+ points=HOUSES.flatMap((p,i)=>p.t===draft.base?[{...p,i}]:[]).sort((a,b)=>a.y-b.y||a.x-b.x).map((p,i)=>({...p,key:draft.base+'-'+String(i+1).padStart(2,'0'),title:(draft.base==='6'?'Блок ':'Цэг ')+String(i+1).padStart(2,'0')}));
+ place.hidden=false;setStep(2);byId('mv-location-note').textContent=draft.base==='6'?'Загвар: '+name(draft)+'. Энд хүссэн блокоос сонгоно. Аль айл тухайн блокт байгааг борлуулалтын багаас баталгаажуулна.':'Загвар: '+name(draft)+'. Зурагт зөвхөн энэ загварт хамаарах '+points.length+' цэгийг харуулж байна.';
+ options(locations,[['','Байршил сонгоно уу'],...points.map(p=>[p.key,p.title])]);
+ const ns='http://www.w3.org/2000/svg',f=document.createDocumentFragment();
+ for(const p of points){
+   const x=p.x*1360,y=p.y*1020, group=document.createElementNS(ns,'g'),c=document.createElementNS(ns,'circle'),t=document.createElementNS(ns,'text');
+   for(const [k,v] of Object.entries({cx:x,cy:y,r:draft.base==='6'?19:13}))c.setAttribute(k,v);
+   c.dataset.point=p.key;c.addEventListener('click',()=>pickLocation(p.key));
+   for(const [k,v] of Object.entries({x,y:y+4,'font-size':draft.base==='6'?14:11,'text-anchor':'middle'}))t.setAttribute(k,v);
+   t.textContent=p.title.split(' ').pop();group.append(c,t);f.append(group);
+ }
+ svg.replaceChildren(f); pickLocation('');place.scrollIntoView({behavior:'smooth',block:'start'});byId('mv-place-title').focus({preventScroll:true});
+}
+control.addEventListener('change',()=>renderModel(control.value,true));
+floor.addEventListener('change',()=>renderFloor(byModel[control.value]));
+byId('mv-choose').addEventListener('click',chooseModel);
+byId('mv-toggle-3d').addEventListener('click',()=>{show3d=!show3d;render3d(byModel[control.value]);});
+byId('mv-rotate-left').addEventListener('click',()=>solo?.rotate(-.32));
+byId('mv-rotate-right').addEventListener('click',()=>solo?.rotate(.32));
+locations.addEventListener('change',()=>pickLocation(locations.value));
+byId('mv-go-contact').addEventListener('click',()=>{
+ if(!draft||!location)return;
+ byId('contact').scrollIntoView({behavior:'smooth'});
+ byId('fn').focus({preventScroll:true});
+});
+byId('fp').addEventListener('input',e=>{e.target.setCustomValidity('');dismissReview();});
+byId('fn').addEventListener('input',dismissReview);
+byId('form').onsubmit=e=>{
+ e.preventDefault();if(!draft||!location)return;
+ const phone=byId('fp'),number=phone.value.replace(/[\s()-]/g,'');
+ if(!/^(?:\+976)?\d{8}$/.test(number)){phone.setCustomValidity('Утасны дугаараа 8 оронтой бичнэ үү.');phone.reportValidity();return}
+ const who=byId('fn').value.trim();if(!who){byId('fn').focus();return}
+ review.textContent='Хүсэлтийн ноорог · илгээгдээгүй\n'+name(draft)+' · '+fmtArea(draft.area)+'\nГенпланы сонголт: '+location.title+'\nНэр: '+who+' · Утас: '+number+'\n'+(draft.base==='6'?'Сонгосон айл энэ блокт байгаа эсэхийг баталгаажуулна.\n':'')+'Энэ демо нь захиалга баталгаажуулахгүй, мэдээлэл дамжуулахгүй.';
+ review.hidden=false;review.focus();
+};
+window.addEventListener('hashchange',syncHash);
+if(locationHash()&&byModel[locationHash()])syncHash();else renderModel(typelist[0].id,false);
+})();
+</script><script>document.querySelector('.band').after(document.getElementById('catalog'));</script></body></html>
