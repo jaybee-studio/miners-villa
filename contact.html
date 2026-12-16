@@ -60,14 +60,15 @@ footer span,footer nav{font-size:12px;line-height:1.5;font-weight:400}
 .chead p,.cta .ci{font-size:14px}
 .cc h2{min-height:0}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="luxwood.css">
+</head><body class="lw"><a class="lw-skip" href="#lw-main">Агуулга руу алгасах</a>
 <header class="bar"><div class="in">
  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Luxwood Group" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a>
- <nav class="nav"><a href="news.html">Мэдээ мэдээлэл</a><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><b aria-current="page">Холбоо барих</b><a href="villa/" target="_blank" rel="noopener">Miners Villa ↗</a><span class="globe"></span></nav>
+ <nav class="lw-nav" aria-label="Үндсэн цэс"><a href="index.html">Нүүр</a><a href="news.html">Мэдээ</a><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html" aria-current="page">Холбоо барих</a><a href="villa/" class="lw-villa">Miners Villa <span aria-hidden="true">→</span></a></nav><details class="lw-mobile"><summary>Цэс <span aria-hidden="true">☰</span></summary><nav class="lw-nav" aria-label="Гар утасны цэс"><a href="index.html">Нүүр</a><a href="news.html">Мэдээ</a><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html" aria-current="page">Холбоо барих</a><a href="villa/" class="lw-villa">Miners Villa <span aria-hidden="true">→</span></a></nav></details>
 </div></header>
-<main>
+<main id="lw-main">
 <section class="sec c1">
- <div class="chead"><div class="eye">CONTACT</div><h1>Холбоо барих</h1><div class="rule"></div>
+ <div class="chead"><div class="eye">Luxwood Group</div><h1>Холбоо барих</h1><div class="rule"></div><div class="lw-actions"><a class="lw-action is-primary" href="tel:+97694307017">Борлуулалт руу залгах</a><a class="lw-action" href="mailto:marketing@luxwood.mn">И-мэйл бичих</a></div>
   <p>Miners Villa төслийн борлуулалт болон дэлгэрэнгүй мэдээлэл авах бол доорх мэдээллээр холбогдоорой.</p></div>
  <div class="cards">
   <div class="cc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 39s-12-11-12-20a12 12 0 0124 0c0 9-12 20-12 20z"/><circle cx="22" cy="19" r="4.5"/></svg><h2>Борлуулалтын оффис</h2><p>Орхон аймаг, 1-16 дугаар байр Miners Villa (Уурхайчин-3) борлуулалтын оффис</p></div>
@@ -77,9 +78,18 @@ footer span,footer nav{font-size:12px;line-height:1.5;font-weight:400}
  </div>
 </section>
 <section class="sec cta">
- <h2>ХАМТАРЧ<br>АЖИЛЛАЯ.</h2>
+ <h2>Хамтарч<br>ажиллая.</h2>
  <div class="ci"><p><a href="tel:+97670177007">+976 7017-7007</a></p><p><a href="mailto:office@luxwood.mn">office@luxwood.mn</a></p><p><a href="https://www.luxwood.mn">www.luxwood.mn</a></p><p class="sp"></p><p>Улаанбаатар, Сүхбаатар дүүрэг, 3-р хороо, Усны гудамж-28, Рояал тауэр, 6 давхар, 603 тоот</p><p class="sp"></p><p>Даваа — Баасан / 09:00 — 18:00</p></div>
 </section>
-<footer><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a></nav></footer>
+<footer class="lw-footer-nav"><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a></nav></footer>
 </main>
-</body></html>
+<script>
+(() => {
+ const menu=document.querySelector('.lw-mobile');
+ menu?.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+ menu?.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>{menu.open=false}));
+ window.addEventListener('pageshow',()=>{if(menu)menu.open=false});
+ for(const img of document.querySelectorAll('main img:not([loading])')){img.loading='lazy';img.decoding='async'}
+})();
+</script></body></html>
+

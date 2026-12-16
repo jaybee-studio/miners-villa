@@ -2,13 +2,14 @@
 <html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Төслүүд — Люксвүүд Групп</title>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="luxwood.css">
+</head><body class="lw"><a class="lw-skip" href="#lw-main">Агуулга руу алгасах</a>
 <header class="bar"><div class="in">
  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Luxwood Group" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a>
- <nav class="nav"><a href="news.html">Мэдээ мэдээлэл</a><a href="about.html">Бидний тухай</a><b>Төслүүд</b><a href="contact.html">Холбоо барих</a><a href="villa/" target="_blank" rel="noopener">Miners Villa ↗</a><span class="globe"></span></nav>
+ <nav class="lw-nav" aria-label="Үндсэн цэс"><a href="index.html">Нүүр</a><a href="news.html">Мэдээ</a><a href="about.html">Бидний тухай</a><a href="projects.html" aria-current="page">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" class="lw-villa">Miners Villa <span aria-hidden="true">→</span></a></nav><details class="lw-mobile"><summary>Цэс <span aria-hidden="true">☰</span></summary><nav class="lw-nav" aria-label="Гар утасны цэс"><a href="index.html">Нүүр</a><a href="news.html">Мэдээ</a><a href="about.html">Бидний тухай</a><a href="projects.html" aria-current="page">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" class="lw-villa">Miners Villa <span aria-hidden="true">→</span></a></nav></details>
 </div></header>
-<main>
-<section class="sec" id="services">
+<main id="lw-main">
+<section class="lw-page-intro"><div class="eye">Luxwood Group · Төслүүд</div><h1>Бүтээн байгуулалтын төслүүд</h1><p>Барилга угсралтын үйлчилгээ, хэрэгжүүлсэн ажлууд болон Miners Villa хотхонтой танилцаарай.</p><div class="lw-actions"><a class="lw-action is-primary" href="#projects">Хийж гүйцэтгэсэн ажлууд</a><a class="lw-action" href="villa/">Miners Villa үзэх →</a></div></section><section class="sec" id="services">
  <div class="head"><div><div class="eye">Үйлчилгээ</div><h2 class="t">Бүх орон зайд зориулсан бүрэн шийдэл</h2></div><a class="btn" href="contact.html">Үнийн санал авах  →</a></div>
  <div class="grid" id="grid"></div>
 </section>
@@ -23,20 +24,20 @@
   </div>
   <a class="go" href="contact.html" aria-label="Холбогдох"></a>
  </div>
- <div class="pic"><div class="ph"><img src="assets/about.png" alt="" onerror="this.remove()"></div>
+ <div class="pic"><div class="ph"><img src="assets/home-about.png" alt="" onerror="this.remove()"></div>
   <div class="since"><small>2012 оноос</small><div>Итгэлийг бүтээж,<br>ирээдүйг шийднэ.</div></div></div>
 </section>
 <section class="sec proj" id="projects">
  <div class="head" style="align-items:flex-end"><div><div class="eye">Төслүүд</div><h2 class="t" style="max-width:542px">Люксвүүд групп-ын хийж гүйцэтгэсэн ажлууд</h2></div>
-  <div class="arrows"><button class="arr" id="prev" aria-label="Өмнөх"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button class="arr" id="next" aria-label="Дараах"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></div></div>
- <div class="track" id="track"></div>
+  </div>
+ <div class="track lw-project-grid" id="track"></div>
 </section>
 <section class="sec contact" id="contact">
  <div style="flex:1"><h2>Бидэнтэй холбогдоорой.</h2>
   <div class="info"><div><small>Утас</small><span>(976) 7017-7007</span></div><div><small>Имэйл</small><span>office@luxwood.mn</span></div><div><small>Вэбсайт</small><span>www.luxwood.mn</span></div><div><small>Хаяг</small><span>Улаанбаатар, Сүхбаатар дүүрэг, 3-р хороо, Усны гудамж-28, Рояал тауэр барилга, 6 давхар, 603 тоот</span></div></div></div>
  <div class="cpic ph"><img src="assets/contact.png" alt="" onerror="this.remove()"></div>
 </section>
-<footer><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="#">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
+<footer class="lw-footer-nav"><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="about.html#license">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
 </main>
 <script>
 var A='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
@@ -45,8 +46,17 @@ var S=[["WPC материал","Байгаль орчинд ээлтэй мод-
 document.getElementById("grid").innerHTML=S.map(function(s,i){return '<article class="card"><div class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+IC[i]+'</svg></div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><a class="go" href="contact.html" aria-label="'+s[0]+'">'+A+'</a></article>'}).join("");
 document.querySelector(".about .go").innerHTML=A;
 var P=[["Цонжин Болдог цогцолбор","Төв аймаг, Эрдэнэ сум, Цонжин Болдог цогцолборын зоогийн газартай, оффисын барилга угсралтын ажил"],["“Эрдэнэт фүүдс” ХХК","Орхон аймаг Баянөндөр суманд байрлах “Эрдэнэт фүүдс” ХХК-ны 202м2 оффисын барилга угсралтын ажил."],["Амарбуянт хийд","Баянхонгор аймаг, Баян-Өндөр сум, “АМАРБУЯНТ” хийдийн лам нарын 392м2 байрны барилга угсралтын ажил"],["Боловсрол хотхон","Сүхбаатар аймаг Баруун-урт сумын 250 айлын амины орон сууцны барилга угсралтын ажил"],["“Ровен” ХХК таун хаус төсөл","“Ровен” ХХК-ийн захиалгаар Улаанбаатар хот, Хан-Уул дүүрэг, Богинын ам, 18 айлын таун хаус барих ажил"]];
-document.getElementById("track").innerHTML=P.map(function(p,i){return '<article class="pc"><div class="ph"><img src="assets/project'+(i+1)+'.png" alt="" onerror="this.remove()"></div><h4>'+p[0]+'</h4><p>'+p[1]+'</p><span class="go">'+A+'</span></article>'}).join("");
+document.getElementById("track").innerHTML=P.map(function(p,i){return '<article class="pc" id="project-'+(i+1)+'"><div class="ph"><img src="assets/project'+(i+1)+'.png" alt="" onerror="this.remove()"></div><h4>'+p[0]+'</h4><p>'+p[1]+'</p></article>'}).join("");
 var t=document.getElementById("track");
-document.getElementById("next").onclick=function(){t.scrollBy({left:305})};
-document.getElementById("prev").onclick=function(){t.scrollBy({left:-305})};
+
+
+</script><script>
+(() => {
+ const menu=document.querySelector('.lw-mobile');
+ menu?.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+ menu?.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>{menu.open=false}));
+ window.addEventListener('pageshow',()=>{if(menu)menu.open=false});
+ for(const img of document.querySelectorAll('main img:not([loading])')){img.loading='lazy';img.decoding='async'}
+})();
 </script></body></html>
+

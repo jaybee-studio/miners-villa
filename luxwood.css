@@ -1,0 +1,73 @@
+/* Luxwood corporate pages: independent of villa/ */
+:root{--lw-coal:#171815;--lw-deep:#11120f;--lw-paper:#f5eedf;--lw-dim:#c7bba7;--lw-metal:#d7b579;--lw-edge:#d7b57938;--lw-bar:74px;--lw-ser:Georgia,"Times New Roman",serif}
+html{scroll-padding-top:calc(var(--lw-bar) + 24px)}
+body.lw{background:#171815;color:var(--lw-paper)}
+body.lw :is(a,button,summary):focus-visible{outline:2px solid #f3c979;outline-offset:4px}
+body.lw [hidden]{display:none!important}
+.lw-skip{position:fixed;z-index:45;top:8px;left:12px;transform:translateY(-180%);background:var(--lw-paper);color:#15150f;padding:12px 18px}
+.lw-skip:focus{transform:none}
+.lw .bar{height:var(--lw-bar);background:#151611f5;backdrop-filter:blur(16px);border-bottom:1px solid var(--lw-edge);box-shadow:0 5px 24px #0003;z-index:30}
+.lw .bar .in{max-width:1440px;padding-inline:clamp(16px,4vw,56px);gap:18px}
+.lw .bar .logo{flex:none}.lw .bar .logo img{height:clamp(31px,4.2vw,41px)}
+.lw-nav{display:flex;gap:clamp(2px,1vw,13px);align-items:center;min-width:0;color:var(--lw-paper);font-size:clamp(13px,1.15vw,15px);font-weight:550}
+.lw-nav a{display:flex;align-items:center;min-height:44px;padding:7px 10px;white-space:nowrap;border-bottom:1px solid transparent}
+.lw-nav a:hover,.lw-nav a[aria-current=page]{color:#f0cb89;border-color:var(--lw-metal)}
+.lw-nav .lw-villa{margin-left:5px;padding-inline:17px;border:1px solid #d7b57990;border-radius:100px;color:#f0cb89}
+.lw-nav .lw-villa:hover{background:#d7b57923}
+.lw-mobile{display:none}.lw-mobile summary{list-style:none;min-width:78px;min-height:44px;padding:10px 13px;border-radius:100px;border:1px solid var(--lw-edge);cursor:pointer;font-size:14px}.lw-mobile summary::-webkit-details-marker{display:none}
+.lw main{min-width:0}.lw main:not(.home){padding-top:calc(var(--lw-bar) + 24px)}
+.lw .sec,.lw .n-top,.lw .news-sub{border-color:var(--lw-edge)}
+.lw :is(.hh,h1,h2.t,.about h2,.chead h1,.n-intro h1){font-family:var(--lw-ser);letter-spacing:-.035em}
+.lw :is(.card,.pc,.nc,.cc){border-color:var(--lw-edge)}
+.lw :is(.card,.pc,.nc,.cc):hover{border-color:#d7b579a0}
+.lw :is(.muted,.card p,.cc p,.info small){color:var(--lw-dim)}
+.lw .info small{color:#d1bb94}.lw footer span{color:#c9baa2}
+.lw footer{padding:clamp(18px,4vw,38px);max-width:1440px;width:calc(100% - 32px);margin:32px auto 24px;gap:18px;border:1px solid var(--lw-edge);background:#121310}
+.lw footer nav{display:flex;flex-wrap:wrap;gap:10px 21px}
+.lw-footer-nav a:hover{color:var(--lw-metal)}
+.lw-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.lw-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;font-weight:700;border:1px solid #f3d7a48c;border-radius:100px;color:#f6e5c9;font-size:14px;line-height:1.3}
+.lw-action.is-primary{background:#e4c184;color:#201a11;border-color:#e4c184}
+.lw-action:hover{box-shadow:inset 0 0 0 1px var(--lw-metal);filter:brightness(1.12)}
+.lw .lw-cover{position:relative;isolation:isolate;margin-top:var(--lw-bar);min-height:clamp(530px,67vw,690px);display:flex;align-items:flex-end;background:#272b23;overflow:hidden}
+.lw-cover img,.lw-cover:after{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 51%;z-index:-2}
+.lw-cover:after{content:"";z-index:-1;background:linear-gradient(90deg,#10130ff0 0%,#141710b5 40%,#16190f04 100%),linear-gradient(0deg,#10130ff5,transparent 76%)}
+.lw-cover-copy{width:min(1440px,100%);padding:clamp(22px,5.6vw,82px);margin-inline:auto;text-shadow:0 2px 24px #0004}
+.lw-cover-copy .eye{color:#f0ce95}.lw-cover h1{font-size:clamp(42px,7.2vw,88px);max-width:11ch;line-height:.99;margin:14px 0 20px;color:#fff3dc;font-weight:500}
+.lw-cover p{font-size:clamp(15px,1.5vw,20px);max-width:41ch;color:#eee4d4;line-height:1.55}
+.lw-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--lw-edge);border:1px solid var(--lw-edge);border-radius:14px;overflow:hidden;margin:0 0 20px}
+.lw-quick a{padding:16px clamp(12px,3vw,34px);background:#21221a;color:var(--lw-paper);font-size:15px;font-weight:700}
+.lw-quick a:hover{background:#303024}
+.lw-quick small{font-weight:500;display:block;color:var(--lw-metal);margin-bottom:5px;font-size:11px}
+.lw .lw-page-intro{padding:clamp(20px,5vw,62px);background:linear-gradient(115deg,#2a271b,#171915);border:1px solid var(--lw-edge);border-radius:24px}.lw-page-intro h1{font-size:clamp(36px,6vw,73px);line-height:1.04;margin-top:12px;font-weight:500}.lw-page-intro p{margin-top:14px;max-width:58ch;color:var(--lw-dim)}
+.lw .lw-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:18px;overflow:visible;scroll-snap-type:none}
+.lw .lw-project-grid .pc{width:auto;height:auto;min-height:280px;padding:12px 12px 20px}.lw .lw-project-grid .pc .ph{height:auto;aspect-ratio:16/10}.lw .lw-project-grid .pc :is(h4,p){min-height:0;padding-inline:5px}.lw .lw-project-grid .pc:target{outline:2px solid var(--lw-metal)}
+.lw .lw-archive-note{display:block;color:var(--lw-dim);font-size:13px;margin:8px 0}
+.lw .lw-dialog{background:#22231c;color:var(--lw-paper);border:1px solid var(--lw-metal);border-radius:18px;width:min(92vw,650px);padding:clamp(18px,5vw,42px);margin:auto}
+.lw-dialog::backdrop{background:#080905b9}
+.lw-dialog h2{font:500 clamp(26px,5vw,40px)/1.13 var(--lw-ser);margin:12px 0}
+.lw-dialog p{color:#d8ccb7;line-height:1.6;margin-bottom:14px}
+.lw-dialog button{background:#e4c184;color:#21190d;cursor:pointer;border:0}
+.lw .n-tabs .tab{min-height:42px}.lw .n-tabs .tab.on{outline-color:var(--lw-metal)}
+.lw .lw-label-fallback{display:grid;place-items:center;color:#d7b579c7;font:600 15px/1.2 system-ui;letter-spacing:.10em}
+.lw .lw-fallback::after{content:"LUXWOOD / МЭДЭЭ";color:#f2d5a2a8;position:absolute;bottom:17px;left:17px;z-index:1;font:650 11px/1.2 system-ui;letter-spacing:.1em}
+@media(max-width:850px){
+ .lw-nav{display:none}.lw-mobile{display:block}
+ .lw-mobile .lw-nav{position:absolute;top:calc(var(--lw-bar) - 1px);left:0;right:0;background:#181a13;display:grid;gap:1px;padding:12px 16px 16px;border-bottom:1px solid var(--lw-edge);box-shadow:0 10px 20px #0007}
+ .lw-mobile:not([open]) .lw-nav{display:none}.lw-mobile .lw-nav a{font-size:16px;display:flex;justify-content:space-between}.lw-mobile .lw-villa{margin:5px 0 0;justify-content:center}
+ .lw .lw-cover{min-height:540px}.lw-cover img{object-position:65% 50%}.lw-cover:after{background:linear-gradient(0deg,#10130ff5 3%,#141710a0 53%,#16190f2b)}
+}
+@media(max-width:640px){
+ :root{--lw-bar:64px}.lw .lw-cover{min-height:min(540px,86svh)}
+ .lw-cover h1{max-width:10ch}.lw-cover-copy{padding:24px 20px 35px}.lw-quick{grid-template-columns:1fr}.lw-quick a{padding:11px 16px}.lw-quick small{display:inline-block;margin:0 10px 0 0}
+ .lw .head{gap:12px}.lw .cc p,.lw .ci{overflow-wrap:anywhere}
+ .lw .btn{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+ .lw *,.lw *::before,.lw *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+.lw .chead .lw-actions{justify-content:center}
+.lw .lw-project-grid .pc .go{display:none}
+.lw :is(.road .th,.road .ex .im,.ab .av,.uk .gt):not(:has(img)){display:none}
+.lw .road .ex .in{min-width:0}
+.lw .ci a:hover,.lw .cc a:hover{color:var(--lw-metal);text-decoration:underline;text-underline-offset:4px}

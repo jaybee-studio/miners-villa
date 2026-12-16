@@ -82,21 +82,22 @@
 .tabs{gap:10px}.tab{padding:11px 16px}
 .news-sub form{flex-direction:column;width:100%}.news-sub label{width:100%}.news-sub button{width:100%}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="luxwood.css">
+</head><body class="lw"><a class="lw-skip" href="#lw-main">Агуулга руу алгасах</a>
 <header class="bar"><div class="in">
  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Luxwood Group" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a>
- <nav class="nav"><b>Мэдээ мэдээлэл</b><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" target="_blank" rel="noopener">Miners Villa ↗</a><span class="globe"></span></nav>
+ <nav class="lw-nav" aria-label="Үндсэн цэс"><a href="index.html">Нүүр</a><a href="news.html" aria-current="page">Мэдээ</a><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" class="lw-villa">Miners Villa <span aria-hidden="true">→</span></a></nav><details class="lw-mobile"><summary>Цэс <span aria-hidden="true">☰</span></summary><nav class="lw-nav" aria-label="Гар утасны цэс"><a href="index.html">Нүүр</a><a href="news.html" aria-current="page">Мэдээ</a><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" class="lw-villa">Miners Villa <span aria-hidden="true">→</span></a></nav></details>
 </div></header>
-<main>
+<main id="lw-main">
 <section class="n-intro">
- <div class="bg ph"><img src="assets/news-hero.png" alt="" onerror="this.remove()"></div>
- <div class="tx"><div class="eye">NEWS</div><h1>Мэдээ мэдээлэл</h1>
+ <div class="bg ph"><img src="assets/hero.png" alt="" onerror="this.remove()"></div>
+ <div class="tx"><div class="eye">Luxwood Group</div><h1>Мэдээ мэдээлэл</h1>
  <p>Luxwood Group болон түүний охин компаниудын шинэ ажил, төслийн явц, хамтын ажиллагаа, салбарын чиг хандлагын талаарх хамгийн сүүлийн үеийн мэдээллийг хүлээн аваарай.</p></div>
 </section>
 
 <section class="n-top">
  <a class="feat" href="#">
-  <div class="ph"><img src="assets/news-featured.png" alt="" onerror="this.remove()"></div>
+  <div class="ph"><img src="assets/hero.png" alt="" onerror="this.remove()"></div>
   <span class="tag">ТӨСӨЛ</span>
   <div class="body"><time>2025.08.12</time><h3>Miners Villa төслийн бүтээн байгуулалтын явц 60%-д хүрлээ</h3>
   <p>Эрдэнэт хотын хамгийн шилдэг байршилд хэрэгжиж буй Miners Villa хаус хотхоны бүтээн байгуулалтын ажил төлөвлөгөөний дагуу үргэлжилж байна.</p></div>
@@ -109,17 +110,12 @@
  <div class="tabs" id="tabs"></div>
  <div class="arrows"><button class="arr" id="prev" aria-label="Өмнөх"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button class="arr" id="next" aria-label="Дараах"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></div>
 </section>
-<section class="cards" id="cards"></section>
+<section class="cards" id="cards"></section><p class="lw-archive-note" id="lw-empty" hidden>Энэ ангиллын товч мэдээг «Сүүлийн мэдээ» хэсгээс үзээрэй.</p>
 
-<section class="news-sub">
- <div class="ph"><img src="assets/news-newsletter.png" alt="" onerror="this.remove()"></div>
- <div><div class="eye">— МЭДЭЭЛЛИЙН МЭДЭЭЛЭЛ</div><h2>Шинэ мэдээг хамгийн түрүүнд аваарай</h2>
- <p>Luxwood Group-ийн хамгийн сүүлийн үеийн мэдээ, төслүүдийн мэдээллийг имэйл хаягаараа хүлээн авна уу.</p></div>
- <form id="sub"><label><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1"><rect x=".5" y=".5" width="15" height="11" rx="1.5"/><path d="M1 1.5l7 5.5 7-5.5"/></svg><input type="email" required placeholder="Имэйл хаягаа оруулна уу" aria-label="Имэйл"></label><button type="submit">Бүртгүүлэх</button></form>
-</section>
+<section class="news-sub"><div><div class="eye">Холбоотой мэдээлэл</div><h2>Miners Villa төслийн талаар лавлах</h2><p>Хаусны загвар, генплантай танилцах эсвэл борлуулалтын багтай холбогдох.</p><div class="lw-actions"><a class="lw-action is-primary" href="villa/">Төслийн каталог</a><a class="lw-action" href="contact.html">Холбоо барих</a></div></div></section>
 
-<footer><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="#">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
-</main>
+<footer class="lw-footer-nav"><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="about.html#license">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
+<dialog class="lw-dialog" id="lw-news-dialog" aria-labelledby="lw-news-title"><div class="eye" id="lw-news-date"></div><h2 id="lw-news-title"></h2><p id="lw-news-summary"></p><form method="dialog"><button class="lw-action" autofocus>Хаах</button></form></dialog></main>
 <script>
 var AR='<svg viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 6h12M8 1.5L12.5 6 8 10.5"/></svg>';
 var R=[["КОМПАНИЙН МЭДЭЭ","2025.08.05","Luxwood Group 2025 оны<br>шинэ стратеги төлөвлөгөөгөө танилцууллаа"],["БАРИЛГА, ҮЙЛДВЭРЛЭЛ","2025.07.28","Барилгын материалын шинэ<br>цуврал бүтээгдэхүүн зах зээлд гарлаа"],["НИЙГМИЙН ХАРИУЦЛАГА","2025.07.20","Эрдэнэт хотод ногоон байгууламж<br>нэмэх төсөл эхэллээ"],["ХАМТЫН АЖИЛЛАГАА","2025.07.15","Олон улсын түншүүдтэй стратегийн<br>хамтын ажиллагаа өргөжлөө"]];
@@ -129,10 +125,31 @@ var T=[["Бүгд",""],["Компанийн мэдээ","КОМПАНИЙН МЭ
 var cards=document.getElementById("cards"),tabs=document.getElementById("tabs");
 cards.innerHTML=C.map(function(c,i){return '<a class="nc" href="#" data-c="'+c[0]+'"><div class="ph"><img src="assets/news-card'+(i+1)+'.png" alt="" onerror="this.remove()"></div><div class="m"><b>'+c[0]+'</b><time>'+c[1]+'</time></div><h4>'+c[2]+'</h4><p>'+c[3]+'</p><span class="more">Дэлгэрэнгүй '+AR+'</span></a>'}).join("");
 tabs.innerHTML=T.map(function(t,i){return '<button class="tab'+(i?'':' on')+'" data-c="'+t[1]+'">'+t[0]+'</button>'}).join("");
-function filt(c){[].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.getAttribute("data-c")===c)});[].forEach.call(cards.children,function(n){n.hidden=!!c&&n.getAttribute("data-c")!==c})}
-tabs.onclick=function(e){var b=e.target.closest(".tab");if(b)filt(b.getAttribute("data-c"))};
+function filt(c){[].forEach.call(tabs.children,function(b){var on=b.getAttribute("data-c")===c;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});var count=0;[].forEach.call(cards.children,function(n){if(n.classList.contains('nc')){n.hidden=!!c&&n.getAttribute("data-c")!==c;if(!n.hidden)count++}});document.getElementById('lw-empty').hidden=count>0}
+tabs.onclick=function(e){var b=e.target.closest(".tab");if(b){ti=[].indexOf.call(tabs.children,b);filt(b.getAttribute("data-c"))}};
 var ti=0;function step(d){var o=[""].concat(T.slice(1).map(function(t){return t[1]}));ti=(ti+d+o.length)%o.length;filt(o[ti])}
 document.getElementById("prev").onclick=function(){step(-1)};
 document.getElementById("next").onclick=function(){step(1)};
-document.getElementById("sub").onsubmit=function(e){e.preventDefault();var s=document.createElement("div");s.className="ok";s.textContent="Баярлалаа!";this.appendChild(s);this.reset()};
+
+filt('');
+const dlg=document.getElementById('lw-news-dialog');
+document.querySelectorAll('.feat,#rec a,.nc').forEach(el=>{
+ const thumb=el.querySelector('.ph');
+ if(thumb&&!el.classList.contains('feat')){thumb.replaceChildren();thumb.classList.add('lw-fallback')}
+ el.addEventListener('click',e=>{
+  e.preventDefault();
+  dlg.querySelector('#lw-news-date').textContent=el.querySelector('time')?.textContent||'';
+  dlg.querySelector('#lw-news-title').textContent=el.querySelector('h3,h4')?.innerText||'';
+  dlg.querySelector('#lw-news-summary').textContent=el.querySelector('p')?.textContent||'Энэ мэдээ одоогоор гарчиг, огноотой байна.';
+  dlg.showModal();
+ })
+});</script><script>
+(() => {
+ const menu=document.querySelector('.lw-mobile');
+ menu?.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+ menu?.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>{menu.open=false}));
+ window.addEventListener('pageshow',()=>{if(menu)menu.open=false});
+ for(const img of document.querySelectorAll('main img:not([loading])')){img.loading='lazy';img.decoding='async'}
+})();
 </script></body></html>
+

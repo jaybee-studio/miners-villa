@@ -150,18 +150,19 @@ background:radial-gradient(ellipse 330px 330px at 50% 6%,rgba(255,235,200,.10),t
 .bar2 div{padding:0 6px;font-size:11px}.ex{min-width:260px}.ll div{flex-direction:column;gap:4px}}
 .hero .wm{--lx:50%;--ly:50%;background:radial-gradient(circle 160px at var(--lx) var(--ly),#fff1d3 0%,#c8ab8f 35%,rgba(255,255,255,.26) 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
 @media(prefers-reduced-motion:reduce){.hero .wm{background:none;color:rgba(255,255,255,.26)}}
-</style></head><body class="pg">
+</style><link rel="stylesheet" href="luxwood.css">
+</head><body class="lw pg"><a class="lw-skip" href="#lw-main">Агуулга руу алгасах</a>
 <header class="bar"><div class="in">
  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Luxwood Group" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a>
- <nav class="nav"><a href="news.html">Мэдээ мэдээлэл</a><b>Бидний тухай</b><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" target="_blank" rel="noopener">Miners Villa ↗</a><span class="globe"></span></nav>
+ <nav class="lw-nav" aria-label="Үндсэн цэс"><a href="index.html">Нүүр</a><a href="news.html">Мэдээ</a><a href="about.html" aria-current="page">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" class="lw-villa">Miners Villa <span aria-hidden="true">→</span></a></nav><details class="lw-mobile"><summary>Цэс <span aria-hidden="true">☰</span></summary><nav class="lw-nav" aria-label="Гар утасны цэс"><a href="index.html">Нүүр</a><a href="news.html">Мэдээ</a><a href="about.html" aria-current="page">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="contact.html">Холбоо барих</a><a href="villa/" class="lw-villa">Miners Villa <span aria-hidden="true">→</span></a></nav></details>
 </div></header>
-<main>
+<main id="lw-main">
 <header class="hero" id="top">
- <div class="bg"><img src="assets/about-hero.png" alt="" onerror="this.remove()"></div>
+ <div class="bg"><img src="assets/home-about.png" alt="" onerror="this.remove()"></div>
  <div class="wm">LUXWOOD</div>
  <div class="wsub">ГРУПП  ·  БАРИЛГА  ·  WPC МАТЕРИАЛ  ·  ДИЗАЙН</div>
  <div class="hg">
-  <div><h1>Улс, хувийн хэвшлийн<br>төслийг 14 жил<br>тасралтгүй барьж байна.</h1>
+  <div><h1>2012 оноос<br>барилга, бүтээн байгуулалтын<br>төсөл хэрэгжүүлж байна.</h1>
    <p>2012 онд байгуулагдсан “Люксвүүд Групп” ХХК нь барилга угсралт, барилгын материалын худалдаа, тохижилтын ажлыг нэг дор гүйцэтгэдэг.</p></div>
   <div class="hcta"><a class="hbtn" href="projects.html">Төслүүдийг үзэх <i>→</i></a></div>
   <div class="hst">
@@ -223,7 +224,7 @@ background:radial-gradient(ellipse 330px 330px at 50% 6%,rgba(255,235,200,.10),t
    </div>
    <p class="muted when">Төслийн хугацаа: 2020.05.20 – 2027.12.31</p>
   </div>
-  <div class="aer"><img src="assets/uurkhaichin-aerial.png" alt="" onerror="this.remove()"></div>
+  <div class="aer"><img src="assets/hero.png" alt="" onerror="this.remove()"></div>
  </div>
  <div class="mix">
   <h3 class="sub">Айлын төрөл</h3>
@@ -281,7 +282,7 @@ background:radial-gradient(ellipse 330px 330px at 50% 6%,rgba(255,235,200,.10),t
   <div class="info"><div><small>Утас</small><span>(976) 7017-7007</span></div><div><small>Имэйл</small><span>office@luxwood.mn</span></div><div><small>Вэбсайт</small><span>www.luxwood.mn</span></div><div><small>Хаяг</small><span>Улаанбаатар, Сүхбаатар дүүрэг, 3-р хороо, Усны гудамж-28, Рояал тауэр барилга, 6 давхар, 603 тоот</span></div></div></div>
  <div class="cpic ph"><img src="assets/contact.png" alt="" onerror="this.remove()"></div>
 </section>
-<footer><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="#license">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
+<footer class="lw-footer-nav"><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="#license">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
 </main>
 <script>
 var R=[
@@ -317,4 +318,13 @@ document.getElementById("tabs").addEventListener("click",function(e){var b=e.tar
 render();
 var G=["Гадна дулаан, цэвэр ус хангамжийн шугам сүлжээ","Гадна ландшафт","Хороолол доторх авто зам","Дулааны шугам","Загвар 1 барилга","Загвар 2A, 2Б барилга","Загвар 3А, 4А барилга","Загвар 3Б, 4Б барилга","Загвар 5А, 5Б барилга","Загвар 6 барилга"];
 document.getElementById("gal").innerHTML=G.map(function(t,i){return '<div class="gt"><img src="assets/progress-'+(i+1)+'.png" alt="" onerror="this.remove()"><span>'+t+'</span></div>'}).join("");
-</script><script>(()=>{const h=document.querySelector('.hero'),w=h?.querySelector('.wm');if(!w)return;h.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=w.getBoundingClientRect();w.style.setProperty('--lx',e.clientX-r.left+'px');w.style.setProperty('--ly',e.clientY-r.top+'px')});h.addEventListener('pointerleave',()=>{w.style.setProperty('--lx','50%');w.style.setProperty('--ly','50%')})})();</script></body></html>
+</script><script>(()=>{const h=document.querySelector('.hero'),w=h?.querySelector('.wm');if(!w)return;h.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=w.getBoundingClientRect();w.style.setProperty('--lx',e.clientX-r.left+'px');w.style.setProperty('--ly',e.clientY-r.top+'px')});h.addEventListener('pointerleave',()=>{w.style.setProperty('--lx','50%');w.style.setProperty('--ly','50%')})})();</script><script>
+(() => {
+ const menu=document.querySelector('.lw-mobile');
+ menu?.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+ menu?.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>{menu.open=false}));
+ window.addEventListener('pageshow',()=>{if(menu)menu.open=false});
+ for(const img of document.querySelectorAll('main img:not([loading])')){img.loading='lazy';img.decoding='async'}
+})();
+</script></body></html>
+
