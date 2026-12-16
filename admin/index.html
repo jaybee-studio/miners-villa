@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Miners Villa · Борлуулалтын удирдлага</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--ink:#182d23;--text:#1d3027;--muted:#526358;--line:#dcd5c5;--paper:#fffdf7;--plaster:#f3efe4;--green:#214a37;--gold:#e5c692}
 *{box-sizing:border-box}body{margin:0;background:var(--plaster);color:var(--text);font:15px/1.5 system-ui,sans-serif}[hidden]{display:none!important}
@@ -17,11 +18,24 @@ main{max-width:1316px;margin:auto;padding:17px 18px 38px}.head{display:flex;just
 @media(max-width:1040px){.workspace-shell{grid-template-columns:170px minmax(0,1fr)}.summary{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.workspace-shell,.analytics-grid{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap;gap:4px;padding:8px}.sidebar .brand{width:100%;padding:6px}.sidebar .sidebar-exit{margin-top:0}.sidebar button{padding:6px 8px}.top{padding:7px 13px}}
 
 .workspace-shell>div,.report-view,.hub-grid>section{min-width:0}.report-table{max-width:100%}.hub-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}.hub-form{display:grid;gap:10px;margin-top:9px}.hub-form label{display:grid;gap:4px;font-weight:650}.hub-form input,.hub-form select,.report-table select{font:inherit;border:1px solid var(--line);border-radius:7px;padding:8px;background:#fffffb;color:var(--text);min-width:0}.hub-form input{width:100%}@media(max-width:850px){.hub-grid{grid-template-columns:1fr}}
+
+/* Shared Miners Villa design values: dark brand shell + light catalogue workspace. */
+:root{--ink:#101a16;--text:#22352a;--muted:#56675a;--line:#31514136;--paper:#fffaf0;--plaster:#eee9dd;--green:#224434;--gold:#d6b47e;--nav:#111d17;--dark-panel:#18241d;--light-muted:#b8c1b3;--display:Georgia,"Times New Roman",serif;--body:Manrope,system-ui,sans-serif}
+body{font-family:var(--body);font-weight:500}.mv-mark{display:flex;align-items:center;gap:9px;color:#f5f0e5;letter-spacing:.16em;font-family:var(--body);font-size:.74rem;font-weight:800;white-space:nowrap}.mv-mark b{display:grid;place-items:center;width:28px;height:28px;border:1px solid #d6b47e8c;font-size:.68rem;color:var(--gold)}.mv-mark small{color:var(--light-muted);letter-spacing:.1em;font-size:10px}.rail-label{color:var(--light-muted);font-size:11px;padding:0 9px 14px}
+.sidebar{background:var(--nav);border-right:1px solid #b8c1b329;padding:18px 13px;color:#f5f0e5}.sidebar .mv-mark{padding:2px 6px 8px}.sidebar button{color:#e5e7dc;border-radius:6px;padding:9px 12px;font-size:.88rem}.sidebar button:hover{border-color:#d6b47e8c}.sidebar button[aria-pressed=true]{background:#1e2c22;color:#eed6ae;border-color:#d7bf9050;border-left:3px solid #d6b47e}.sidebar .sidebar-exit{border-color:#b8c1b329}
+.top{background:var(--nav);border-bottom:1px solid #b8c1b329;color:#f5f0e5;min-height:54px}.top .brand{color:#f5f0e5}.top .sub{color:#eed6ae;background:#1e2c22;border:1px solid #d7bf9050}
+.hero-admin{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:5px 0 13px;color:var(--text);margin-bottom:15px}.hero-admin .brand{color:#79542a;font-size:10px;letter-spacing:.16em}.hero-admin h1{font-family:var(--display);font-size:clamp(30px,4vw,47px);letter-spacing:-.028em}.hero-admin p{color:var(--muted)}.report-view h2,.panel h2,.auth h2{font-family:var(--display);font-weight:400;font-size:24px}
+.editorial{background:#141f19;background-image:linear-gradient(147deg,#101a16 20%,#18241d 100%);color:#f5f0e5}.editorial p{color:var(--light-muted)}.editorial h1{font-family:var(--display);letter-spacing:-.035em}.auth{border-radius:9px;border-color:var(--line);box-shadow:0 10px 22px #233e210b}.auth button.primary{background:#e1c592;color:#172219;border-color:#e1c592}
+.panel,.kpi{border-radius:9px;border-color:var(--line)}.kpi b{font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.027em}.metrics button,.kpi:not(button){background:var(--paper)}.metrics button[aria-pressed=true]{background:var(--green);color:#fffaf0}
+button,.back,.search,.auth input,.hub-form input,.hub-form select,.report-table select,.report-tools select{border-radius:6px}.report-tools select,.search,.auth input,.hub-form input,.hub-form select{background:#fcf7ed;border-color:#3151416d;color:var(--text)}
+button.primary{background:var(--green);border-color:var(--green);color:#fffaf0}.row[aria-pressed=true]{background:#e4e9dd}.badge{background:#e4ecdd;color:#254835}.badge.reserved{background:#efdfbe;color:#5d411e}.badge.sold{background:#e9e6dd;color:#4d5249}.row{border-radius:6px}
+:focus-visible,button:focus-visible,input:focus-visible,.back:focus-visible{outline:2px solid #946529;outline-offset:3px}.sidebar :focus-visible,.editorial :focus-visible{outline-color:#d6b47e}
+@media(max-width:760px){.sidebar .mv-mark{width:100%}.rail-label{display:none}.top{min-height:44px}.hero-admin{padding-top:2px}}
 </style>
 </head>
 <body>
 <div class="login" id="login">
-<section class="editorial"><div class="brand">MINERS VILLA · /ADMIN/</div><h1>Борлуулалтын удирдлага</h1><p>Айлын төлөв, ирсэн хүсэлт, гэрээний бэлтгэлээ нэг самбараас хяна.</p></section>
+<section class="editorial"><div class="mv-mark"><b aria-hidden="true">◆</b><span>MINERS VILLA</span><small>· УДИРДЛАГА</small></div><h1>Борлуулалтын удирдлага</h1><p>Айлын төлөв, ирсэн хүсэлт, гэрээний бэлтгэлээ нэг самбараас хяна.</p></section>
 <div class="authwrap">
 <form class="auth" id="gate" autocomplete="off">
 <h2>Нэвтрэх</h2><p class="sub">Демо: <b>admin</b> гэж оруулаад нууц үгийг хоосон үлдээнэ.</p>
@@ -32,8 +46,8 @@ main{max-width:1316px;margin:auto;padding:17px 18px 38px}.head{display:flex;just
 </form>
 </div></div>
 <div id="workspace" class="workspace-shell" hidden>
-<nav class="sidebar" aria-label="Админ цэс"><div class="brand">MINERS VILLA<br>БОРЛУУЛАЛТ</div><button data-page="overview">Ерөнхий тойм</button><button data-page="inventory">Айл, хүсэлт</button><button data-page="social">Сошиал хандалт</button><button data-page="plan">Төлөвлөгөө</button><button data-page="sharepoint">SharePoint</button><button data-page="reports">Тайлан</button><button id="logout" class="sidebar-exit">Гарах</button></nav>
-<div><header class="top"><span class="brand">УДИРДЛАГЫН САМБАР</span><span class="sub">admin · Демо</span></header>
+<nav class="sidebar" aria-label="Админ цэс"><div class="mv-mark"><b aria-hidden="true">◆</b><span>MINERS VILLA</span></div><span class="rail-label">Борлуулалтын удирдлага</span><button data-page="overview">Ерөнхий тойм</button><button data-page="inventory">Айл, хүсэлт</button><button data-page="social">Сошиал хандалт</button><button data-page="plan">Төлөвлөгөө</button><button data-page="sharepoint">SharePoint</button><button data-page="reports">Тайлан</button><button id="logout" class="sidebar-exit">Гарах</button></nav>
+<div><header class="top"><span class="brand">УДИРДЛАГЫН САМБАР</span><span class="sub">admin <span aria-hidden="true">·</span> Демо горим</span></header>
 <main><section id="reportView"></section><section id="inventory" hidden><div class="head"><div><h1 id="title" tabindex="-1">Борлуулалтын самбар</h1><p class="sub">Айлын төлөв, хүсэлт, гэрээний явц</p></div><span class="demo">ДЕМО · ӨГӨГДӨЛ ЭНЭ ХӨТӨЧИД</span></div>
 <div class="metrics" id="metrics" aria-label="Төлвөөр шүүх"></div>
 <div class="layout"><section class="panel"><div class="headrow"><h2>Айлын бүртгэл</h2><input class="search" type="search" id="search" aria-label="Айлын дугаар эсвэл загвараар хайх" placeholder="Айлын дугаар, загвар…"></div><div class="table" id="units"></div></section>
@@ -125,7 +139,7 @@ function trend(rows){
  const w=570,h=165,gap=26,m=Math.max(...rows.map(x=>x.sessions),1), xs=i=>gap+i*(w-gap*2)/(rows.length-1),ys=v=>h-gap-v/m*(h-gap*1.75);
  const dots=rows.map((v,i)=>xs(i).toFixed(2)+','+ys(v.sessions).toFixed(2)).join(' ');
  const dates=rows.map((v,i)=>i===0||i===Math.floor((rows.length-1)/2)||i===rows.length-1?v.day.slice(5):'').filter(Boolean);
- return '<figure class="trend-figure"><svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Өдөр тутмын вэбийн сессийн жишиг шугаман график"><defs><linearGradient id="tfill" x2="0" y2="1"><stop stop-color="#74a487" stop-opacity=".45"/><stop offset="1" stop-color="#e9f0e9" stop-opacity=".18"/></linearGradient></defs><path d="M26 32H544 M26 67H544 M26 102H544 M26 139H544" stroke="#ddd9cc" fill="none"/><polygon points="26,139 '+dots+' 544,139" fill="url(#tfill)"/><polyline points="'+dots+'" fill="none" stroke="#296b50" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption class="trend-labels">'+dates.map(d=>'<span>'+d+'</span>').join('')+'</figcaption></figure>';
+ return '<figure class="trend-figure"><svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Өдөр тутмын вэбийн сессийн жишиг шугаман график"><defs><linearGradient id="tfill" x2="0" y2="1"><stop stop-color="#91a38e" stop-opacity=".45"/><stop offset="1" stop-color="#f7f3e8" stop-opacity=".18"/></linearGradient></defs><path d="M26 32H544 M26 67H544 M26 102H544 M26 139H544" stroke="#ddd9cc" fill="none"/><polygon points="26,139 '+dots+' 544,139" fill="url(#tfill)"/><polyline points="'+dots+'" fill="none" stroke="#224434" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption class="trend-labels">'+dates.map(d=>'<span>'+d+'</span>').join('')+'</figcaption></figure>';
 }
 function renderReport(){
  const x=stats(),from=x.rows[0].day,to=x.rows.at(-1).day,cards=[['Гэрээний дүн',money(x.contracts),'Тухайн хугацаанд бүртгэсэн'],['Орсон төлбөр',money(x.paid),'Тухайн хугацаанд хүлээн авсан'],['Вэбийн сесс',num(x.sessions),'Давтагдашгүй хүний тоо биш'],['Вэб хүсэлт',num(x.requests),'Вэбээр ирсэн хүсэлт']];
@@ -136,7 +150,7 @@ function renderReport(){
  if(page==='reports'){
   rest='<section class="panel"><h2>Өдрийн задаргаа</h2><p class="sub">Сонгосон хугацааны бүх мөр, нэгтгэл болон айлын төлвийн агшин Excel-д багтана.</p><div class="report-table"><table><thead><tr><th>Огноо</th><th>Гэрээний дүн</th><th>Орсон төлбөр</th><th>Сесс</th><th>Хүсэлт</th></tr></thead><tbody>'+x.rows.slice(-10).reverse().map(r=>'<tr><td>'+r.day+'</td><td>'+money(r.contracts)+'</td><td>'+money(r.paid)+'</td><td>'+r.sessions+'</td><td>'+r.requests+'</td></tr>').join('')+'</tbody></table></div></section>';
  }
- $('reportView').innerHTML='<div class="hero-admin"><div><div class="brand">MINERS VILLA · ДЕМО ӨГӨГДӨЛ</div><h1 id="reportHeading" tabindex="-1">'+h+'</h1><p>Санхүү, вэбийн хандалт, борлуулалтын бүртгэл</p></div>'+reportControls()+'</div>'+summary+rest+'<p class="sub report-note">Санхүү, хандалтын тоонууд жишээ өгөгдөл. Банк, аналитик болон бодит захиалгатай холбогдоогүй.</p>';
+ $('reportView').innerHTML='<div class="hero-admin"><div><div class="brand">УУРХАЙЧИН 3 · БОРЛУУЛАЛТ</div><h1 id="reportHeading" tabindex="-1">'+h+'</h1><p>Санхүү, вэбийн хандалт, борлуулалтын бүртгэл</p></div>'+reportControls()+'</div>'+summary+rest+'<p class="sub report-note">Санхүү, хандалтын тоонууд жишээ өгөгдөл. Банк, аналитик болон бодит захиалгатай холбогдоогүй.</p>';
  if(page==='overview'){
   const rows=socialData(),fb=rows.filter(r=>r.platform==='Facebook').reduce((n,r)=>n+r.views,0),ig=rows.filter(r=>r.platform==='Instagram').reduce((n,r)=>n+r.views,0);
   $('reportView').insertAdjacentHTML('beforeend','<div class="summary report-note"><button class="kpi" data-page="social">Facebook · жишээ үзэлт<b>'+num(fb)+'</b></button><button class="kpi" data-page="social">Instagram · жишээ үзэлт<b>'+num(ig)+'</b></button><button class="kpi" data-page="plan">Дуусаагүй ажил<b>'+hub.tasks.filter(t=>t.state!=='done').length+'</b></button><button class="kpi" data-page="sharepoint">SharePoint холбоос<b>'+hub.links.filter(l=>linksafe(l.url)).length+'</b></button></div>');
@@ -213,7 +227,7 @@ function renderHub(){
  const isSocial=page==='social', isPlan=page==='plan';
  const title=isSocial?'Сошиал хандалт':isPlan?'Ажлын төлөвлөгөө':'SharePoint холбоос';
  const span=isSocial?'Платформ тус бүрийн жишээ үзэлт, оролцоо':isPlan?'Контент, ажил, хугацаа, хариуцагч':'Хуваалцсан файлаа компанийн эрхээр нээх';
- const hero='<div class="hero-admin"><div><div class="brand">MINERS VILLA · ДЕМО</div><h1 id="reportHeading" tabindex="-1">'+title+'</h1><p>'+span+'</p></div>'+(isSocial?reportControls():'')+'</div>';
+ const hero='<div class="hero-admin"><div><div class="brand">УУРХАЙЧИН 3 · УДИРДЛАГА</div><h1 id="reportHeading" tabindex="-1">'+title+'</h1><p>'+span+'</p></div>'+(isSocial?reportControls():'')+'</div>';
  if(isSocial){
   const rows=socialData(),names=['Facebook','Instagram'];
   box.innerHTML=hero+'<div class="analytics-grid">'+names.map(p=>{const match=rows.filter(r=>r.platform===p),v=match.reduce((a,b)=>a+b.views,0),i=match.reduce((a,b)=>a+b.interactions,0);
