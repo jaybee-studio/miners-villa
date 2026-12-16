@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Miners Villa · Борлуулалтын удирдлага</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#182d23;--text:#1d3027;--muted:#526358;--line:#dcd5c5;--paper:#fffdf7;--plaster:#f3efe4;--green:#214a37;--gold:#e5c692}
+*{box-sizing:border-box}body{margin:0;background:var(--plaster);color:var(--text);font:15px/1.5 system-ui,sans-serif}[hidden]{display:none!important}
+button,input{font:inherit}button,.back{cursor:pointer;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-decoration:none;font-weight:650}button:focus-visible,input:focus-visible,.back:focus-visible{outline:3px solid #a4722b;outline-offset:2px}button:hover{border-color:#527559}button.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.brand{color:var(--gold);font-weight:750;letter-spacing:.13em;font-size:12px}.login{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.editorial{color:#fcf3df;background:var(--ink);padding:clamp(26px,7vw,110px);display:flex;flex-direction:column;justify-content:center}.editorial h1{font:normal clamp(38px,5vw,74px)/1.06 Georgia,serif;max-width:12ch;margin:12px 0}.editorial p{max-width:44ch;color:#e4ddcd}.authwrap{display:grid;place-items:center;padding:22px}.auth,.panel{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px}.auth{max-width:410px}.auth h2,h2,h3,p{margin:0}.auth label{display:block;margin:12px 0 6px;font-weight:650}.auth input,.search{width:100%;padding:9px;border:1px solid #a8b0a7;border-radius:8px;background:#fff}.auth button{width:100%;margin-top:13px}.sub{color:var(--muted);font-size:13px}.error{color:#a12a20;margin-top:8px}.top{background:var(--ink);color:#fbf1db;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(18px,calc((100vw - 1280px)/2))}
+main{max-width:1316px;margin:auto;padding:17px 18px 38px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.head h1{margin:0;font:normal 37px/1.12 Georgia,serif}.demo{background:#ede0bf;color:#654c25;font-size:12px;font-weight:750;padding:5px 9px;border-radius:5px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.metrics button{text-align:left}.metrics b{display:block;font:normal 29px/1.12 Georgia,serif}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:12px;align-items:start}.panel{min-width:0;padding:16px}.headrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.search{max-width:270px}.table{display:grid;gap:4px}.row{display:grid;grid-template-columns:1fr .7fr 1.2fr minmax(108px,auto);align-items:center;gap:6px;width:100%;text-align:left;font-size:14px}.row[aria-pressed=true]{color:var(--text);background:#e7ede5;border-color:#6b8a75}.column{border:0;background:none;padding:3px 12px;color:var(--muted);font-size:12px;cursor:initial}.badge{display:inline-block;justify-self:start;background:#ddebdc;color:#2e553a;border-radius:15px;padding:3px 8px;font-size:12px;font-weight:700}.reserved{background:#f3e0b5;color:#5c431d}.sold{background:#e6e8e3;color:#4a554e}.detail h2{font:normal 32px/1.15 Georgia,serif;margin:6px 0 9px}.detail hr{border:0;border-top:1px solid var(--line);margin:14px 0}.detail dl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.detail dd{margin:0;font-weight:650}.detail dt{color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.history{margin-top:12px}.history summary{cursor:pointer;font-weight:650}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:800px){.login,.layout{grid-template-columns:1fr}.editorial{padding:28px}.editorial h1{max-width:none}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:470px){.row{grid-template-columns:1fr 1fr}.column{display:none}.head h1{font-size:31px}.top{padding-inline:12px}.search{max-width:none}}
+.workspace-shell{display:grid;grid-template-columns:214px minmax(0,1fr);min-height:100vh}.sidebar{background:#102a24;color:#eee6cf;padding:19px 13px;display:flex;flex-direction:column;gap:8px}.sidebar .brand{padding:7px 9px 20px}.sidebar button{text-align:left;background:transparent;color:#e5e9dc;border-color:transparent}.sidebar button[aria-pressed=true]{background:#315c48;color:white;border-color:#537b62}.sidebar .sidebar-exit{margin-top:14px;border-color:#456354}.top{padding:11px 18px;background:#fdfaf1;color:#25382e;border-bottom:1px solid var(--line)}.top .brand{color:#526357}.top .sub{padding:4px 8px;border-radius:5px;background:#eee6d4}.hero-admin{padding:17px 20px;background:linear-gradient(108deg,#172f25,#315843 72%,#496753);border-radius:12px;color:#fff7df;display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:12px}.hero-admin h1{font:normal clamp(30px,3.4vw,46px)/1.1 Georgia,serif;margin:4px 0 5px}.hero-admin p{margin:0;color:#ede4cf;font-size:13px}.hero-admin .brand{letter-spacing:.08em}.report-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.report-tools label{font-size:13px}.report-tools select{font:inherit;border:1px solid #c6cbb8;padding:8px;border-radius:8px;background:#fffaf0;color:#2c4234}.report-tools button{white-space:nowrap}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}.kpi{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:12px;min-width:0}.kpi b{font:normal clamp(21px,2.3vw,37px)/1.08 Georgia,serif;display:block;margin:5px 0;overflow-wrap:anywhere}.analytics-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:12px}.chart{width:100%;height:auto;display:block}.trend-figure{margin:6px 0 0}.trend-labels{display:flex;justify-content:space-between;font-size:11px;color:#526357;margin-top:4px}.change{color:#3b6047;font-size:12px}.finance-rows{list-style:none;margin:9px 0 0;padding:0}.finance-rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;border-bottom:1px solid var(--line);padding:7px 0}.fin-title{margin-bottom:8px}.report-note{margin:11px 0 0}.report-view h2{font-size:19px}.report-view .report-tools{margin-bottom:6px}.report-view th{text-align:left}.report-view td,.report-view th{padding:7px 9px;border-bottom:1px solid var(--line);font-size:13px}.report-table{display:block;overflow:auto;margin-top:9px}.report-table table{width:100%;border-collapse:collapse;white-space:nowrap}.report-title{margin:0 0 8px;font:normal 34px/1.1 Georgia,serif}
+@media(max-width:1040px){.workspace-shell{grid-template-columns:170px minmax(0,1fr)}.summary{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.workspace-shell,.analytics-grid{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap;gap:4px;padding:8px}.sidebar .brand{width:100%;padding:6px}.sidebar .sidebar-exit{margin-top:0}.sidebar button{padding:6px 8px}.top{padding:7px 13px}}
+
+.workspace-shell>div,.report-view,.hub-grid>section{min-width:0}.report-table{max-width:100%}.hub-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}.hub-form{display:grid;gap:10px;margin-top:9px}.hub-form label{display:grid;gap:4px;font-weight:650}.hub-form input,.hub-form select,.report-table select{font:inherit;border:1px solid var(--line);border-radius:7px;padding:8px;background:#fffffb;color:var(--text);min-width:0}.hub-form input{width:100%}@media(max-width:850px){.hub-grid{grid-template-columns:1fr}}
+
+/* Shared Miners Villa design values: dark brand shell + light catalogue workspace. */
+:root{--ink:#101a16;--text:#22352a;--muted:#56675a;--line:#31514136;--paper:#fffaf0;--plaster:#eee9dd;--green:#224434;--gold:#d6b47e;--nav:#111d17;--dark-panel:#18241d;--light-muted:#b8c1b3;--display:Georgia,"Times New Roman",serif;--body:Manrope,system-ui,sans-serif}
+body{font-family:var(--body);font-weight:500}.mv-mark{display:flex;align-items:center;gap:9px;color:#f5f0e5;letter-spacing:.16em;font-family:var(--body);font-size:.74rem;font-weight:800;white-space:nowrap}.mv-mark b{display:grid;place-items:center;width:28px;height:28px;border:1px solid #d6b47e8c;font-size:.68rem;color:var(--gold)}.mv-mark small{color:var(--light-muted);letter-spacing:.1em;font-size:10px}.rail-label{color:var(--light-muted);font-size:11px;padding:0 9px 14px}
+.sidebar{background:var(--nav);border-right:1px solid #b8c1b329;padding:18px 13px;color:#f5f0e5}.sidebar .mv-mark{padding:2px 6px 8px}.sidebar button{color:#e5e7dc;border-radius:6px;padding:9px 12px;font-size:.88rem}.sidebar button:hover{border-color:#d6b47e8c}.sidebar button[aria-pressed=true]{background:#1e2c22;color:#eed6ae;border-color:#d7bf9050;border-left:3px solid #d6b47e}.sidebar .sidebar-exit{border-color:#b8c1b329}
+.top{background:var(--nav);border-bottom:1px solid #b8c1b329;color:#f5f0e5;min-height:54px}.top .brand{color:#f5f0e5}.top .sub{color:#eed6ae;background:#1e2c22;border:1px solid #d7bf9050}
+.hero-admin{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:5px 0 13px;color:var(--text);margin-bottom:15px}.hero-admin .brand{color:#79542a;font-size:10px;letter-spacing:.16em}.hero-admin h1{font-family:var(--display);font-size:clamp(30px,4vw,47px);letter-spacing:-.028em}.hero-admin p{color:var(--muted)}.report-view h2,.panel h2,.auth h2{font-family:var(--display);font-weight:400;font-size:24px}
+.editorial{background:#141f19;background-image:linear-gradient(147deg,#101a16 20%,#18241d 100%);color:#f5f0e5}.editorial p{color:var(--light-muted)}.editorial h1{font-family:var(--display);letter-spacing:-.035em}.auth{border-radius:9px;border-color:var(--line);box-shadow:0 10px 22px #233e210b}.auth button.primary{background:#e1c592;color:#172219;border-color:#e1c592}
+.panel,.kpi{border-radius:9px;border-color:var(--line)}.kpi b{font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.027em}.metrics button,.kpi:not(button){background:var(--paper)}.metrics button[aria-pressed=true]{background:var(--green);color:#fffaf0}
+button,.back,.search,.auth input,.hub-form input,.hub-form select,.report-table select,.report-tools select{border-radius:6px}.report-tools select,.search,.auth input,.hub-form input,.hub-form select{background:#fcf7ed;border-color:#3151416d;color:var(--text)}
+button.primary{background:var(--green);border-color:var(--green);color:#fffaf0}.row[aria-pressed=true]{background:#e4e9dd}.badge{background:#e4ecdd;color:#254835}.badge.reserved{background:#efdfbe;color:#5d411e}.badge.sold{background:#e9e6dd;color:#4d5249}.row{border-radius:6px}
+:focus-visible,button:focus-visible,input:focus-visible,.back:focus-visible{outline:2px solid #946529;outline-offset:3px}.sidebar :focus-visible,.editorial :focus-visible{outline-color:#d6b47e}
+@media(max-width:760px){.sidebar .mv-mark{width:100%}.rail-label{display:none}.top{min-height:44px}.hero-admin{padding-top:2px}}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+<section class="editorial"><div class="mv-mark"><b aria-hidden="true">◆</b><span>MINERS VILLA</span><small>· УДИРДЛАГА</small></div><h1>Борлуулалтын удирдлага</h1><p>Айлын төлөв, ирсэн хүсэлт, гэрээний бэлтгэлээ нэг самбараас хяна.</p></section>
+<div class="authwrap">
+<form class="auth" id="gate" autocomplete="off">
+<h2>Нэвтрэх</h2><p class="sub">Демо: <b>admin</b> гэж оруулаад нууц үгийг хоосон үлдээнэ.</p>
+<label for="username">Нэвтрэх нэр</label><input id="username" required autocomplete="off" spellcheck="false" autocapitalize="none" value="admin">
+<label for="password">Нууц үг</label><input type="password" id="password" autocomplete="new-password" aria-describedby="demo-note">
+<p class="sub" id="demo-note">Жишээ өгөгдөлтэй. Жинхэнэ нууц үгээ энд бүү оруулаарай.</p>
+<p id="error" class="error" role="alert" hidden></p><button class="primary">Нэвтрэх</button>
+</form>
+</div></div>
+<div id="workspace" class="workspace-shell" hidden>
+<nav class="sidebar" aria-label="Админ цэс"><div class="mv-mark"><b aria-hidden="true">◆</b><span>MINERS VILLA</span></div><span class="rail-label">Борлуулалтын удирдлага</span><button data-page="overview">Ерөнхий тойм</button><button data-page="inventory">Айл, хүсэлт</button><button data-page="social">Сошиал хандалт</button><button data-page="plan">Төлөвлөгөө</button><button data-page="sharepoint">SharePoint</button><button data-page="reports">Тайлан</button><button id="logout" class="sidebar-exit">Гарах</button></nav>
+<div><header class="top"><span class="brand">УДИРДЛАГЫН САМБАР</span><span class="sub">admin <span aria-hidden="true">·</span> Демо горим</span></header>
+<main><section id="reportView"></section><section id="inventory" hidden><div class="head"><div><h1 id="title" tabindex="-1">Борлуулалтын самбар</h1><p class="sub">Айлын төлөв, хүсэлт, гэрээний явц</p></div><span class="demo">ДЕМО · ӨГӨГДӨЛ ЭНЭ ХӨТӨЧИД</span></div>
+<div class="metrics" id="metrics" aria-label="Төлвөөр шүүх"></div>
+<div class="layout"><section class="panel"><div class="headrow"><h2>Айлын бүртгэл</h2><input class="search" type="search" id="search" aria-label="Айлын дугаар эсвэл загвараар хайх" placeholder="Айлын дугаар, загвар…"></div><div class="table" id="units"></div></section>
+<aside class="panel detail" id="detail" aria-label="Сонгосон айлын мэдээлэл"></aside></div>
+<details class="panel history"><summary>Өөрчлөлтийн түүх</summary><div id="history"></div></details>
+</section><p class="visually-hidden" id="feedback" role="status"></p></main></div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SESSION='mv-admin-session-demo-v1', STORE='mv-admin-data-demo-v1';
+const status={free:'Сул',reserved:'Захиалгатай',sold:'Зарагдсан'};
+const stages={new:'Шинэ хүсэлт',held:'Захиалга баталгаажсан',draft:'Гэрээний ноорог бэлэн',booked:'Оффисын цаг товлосон',signed:'Гарын үсэг зурсан гэж бүртгэсэн',closed:'Хүсэлт хаагдсан'};
+const seed=()=>({units:[
+ {id:'Ж-501',type:'5A',area:'212.73',price:495000000,state:'free',step:'new',version:0},
+ {id:'Ж-502',type:'5B',area:'266.09',price:610000000,state:'reserved',step:'booked',version:1},
+ {id:'Ж-601',type:'6A',area:'126.00',price:290000000,state:'sold',step:'signed',version:1},
+ {id:'Ж-602',type:'6B',area:'125.21',price:285000000,state:'free',step:null,version:0}
+],events:[]});
+let data=seed(),authed=false,filter='all',active='Ж-501';
+try{const raw=localStorage.getItem(STORE);if(raw)data=JSON.parse(raw);authed=sessionStorage.getItem(SESSION)==='yes'}catch{}
+const fmt=n=>new Intl.NumberFormat('mn-MN').format(n)+' ₮';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shell(focus=false){$('login').hidden=authed;$('workspace').hidden=!authed;if(authed){draw();showPage(page,focus)}else if(focus)$('username').focus()}
+$('gate').addEventListener('submit',e=>{
+ e.preventDefault();
+ const ok=$('username').value.trim()==='admin'&&$('password').value==='';
+ $('password').value='';
+ if(!ok){$('error').textContent='Демо нэвтрэх нэр: admin. Нууц үгийг хоосон үлдээнэ.';$('error').hidden=false;return}
+ $('error').hidden=true;authed=true;try{sessionStorage.setItem(SESSION,'yes')}catch{}shell(true)
+});
+$('logout').onclick=()=>{authed=false;try{sessionStorage.removeItem(SESSION)}catch{}$('search').value='';filter='all';$('units').replaceChildren();$('detail').replaceChildren();$('history').replaceChildren();shell(true)};
+$('search').addEventListener('input',()=>draw());
+const act=(key,label,pri=true)=>'<button data-action="'+key+'"'+(pri?' class="primary"':'')+'>'+label+'</button>';
+function draw(){
+ if(!authed)return;
+ const q=$('search').value.trim().toLocaleLowerCase(),found=data.units.filter(x=>(filter==='all'||filter===x.state)&&(x.id+' '+x.type).toLocaleLowerCase().includes(q));
+ if(!found.some(x=>x.id===active))active=found[0]?.id||null;
+ $('metrics').innerHTML=['all',...Object.keys(status)].map(k=>'<button data-filter="'+k+'" aria-pressed="'+(filter===k)+'"><b>'+data.units.filter(x=>k==='all'||x.state===k).length+'</b>'+(status[k]||'Бүх айл')+'</button>').join('');
+ $('units').innerHTML='<div class="row column"><span>Дугаар</span><span>Загвар</span><span>Жишээ үнэ</span><span>Төлөв</span></div>'+found.map(x=>'<button class="row" data-id="'+esc(x.id)+'" aria-pressed="'+(x.id===active)+'"><b>'+esc(x.id)+'</b><span>'+esc(x.type)+'</span><span>'+fmt(x.price)+'</span><span class="badge '+x.state+'">'+status[x.state]+'</span></button>').join('')+(found.length?'':'<p class="sub">Тохирох айл олдсонгүй.</p>');
+ const u=found.find(x=>x.id===active);
+ const controls=!u?'':u.step==='new'?act('hold','Захиалга батлах')+act('close','Хүсэлт хаах',false):u.step==='held'?act('draft','Ноорог бэлдэх')+act('close','Хүсэлт хаах',false):u.step==='draft'?act('draft','Ноорог шинэчлэх')+act('close','Хүсэлт хаах',false):u.step==='booked'?act('sign','Гарын үсэг зурсан')+act('close','Хүсэлт хаах',false):'';
+ $('detail').innerHTML=u?'<span class="badge '+u.state+'">'+status[u.state]+'</span><h2>'+esc(u.id)+' · '+esc(u.type)+'</h2><dl><dt>Талбай</dt><dd>'+esc(u.area)+' м²</dd><dt>Жишээ үнэ</dt><dd>'+fmt(u.price)+'</dd></dl><hr><h3>Хүсэлт, гэрээ</h3><p class="sub">'+(stages[u.step]||'Ирсэн хүсэлт байхгүй.')+'</p>'+(u.version?'<p class="sub">Ноорог v'+Number(u.version)+'</p>':'')+(controls?'<div class="actions">'+controls+'</div>':''):'<p class="sub">Айл сонгоход дэлгэрэнгүй мэдээлэл гарна.</p>';
+ $('history').innerHTML=data.events.length?'<ul>'+data.events.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="sub">Одоогоор өөрчлөлт хийгээгүй.</p>';
+}
+$('workspace').addEventListener('click',e=>{
+ if(!authed)return;
+ const nav=e.target.closest('[data-page]');if(nav){showPage(nav.dataset.page,true);return}
+ const f=e.target.closest('[data-filter]'),row=e.target.closest('[data-id]'),b=e.target.closest('[data-action]');
+ if(f){filter=f.dataset.filter;draw();document.querySelector('[data-filter="'+filter+'"]').focus();return}
+ if(row){active=row.dataset.id;draw();document.querySelector('[data-id="'+active+'"]').focus();return}
+ if(!b)return;
+ const u=data.units.find(x=>x.id===active);if(!u)return;
+ switch(b.dataset.action){
+ case 'hold':if(u.step!=='new'||u.state!=='free')return;u.step='held';u.state='reserved';break;
+ case 'draft':if(!['held','draft'].includes(u.step)||u.state!=='reserved')return;u.step='draft';u.version++;break;
+ case 'sign':if(u.step!=='booked'||u.state!=='reserved'||!confirm('Оффист заасан гэрээнд гарын үсэг зурсан уу? Демо төлөвийг «Зарагдсан» болгоно.'))return;u.step='signed';u.state='sold';break;
+ case 'close':if(!['new','held','draft','booked'].includes(u.step)||!confirm('Энэ жишээ хүсэлтийг хаах уу? Айл «Сул» төлөвт шилжинэ.'))return;u.step='closed';u.state='free';break;
+ default:return;
+ }
+ const label=u.id+' · '+stages[u.step]+(u.step==='draft'?' (v'+u.version+')':'');
+ data.events.unshift(new Intl.DateTimeFormat('sv-SE',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ulaanbaatar'}).format(new Date())+' · '+label);
+ try{localStorage.setItem(STORE,JSON.stringify(data))}catch{}
+ draw();$('feedback').textContent=label;
+});
+let page='overview',period=30;
+const dateMN=ms=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ulaanbaatar',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
+const samples=Array.from({length:90},(_,i)=>{
+ const n=i+1,day=dateMN(Date.now()-(89-i)*864e5), sessions=85+3*i+(11*i%37)+(i%7===5?27:0),requests=2+i%7+Math.floor(i/30);
+ return {day,sessions,requests,contracts:n%17===0?410000000+n*1000000:0,paid:n%7===0?15500000+n*250000:0};
+});
+const money=n=>fmt(n).replace(/\s/g,' ');
+const num=n=>new Intl.NumberFormat('mn-MN').format(n);
+function stats(){
+ const rows=samples.slice(-period), out={sessions:0,requests:0,contracts:0,paid:0};
+ for(const v of rows)for(const k in out)out[k]+=v[k];
+ return {rows,...out};
+}
+function showPage(next,focus=false){
+ page=next;
+ const work=$('inventory');
+ if(work){work.hidden=page!=='inventory';$('reportView').hidden=page==='inventory'}
+ for(const b of document.querySelectorAll('[data-page]'))b.setAttribute('aria-pressed',String(b.dataset.page===page));
+ if(['social','plan','sharepoint'].includes(page))renderHub();else if(page!=='inventory')renderReport();
+ if(focus)(page==='inventory'?$('title'):$('reportHeading'))?.focus();
+}
+const reportControls=()=>'<div class="report-tools"><label for="period">Хугацаа</label><select id="period"><option value="7" '+(period===7?'selected':'')+'>7 хоног</option><option value="30" '+(period===30?'selected':'')+'>30 хоног</option><option value="90" '+(period===90?'selected':'')+'>90 хоног</option></select><button id="excel" class="primary">Excel тайлан татах</button></div>';
+function trend(rows){
+ const w=570,h=165,gap=26,m=Math.max(...rows.map(x=>x.sessions),1), xs=i=>gap+i*(w-gap*2)/(rows.length-1),ys=v=>h-gap-v/m*(h-gap*1.75);
+ const dots=rows.map((v,i)=>xs(i).toFixed(2)+','+ys(v.sessions).toFixed(2)).join(' ');
+ const dates=rows.map((v,i)=>i===0||i===Math.floor((rows.length-1)/2)||i===rows.length-1?v.day.slice(5):'').filter(Boolean);
+ return '<figure class="trend-figure"><svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Өдөр тутмын вэбийн сессийн жишиг шугаман график"><defs><linearGradient id="tfill" x2="0" y2="1"><stop stop-color="#91a38e" stop-opacity=".45"/><stop offset="1" stop-color="#f7f3e8" stop-opacity=".18"/></linearGradient></defs><path d="M26 32H544 M26 67H544 M26 102H544 M26 139H544" stroke="#ddd9cc" fill="none"/><polygon points="26,139 '+dots+' 544,139" fill="url(#tfill)"/><polyline points="'+dots+'" fill="none" stroke="#224434" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption class="trend-labels">'+dates.map(d=>'<span>'+d+'</span>').join('')+'</figcaption></figure>';
+}
+function renderReport(){
+ const x=stats(),from=x.rows[0].day,to=x.rows.at(-1).day,cards=[['Гэрээний дүн',money(x.contracts),'Тухайн хугацаанд бүртгэсэн'],['Орсон төлбөр',money(x.paid),'Тухайн хугацаанд хүлээн авсан'],['Вэбийн сесс',num(x.sessions),'Давтагдашгүй хүний тоо биш'],['Вэб хүсэлт',num(x.requests),'Вэбээр ирсэн хүсэлт']];
+ const card=cards.map(([t,v,d])=>'<article class="kpi"><span>'+t+'</span><b>'+v+'</b><small class="sub">'+d+'</small></article>').join('');
+ const h=page==='overview'?'Борлуулалтын тойм':'Тайлан татах';
+ const summary='<div class="summary">'+card+'</div>';
+ let rest='<div class="analytics-grid"><section class="panel"><h2>Вэбийн хандалт</h2><p class="sub">Өдөр тутмын сесс · '+from+' → '+to+'</p>'+trend(x.rows)+'</section><section class="panel"><h2 class="fin-title">Санхүүгийн үзүүлэлт</h2><ul class="finance-rows"><li><span>Гэрээний дүн</span><b>'+money(x.contracts)+'</b></li><li><span>Орсон төлбөр</span><b>'+money(x.paid)+'</b></li><li><span>100 сесс тутмын хүсэлт</span><b>'+((x.requests/x.sessions)*100).toFixed(1)+'</b></li></ul><p class="sub report-note">Гэрээний дүн нь орсон мөнгө биш. Үлдэгдлийг эндээс зөрүүлж тооцоогүй.</p></section></div>';
+ if(page==='reports'){
+  rest='<section class="panel"><h2>Өдрийн задаргаа</h2><p class="sub">Сонгосон хугацааны бүх мөр, нэгтгэл болон айлын төлвийн агшин Excel-д багтана.</p><div class="report-table"><table><thead><tr><th>Огноо</th><th>Гэрээний дүн</th><th>Орсон төлбөр</th><th>Сесс</th><th>Хүсэлт</th></tr></thead><tbody>'+x.rows.slice(-10).reverse().map(r=>'<tr><td>'+r.day+'</td><td>'+money(r.contracts)+'</td><td>'+money(r.paid)+'</td><td>'+r.sessions+'</td><td>'+r.requests+'</td></tr>').join('')+'</tbody></table></div></section>';
+ }
+ $('reportView').innerHTML='<div class="hero-admin"><div><div class="brand">УУРХАЙЧИН 3 · БОРЛУУЛАЛТ</div><h1 id="reportHeading" tabindex="-1">'+h+'</h1><p>Санхүү, вэбийн хандалт, борлуулалтын бүртгэл</p></div>'+reportControls()+'</div>'+summary+rest+'<p class="sub report-note">Санхүү, хандалтын тоонууд жишээ өгөгдөл. Банк, аналитик болон бодит захиалгатай холбогдоогүй.</p>';
+ if(page==='overview'){
+  const rows=socialData(),fb=rows.filter(r=>r.platform==='Facebook').reduce((n,r)=>n+r.views,0),ig=rows.filter(r=>r.platform==='Instagram').reduce((n,r)=>n+r.views,0);
+  $('reportView').insertAdjacentHTML('beforeend','<div class="summary report-note"><button class="kpi" data-page="social">Facebook · жишээ үзэлт<b>'+num(fb)+'</b></button><button class="kpi" data-page="social">Instagram · жишээ үзэлт<b>'+num(ig)+'</b></button><button class="kpi" data-page="plan">Дуусаагүй ажил<b>'+hub.tasks.filter(t=>t.state!=='done').length+'</b></button><button class="kpi" data-page="sharepoint">SharePoint холбоос<b>'+hub.links.filter(l=>linksafe(l.url)).length+'</b></button></div>');
+ }
+ $('period').onchange=e=>{period=Number(e.target.value);renderReport();$('period').focus()};
+ $('excel').onclick=()=>downloadExcel(x);
+}
+const encoder=new TextEncoder();
+const xml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const decl='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const mainNS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const relNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const typeNS='http://schemas.openxmlformats.org/package/2006/content-types';
+const pNS='http://schemas.openxmlformats.org/package/2006/relationships';
+const crcTable=Uint32Array.from({length:256},(_,x)=>{for(let i=0;i<8;i++)x=x&1?(x>>>1)^0xedb88320:x>>>1;return x});
+function zip(files){
+ const payload=[],records=[];let offset=0,directorySize=0;
+ for(const [name,value] of Object.entries(files)){
+  const nm=encoder.encode(name),data=encoder.encode(value);
+  let crc=0xffffffff;for(const i of data)crc=(crc>>>8)^crcTable[(crc^i)&255];crc=(crc^0xffffffff)>>>0;
+  const hdr=new Uint8Array(30+nm.length),h=new DataView(hdr.buffer);
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,33,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);hdr.set(nm,30);
+  const rec=new Uint8Array(46+nm.length),r=new DataView(rec.buffer);
+  r.setUint32(0,0x02014b50,true);r.setUint16(4,20,true);r.setUint16(6,20,true);r.setUint16(14,33,true);r.setUint32(16,crc,true);r.setUint32(20,data.length,true);r.setUint32(24,data.length,true);r.setUint16(28,nm.length,true);r.setUint32(42,offset,true);rec.set(nm,46);
+  payload.push(hdr,data);records.push(rec);offset+=hdr.length+data.length;directorySize+=rec.length;
+ }
+ const end=new Uint8Array(22),e=new DataView(end.buffer);
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,records.length,true);e.setUint16(10,records.length,true);e.setUint32(12,directorySize,true);e.setUint32(16,offset,true);
+ return new Blob([...payload,...records,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function downloadExcel(x){
+ const names=['Нэгтгэл','Өдрийн өгөгдөл','Айлын төлөв','Сошиал','Төлөвлөгөө'];
+ const sheets=[
+  [['Үзүүлэлт','Утга','Тайлбар'],['Өгөгдөл','ДЕМО','Банк, аналитикт холбогдоогүй'],['Эхлэх огноо',x.rows[0].day],['Дуусах огноо',x.rows.at(-1).day],['Гэрээний дүн',x.contracts,'MNT'],['Орсон төлбөр',x.paid,'MNT'],['Вэбийн сесс',x.sessions,'Давтагдашгүй хүн биш'],['Вэб хүсэлт',x.requests],['100 сесс тутмын хүсэлт',Number((100*x.requests/x.sessions).toFixed(2))]],
+  [['Огноо','Гэрээний дүн (₮)','Орсон төлбөр (₮)','Сесс','Хүсэлт'],...x.rows.map(v=>[v.day,v.contracts,v.paid,v.sessions,v.requests])],
+  [['Айлын дугаар','Загвар','Талбай (м²)','Жишээ үнэ (₮)','Төлөв'],...data.units.map(u=>[u.id,u.type,Number(u.area),u.price,status[u.state]])],
+  [['Огноо','Платформ','Жишээ үзэлт','Жишээ оролцоо'],...socialData().map(v=>[v.date,v.platform,v.views,v.interactions])],
+  [['Ажил','Суваг','Хугацаа','Хариуцагч','Төлөв'],...hub.tasks.map(v=>[v.name,v.channel,v.date,v.owner,taskStatus[v.state]])]
+ ];
+ const files={
+ '[Content_Types].xml':decl+'<Types xmlns="'+typeNS+'"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+ '_rels/.rels':decl+'<Relationships xmlns="'+pNS+'"><Relationship Id="rId1" Type="'+relNS+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':decl+'<workbook xmlns="'+mainNS+'" xmlns:r="'+relNS+'"><sheets>'+names.map((n,i)=>'<sheet name="'+xml(n)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':decl+'<Relationships xmlns="'+pNS+'">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+relNS+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId6" Type="'+relNS+'/styles" Target="styles.xml"/></Relationships>',
+ 'xl/styles.xml':decl+'<styleSheet xmlns="'+mainNS+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF214A37"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ };
+ sheets.forEach((rows,i)=>{files['xl/worksheets/sheet'+(i+1)+'.xml']=decl+'<worksheet xmlns="'+mainNS+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="5" width="25" customWidth="1"/></cols><sheetData>'+rows.map((row,j)=>'<row r="'+(j+1)+'">'+row.map((v,k)=>{const at=String.fromCharCode(65+k)+(j+1),head=j===0?' s="1"':'';return typeof v==='number'?'<c r="'+at+'"><v>'+v+'</v></c>':'<c r="'+at+'"'+head+' t="inlineStr"><is><t>'+xml(v)+'</t></is></c>'}).join('')+'</row>').join('')+'</sheetData></worksheet>'});
+ const url=URL.createObjectURL(zip(files)),a=document.createElement('a');a.href=url;a.download='Miners-Villa-DEMO-'+period+'d.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+
+const extraKey='mv-admin-hub-demo-v1';
+const taskStatus={queued:'Төлөвлөсөн',doing:'Хийгдэж буй',done:'Дууссан'};
+const onlyChannels=['Facebook','Instagram','Вэб','Дотоод'];
+let hub={tasks:[
+ {id:'sample-one',name:'5A загварын танилцуулга',channel:'Facebook',date:dateMN(Date.now()+2*864e5),owner:'Маркетинг',state:'queued'},
+ {id:'sample-two',name:'5B-ийн орцыг тайлбарлах богино бичлэг',channel:'Instagram',date:dateMN(Date.now()+4*864e5),owner:'Контент баг',state:'doing'}
+],links:[]};
+try{
+ const saved=sessionStorage.getItem(extraKey);
+ if(saved){const d=JSON.parse(saved);if(Array.isArray(d.tasks)&&Array.isArray(d.links))hub=d;}
+}catch{}
+function saveHub(msg){try{sessionStorage.setItem(extraKey,JSON.stringify(hub))}catch{}renderHub();$('feedback').textContent=msg;const box=$('hubMessage');if(box)box.textContent=msg}
+function socialData(){
+ return samples.flatMap((r,i)=>[['Facebook',Math.round(r.sessions*3.1)+i*5,Math.round(r.requests*3.7)+i%10],['Instagram',Math.round(r.sessions*2.3)+i*4,Math.round(r.requests*4.1)+i%14]].map(([platform,views,interactions])=>({date:r.day,platform,views,interactions}))).slice(-period*2);
+}
+function linksafe(value){
+ try{
+  const u=new URL(value);
+  return u.protocol==='https:'&&/^[a-z0-9-]+\.sharepoint\.(com|cn|us)$/i.test(u.hostname)&&!u.username&&!u.password&&!u.port?u.href:null;
+ }catch{return null}
+}
+function renderHub(){
+ const box=$('reportView');
+ const isSocial=page==='social', isPlan=page==='plan';
+ const title=isSocial?'Сошиал хандалт':isPlan?'Ажлын төлөвлөгөө':'SharePoint холбоос';
+ const span=isSocial?'Платформ тус бүрийн жишээ үзэлт, оролцоо':isPlan?'Контент, ажил, хугацаа, хариуцагч':'Хуваалцсан файлаа компанийн эрхээр нээх';
+ const hero='<div class="hero-admin"><div><div class="brand">УУРХАЙЧИН 3 · УДИРДЛАГА</div><h1 id="reportHeading" tabindex="-1">'+title+'</h1><p>'+span+'</p></div>'+(isSocial?reportControls():'')+'</div>';
+ if(isSocial){
+  const rows=socialData(),names=['Facebook','Instagram'];
+  box.innerHTML=hero+'<div class="analytics-grid">'+names.map(p=>{const match=rows.filter(r=>r.platform===p),v=match.reduce((a,b)=>a+b.views,0),i=match.reduce((a,b)=>a+b.interactions,0);
+   return '<section class="panel"><h2>'+p+'</h2><p class="sub">API холбогдоогүй · жишээ мэдээлэл</p><ul class="finance-rows"><li><span>Нийт үзэлт</span><b>'+num(v)+'</b></li><li><span>Нийт оролцоо</span><b>'+num(i)+'</b></li></ul>'+trend(match.map(m=>({sessions:m.views,day:m.date}))).replace('вэбийн сессийн жишиг','сошиал үзэлтийн жишиг')+'</section>';
+  }).join('')+'</div><p class="sub report-note">Meta-ийн бодит API холбогдоогүй. Facebook, Instagram-ийн тоог давхардалгүй хүний нэгдсэн тоо гэж нэмээгүй.</p>';
+  $('period').onchange=e=>{period=+e.target.value;renderHub();$('period').focus()};
+  $('excel').onclick=()=>downloadExcel(stats());
+  return;
+ }
+ const msg='<p class="sub" id="hubMessage" role="status"></p>';
+ if(isPlan){
+  box.innerHTML=hero+'<div class="hub-grid"><section class="panel"><h2>Хуваарь</h2><p class="sub">Зөвхөн энэ табд хадгална. Нийтлэхгүй, хүн рүү илгээхгүй.</p><div class="report-table"><table><thead><tr><th>Ажил</th><th>Суваг</th><th>Огноо</th><th>Хариуцагч</th><th>Төлөв</th></tr></thead><tbody>'+[...hub.tasks].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>'<tr><td>'+esc(t.name)+'</td><td>'+esc(t.channel)+'</td><td>'+esc(t.date)+'</td><td>'+esc(t.owner)+'</td><td><select aria-label="'+esc(t.name)+' · төлөв" data-task="'+esc(t.id)+'">'+Object.entries(taskStatus).map(([key,txt])=>'<option value="'+key+'"'+(key===t.state?' selected':'')+'>'+txt+'</option>').join('')+'</select></td></tr>').join('')+'</tbody></table></div></section><section class="panel"><h2>Ажил нэмэх</h2><form class="hub-form" id="planForm"><label>Ажлын нэр<input name="name" required maxlength="90"></label><label>Суваг<select name="channel">'+onlyChannels.map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>Хугацаа<input name="date" type="date" required></label><label>Хариуцах баг<input name="owner" required maxlength="55" placeholder="Жишээ: Маркетинг"></label><button class="primary">Төлөвлөгөөнд нэмэх</button></form>'+msg+'</section></div>';
+  $('planForm').onsubmit=e=>{
+    e.preventDefault();const f=new FormData(e.target),name=f.get('name').trim(),owner=f.get('owner').trim(),date=f.get('date'),channel=f.get('channel');
+    if(!name||!owner||!onlyChannels.includes(channel)||!/^\d{4}-\d\d-\d\d$/.test(date))return;
+    hub.tasks.push({id:'task-'+Date.now(),name,owner,date,channel,state:'queued'});saveHub('Төлөвлөгөөнд нэмлээ.');
+  };
+  for(const s of box.querySelectorAll('[data-task]'))s.onchange=e=>{const t=hub.tasks.find(x=>x.id===s.dataset.task);if(t&&Object.hasOwn(taskStatus,s.value)){t.state=s.value;saveHub('Төлөв шинэчлэгдлээ.');box.querySelector('[data-task="'+CSS.escape(t.id)+'"]')?.focus()}};
+ }else{
+  const items=hub.links.filter(l=>linksafe(l.url));
+  box.innerHTML=hero+'<div class="hub-grid"><section class="panel"><h2>Хуваалцсан материал</h2><p class="sub">Холбоосыг нээхэд Microsoft таны одоо байгаа эрхийг шалгана. Файлын агуулгыг энэ самбар татахгүй.</p><ul class="finance-rows">'+items.map(l=>'<li><span>'+esc(l.name)+'</span><a class="back" href="'+esc(linksafe(l.url))+'" target="_blank" rel="noopener noreferrer">SharePoint-д нээх ↗</a></li>').join('')+'</ul>'+(items.length?'':'<p class="sub report-note">Холбоос нэмээгүй байна.</p>')+'</section><section class="panel"><h2>Холбоос нэмэх</h2><form class="hub-form" id="linkForm"><label>Материалын нэр<input name="name" required maxlength="90"></label><label>SharePoint холбоос<input name="url" type="url" required maxlength="2000" placeholder="https://tenant.sharepoint.com/sites/…"></label><p class="sub">Демо дээр нууц файл, нийтэд нээдэг холбоос бүү оруул. Холбоос энэ табд л байна.</p><button class="primary">Холбоос нэмэх</button></form>'+msg+'</section></div>';
+  $('linkForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),name=f.get('name').trim(),url=linksafe(f.get('url'));if(!name||!url){$('hubMessage').textContent='Компанийн HTTPS SharePoint холбоос оруулна уу.';return}hub.links.push({name,url});saveHub('Холбоос нэмлээ.')};
+ }
+}
+
+shell();
+</script>
+</body></html>
