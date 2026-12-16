@@ -393,7 +393,10 @@ const FURN={
 't4a-0':[['counter',22,53,75,13],['counter',82,77,16,30],['island',21,85,36,18],['table',28,147,40,21],['sofa',82,190,18,63,'e'],['table',48,208,19,26],['car',158,25,38,100],['wc',168,185,10,12],['sink',140,193,10,8],['stair',142,215,78,42,'e'],['wardrobe',102,55,12,50]],
 't4a-1':[['bed',12,58,50,32,'n'],['desk',11,98,20,15],['wardrobe',11,127,46,22],['wardrobe',14,162,83,11],['bed',34,203,57,44,'e'],['bed',141,30,56,60,'n'],['wardrobe',157,147,53,13],['desk',161,100,33,15],['wc',175,190,9,10],['tub',180,168,30,28],['stair',129,217,70,40,'w']]
 };
-// 3B has distinct plans; do not reuse unverified 3A furniture coordinates.
+// These 3B stair footprints are traced from the matching cropped plan images, not from 3A.
+FURN['t3b-0']=[['stair',97,10,76,42,'w']];
+FURN['t3b-1']=[['stair',100,35,73,22,'e']];
+FURN['t3b-2']=[['stair',101,11,68,39,'w']];
 
 /* ---------- 3D ---------- */
 let xpSync=null;
@@ -450,22 +453,82 @@ function initXP(){
   function toGeo(g,dz){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(g.p,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(g.n,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(g.c,3));geo.setIndex(g.i);if(dz)geo.translate(0,0,dz);return geo}
   const HP={'1':[2.9,3.2],'2A':[2.7,2.9],'2B':[3.1,3.3],'3A':[2.6,2.9],'3B':[2.7,3.0],'4A':[2.3,2.7],'4B':[3.1,3.4]};
   const geoCache={};
+  // Footprint proportions use the outer occupied wall bounds of the traced plan.
+  // Masterplan scale stays as before, so houses do not grow into adjacent parcels.
+  const planBounds=p=>{
+    const xs=p.rects.flatMap(([x,y,w,h])=>[x,x+w]),ys=p.rects.flatMap(([x,y,w,h])=>[y,y+h]);
+    if(!xs.length)return {w:p.w*p.mpp,d:p.h*p.mpp};
+    return {w:(Math.max(...xs)-Math.min(...xs))*p.mpp,d:(Math.max(...ys)-Math.min(...ys))*p.mpp};
+  };
+  let PLANS=null;
+  fetch('plans.json').then(r=>{if(!r.ok)throw Error('Plan response');return r.json()}).then(d=>{
+    PLANS=d;
+    // Rebuild the shared exterior meshes once, without moving the map points.
+    for(const t of TYPES)delete geoCache[t.id];
+    const previous=new Set();
+    for(const g of hgroups)if(!g.userData.h.r){
+      const m=g.children[0];previous.add(m.geometry);m.geometry=houseGeo(g.userData.h.t);
+    }
+    for(const geo of previous)geo.dispose();
+  }).catch(()=>{});
+  // Map dimensions are illustrative map units; interior values use each traced plan's scale.
+  const facade={
+    '1': [1.28,1.12,.86,.05,0], '2A':[1.23,1.04,.96,.03,1],
+    '2B':[1.22,1.02,.90,-.04,1], '3A':[1.22,1.04,.82,.11,0], '3B':[1.18,1.10,.92,-.05,1],
+    '4A':[1.19,1.02,.82,-.08,0], '4B':[1.29,1.12,.91,.04,1]
+  };
+  const FRAME=new THREE.Color(0x342e29), GLASS=new THREE.Color(0x567381), CAP=new THREE.Color(0xf2e5d4);
+  function glazing(g,x,y,z,w,h,div=2){
+    bxg(g,x,y,z,w,h,.046,FRAME);
+    const bw=w/div;
+    for(let i=0;i<div;i++)bxg(g,x-w/2+bw*(i+.5),y+.023,z+.024,bw-.025,h-.046,.012,i%2?CG:GLASS);
+    bxg(g,x,y-.022,z+.021,w+.04,.025,.060,CAP);
+  }
+  function balcony(g,x,y,z,w,d){
+    bxg(g,x,y-.044,z,w,.084,d,CC);
+    bxg(g,x,y+.045,z+d*.5,w,.32,.016,GLASS);
+    bxg(g,x,y+.365,z+d*.5,w+.025,.032,.042,FRAME);
+    const n=Math.max(2,Math.ceil(w/.45));
+    for(let i=0;i<=n;i++)bxg(g,x-w*.5+w*i/n,y+.02,z+d*.5,.028,.36,.029,FRAME);
+    for(const k of [-1,1]){
+      bxg(g,x+k*w*.5,y+.045,z+d*.25,.016,.32,d*.50,GLASS);
+      bxg(g,x+k*w*.5,y+.365,z+d*.25,.038,.032,d*.55,FRAME);
+    }
+  }
   function houseGeo(id){
     if(geoCache[id])return geoCache[id];
-    const [W0,D0]=HP[id]||[2.6,2.9],g=mkG();const body=new THREE.Color(BY[id].color).lerp(CW,.26);
+    let [W0,D0]=HP[id]||[2.6,2.9];
+    const plans=PLANS?.[BY[id].img],groundIndex=BY[id].levels[0]?.[0].startsWith('Зоор')?1:0;
+    if(plans?.[groundIndex]){
+      const dim=planBounds(plans[groundIndex]);
+      // 2A is drawn as two mirrored dwellings on this map.
+      const target=(id==='2A'?2:1)*dim.w/dim.d,current=W0/D0;
+      const factor=Math.sqrt(Math.max(.82,Math.min(1.16,target/current)));
+      W0*=factor;D0/=factor;
+    }
+    const g=mkG();const body=new THREE.Color(BY[id].color).lerp(CW,.26);
     const units=id==='2A'?2:1,uw=W0/units;
     for(let u=0;u<units;u++){
-      const mir=(id==='2A'&&u===1)?-1:1,cx=(u-(units-1)/2)*uw,gh=id==='4A'?1.15:1.3,uh=id==='4A'?1.0:1.1,gd=D0*.86,zg=-D0*.07,zgf=zg+gd/2,zu=D0*.02,zuf=zu+D0*.4;
-      bxg(g,cx,0,zg,uw*.98,gh,gd,body);                                   // ground volume (type colour)
-      bxg(g,cx+mir*uw*.08,gh,zu,uw*.82,uh,D0*.8,CW);                      // cantilevered upper volume
-      bxg(g,cx-mir*uw*.3,gh,zuf+.005,uw*.2,uh,.05,CWOOD);                 // timber accent
-      bxg(g,cx+mir*uw*.08,gh+uh,zu,uw*.9,.09,D0*.88,CD);                  // flat roof slab
-      bxg(g,cx-mir*uw*.22,0,zgf+.012,uw*.38,.85,.04,CC);                  // garage door
-      bxg(g,cx+mir*uw*.24,.32,zgf+.012,uw*.3,.58,.04,CG);                 // ground glazing
-      bxg(g,cx+mir*uw*.1,gh+.28,zuf+.012,uw*.56,.5,.04,CG);               // upper ribbon window
-      bxg(g,cx+mir*uw*.18,gh+uh+.09,zu-D0*.18,uw*.16,.22,uw*.16,CD);      // roof vent
-      bxg(g,cx+mir*uw*.2,0,D0*.62,uw*.5,.05,D0*.26,CS);                   // terrace
-      bxg(g,cx-mir*uw*.22,0,D0*.72,uw*.4,.025,D0*.36,CA);                 // driveway
+      const [gh,uh,cap,shift,side]=facade[id];const mir=(id==='2A'&&u===1)?-1:1,cx=(u-(units-1)/2)*uw;
+      const gd=D0*.84,zg=-D0*.06,zfront=zg+gd/2,zu=-D0*.035,zupper=zu+D0*.37,ux=cx+shift*uw*mir;
+      const aw=uw*cap;
+      bxg(g,cx,0,zg,uw*.98,.12,gd,CA);
+      bxg(g,cx,.12,zg,uw*.98,gh-.12,gd,CW);
+      bxg(g,ux,gh,zu,aw,uh,D0*.74,side?body:CW);
+      bxg(g,cx,gh-.07,zg,uw*.992,.09,gd*1.015,CC);
+      bxg(g,ux,gh+uh,zu,aw+.10,.075,D0*.78,CD);
+      bxg(g,ux,gh+uh+.075,zu,aw+.09,.055,D0*.765,CS);
+      if(!side)bxg(g,ux,gh+uh+.130,zu-D0*.359,aw+.08,.11,.059,CD);
+      const garage=cx-mir*uw*.24;
+      bxg(g,garage,.10,zfront+.022,uw*.40,gh*.74,.045,FRAME);
+      for(let j=0;j<5;j++)bxg(g,garage,.14+j*gh*.128,zfront+.049,uw*.37,gh*.107,.017,CC);
+      glazing(g,cx+mir*uw*.22,.33,zfront+.012,uw*.32,gh*.53,2);
+      bxg(g,cx,.13,zfront+.046,uw*.13,gh*.65,.032,FRAME);
+      for(let j=0;j<5;j++)bxg(g,ux-mir*aw*(.45-j*.035),gh+.045,zupper+.027,aw*.018,uh*.91,.065,CWOOD);
+      glazing(g,ux+mir*aw*.13,gh+.24,zupper+.012,aw*.61,uh*.62,3);
+      balcony(g,ux+mir*aw*.18,gh+.09,zupper+D0*.080,aw*.71,D0*.17);
+      bxg(g,cx+mir*uw*.22,0,D0*.48,uw*.48,.065,D0*.22,CS);
+      bxg(g,garage,0,D0*.58,uw*.43,.027,D0*.35,CA);
     }
     return geoCache[id]=toGeo(g,-D0*.12);
   }
@@ -477,7 +540,19 @@ function initXP(){
       bxg(g,cx,0,zo,w*.985,H*.5,d,alt?body:body.clone().lerp(CW,.3));
       bxg(g,cx,H*.5,zo,w*.985,H*.5,d,alt?CW:CS);
       bxg(g,cx,H,zo,w*.99,.09,d*1.04,CD);
-      if(id==='6'||id==='5B'||id==='5A'){bxg(g,cx,.12,zf+.012,w*.52,.72,.04,id==='6'?CG:CC);bxg(g,cx,H*.5+.3,zf+.012,w*.6,.62,.04,CG);bxg(g,cx+w*.36,H*.5-.05,zf+.02,.05,.5,.5,CWOOD)}
+      bxg(g,cx,H*.5-.055,zo,w*.992,.095,d*1.025,CC);
+      bxg(g,cx,H+.085,zo-d*.47,w*.99,.11,.07,CS);
+      if(id==='6'){
+        glazing(g,cx,.41,zf+.012,w*.67,.80,3);
+        glazing(g,cx,H*.5+.37,zf+.012,w*.66,.74,3);
+      }else{
+        bxg(g,cx-w*.13,.14,zf+.018,w*.45,.83,.05,FRAME);
+        for(let j=0;j<5;j++)bxg(g,cx-w*.13,.19+j*.145,zf+.048,w*.40,.115,.017,CC);
+        bxg(g,cx+w*.22,.13,zf+.024,w*.18,1.12,.06,FRAME);
+        glazing(g,cx,H*.5+.26,zf+.012,w*.64,.83,3);
+      }
+      balcony(g,cx,H*.5+.055,zf+Math.min(d*.15,.42),w*.76,Math.min(d*.30,.84));
+      for(let j=0;j<3;j++)bxg(g,cx+w*(.34+j*.035),H*.5+.04,zf+.031,w*.015,1.24,.072,CWOOD);
       bxg(g,cx,0,zf+.5,w*.7,.02,1.0,CA);
     }
     return geoCache[key]=toGeo(g,0);
@@ -537,7 +612,6 @@ function initXP(){
   const pl=new THREE.PointLight(0xffe2bd,1.1,10,1.2);iscene.add(pl);
   const ig=new THREE.Group();iscene.add(ig);
   const og=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0xa9b394,roughness:1}));og.rotation.x=-Math.PI/2;og.position.y=-.35;iscene.add(og);
-  let PLANS=null;fetch('plans.json').then(r=>r.json()).then(d=>PLANS=d).catch(()=>{});
   const wallM=new THREE.MeshStandardMaterial({color:0xe6ddd0,roughness:.95}),slabM=new THREE.MeshStandardMaterial({color:0xcfc6b9,roughness:.9}),ceilM=new THREE.MeshStandardMaterial({color:0xeae4dc,roughness:1,side:THREE.DoubleSide});
   const LH=2.8,LS=3.1;
   const I={type:null,lv:0,yaw:0,pitch:0,top:false,oy:.7,op:.9,od:12,odMax:30,lastPos:null,lastLv:-1,pos:new THREE.Vector3(),levels:[],keys:{}};
@@ -547,7 +621,47 @@ function initXP(){
   const FM={white:MT(0xf1eee8),wood:MT(0x9b7a55,.6),dark:MT(0x34302c),sofa:MT(0x6c7b8e,.95),bed:MT(0xe6dfd3,.95),head:MT(0x5b4636),car:MT(0x2d3946,.35),glass:MT(0x9ec1d6,.15),counter:MT(0xf2efe9),top:MT(0x39352f,.4),ward:MT(0xcdb894),tank:MT(0xbfc7cf,.4),stair:MT(0xd8d0c4),chair:MT(0x4a4540)};
   const cyl=new THREE.CylinderGeometry(1,1,1,18);
   function bx(g,mat,cx,y0,cz,w,h,d){const b=new THREE.Mesh(bg,mat);b.scale.set(w,h,d);b.position.set(cx,y0+h/2,cz);b.castShadow=true;b.receiveShadow=true;g.add(b);return b}
-  function furnish(g,p,list,cut){
+  const treadM=MT(0xb49b7d,.65),stringM=MT(0x5c5045,.71),railM=MT(0x615145,.42),baseTrimM=MT(0xc2b6a6);
+  const PIVOT_UP=new THREE.Vector3(0,1,0);
+  function strut(g,mat,a,b,width){
+    const d=b.clone().sub(a),len=d.length(),mesh=bx(g,mat,0,0,0,width,len,width);
+    mesh.position.copy(a.clone().add(b).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(PIVOT_UP,d.normalize());
+  }
+  function buildStair(g,cx,cz,W,D,s,cut,terminal){
+    const axis=s==='e'||s==='w',sign=s==='e'||s==='s'?1:-1,L=axis?W:D,span=axis?D:W;
+    if(!(L>.9&&span>.5))return;
+    const group=new THREE.Group();group.name='plan-stair';group.position.set(cx,0,cz);group.rotation.y=axis?(sign>0?0:Math.PI):(sign>0?-Math.PI/2:Math.PI/2);g.add(group);
+    // Uppermost plan shows the stair landing, not a new flight through the roof.
+    const two=!terminal&&span>=1.70&&L>=2.20;
+    const total=terminal?.36:(cut?1.30:LS);
+    const landing=two?Math.min(.81,L*.27):Math.min(.54,L*.19),run=L-landing;
+    const n=terminal?2:two?9:Math.max(9,Math.min(18,Math.round(run/.245)));
+    const width=two?(span-.15)*.5:Math.min(span-.055,1.26);
+    function flight(from,to,start,rise,z,edge){
+      const len=Math.abs(to-from),dir=Math.sign(to-from),depth=len/n;
+      for(let k=0;k<n;k++){
+        const y=start+rise*(k+1)/n,x=from+dir*depth*(k+.5);
+        bx(group,stringM,x,Math.max(0,y-.17),z,depth+.003,Math.min(y,.17),width-.02);
+        bx(group,treadM,x+dir*.009,y-.045,z,depth+.027,.045,width);
+      }
+      const a=new THREE.Vector3(from,start+.83,edge),b=new THREE.Vector3(to,start+rise+.83,edge);
+      if(!terminal){strut(group,railM,a,b,.043);
+        for(let i=0;i<=4;i++){const q=i/4;bx(group,railM,from+(to-from)*q,start+rise*q,edge,.028,.845,.028);}}
+    }
+    const near=-L/2,far=L/2-landing,mid=two?total*.5:total;
+    if(terminal){
+      bx(group,baseTrimM,far+landing*.5,0,0,landing,.055,width);
+      const guardX=far-landing*.23;
+      bx(group,railM,guardX,.83,0,.045,.045,width);
+      for(const k of [-1,1])bx(group,railM,guardX,0,k*(width*.5-.04),.042,.86,.042);
+      return;
+    }
+    const shift=two?(width+.15)*.5:0;
+    flight(near,far,0,mid,-shift,-shift-width*.5+.035);
+    bx(group,treadM,far+landing*.5,mid-.085,0,landing,.085,two?span-.04:width);
+    if(two)flight(far,near,mid,total-mid,shift,shift+width*.5-.035);
+  }
+  function furnish(g,p,list,cut,terminal){
     const m=p.mpp;const solid=['bed','sofa','table','counter','island','car','wardrobe','desk','tank','tub'];
     if(!p.col){p.col=list.filter(f=>solid.includes(f[0])).map(f=>[f[1],f[2],f[3],f[4]])}
     list.forEach(([t,x,y,w,h,s])=>{
@@ -569,19 +683,22 @@ function initXP(){
       else if(t==='sink'){bx(g,FM.counter,cx,0,cz,Math.min(W,.9),.85,.45);bx(g,FM.white,cx,.85,cz,Math.min(W,.9)*.7,.06,.32)}
       else if(t==='tub'){const lw=W>H;bx(g,FM.white,cx,0,cz,lw?Math.min(W,1.8):Math.min(W,.85),.55,lw?Math.min(H,.85):Math.min(H,1.8))}
       else if(t==='tank'){const r=Math.min(W,H)/2;const c=new THREE.Mesh(cyl,FM.tank);c.scale.set(r,1.6,r);c.position.set(cx,.8,cz);c.castShadow=true;g.add(c)}
-      else if(t==='stair'){const ex=s==='e'||s==='w',L=ex?W:H,n=Math.max(6,Math.min(14,Math.round(L/.28))),rise=cut?1.3:2.4,sg=(s==='e'||s==='s')?1:-1;
-        for(let i=0;i<n;i++){const sl=L/n,off=(-L/2+sl*(i+.5))*sg,hh=rise*(i+1)/n;if(ex)bx(g,FM.stair,cx+off,0,cz,sl,hh,H);else bx(g,FM.stair,cx,0,cz+off,W,hh,sl)}}
+      else if(t==='stair')buildStair(g,cx,cz,W,H,s,cut,terminal);
     })
   }
   function makeHouse(id,cut){
     const root=new THREE.Group(),levels=[],P=PLANS[BY[id].img];
     P.forEach((p,i)=>{
       const g=new THREE.Group();g.position.y=i*LS;const m=p.mpp,Wm=p.w*m,Hm=p.h*m;
-      const fl=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshStandardMaterial({map:getTex(p.tex),color:0x8a6a48,roughness:.6}));fl.rotation.x=-Math.PI/2;fl.position.y=.01;fl.receiveShadow=true;g.add(fl);
+      const fl=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshStandardMaterial({map:getTex(p.tex),color:0xd9cec0,roughness:.82}));fl.rotation.x=-Math.PI/2;fl.position.y=.01;fl.receiveShadow=true;g.add(fl);
       const sl=new THREE.Mesh(bg,slabM);sl.scale.set(Wm+.6,.3,Hm+.6);sl.position.y=-.15;sl.receiveShadow=true;g.add(sl);
       const walls=new THREE.Group();g.add(walls);
-      p.rects.forEach(r=>{const w=r[2]*m,d=r[3]*m;const b=new THREE.Mesh(bg,wallM);b.scale.set(w,LH,d);b.position.set((r[0]+r[2]/2-p.w/2)*m,LH/2,(r[1]+r[3]/2-p.h/2)*m);b.castShadow=true;b.receiveShadow=true;walls.add(b)});
-      furnish(g,p,FURN[BY[id].img+'-'+i]||[],cut);
+      p.rects.forEach(r=>{const w=r[2]*m,d=r[3]*m;const b=new THREE.Mesh(bg,wallM);b.scale.set(w,LH,d);b.position.set((r[0]+r[2]/2-p.w/2)*m,LH/2,(r[1]+r[3]/2-p.h/2)*m);b.castShadow=true;b.receiveShadow=true;walls.add(b);
+        // Slim trim adds depth without changing wall collision geometry.
+        if(w>1.0&&d<.45)bx(walls,baseTrimM,b.position.x,0,b.position.z,w,.075,d+.016);
+        if(d>1.0&&w<.45)bx(walls,baseTrimM,b.position.x,0,b.position.z,w+.016,.075,d);
+      });
+      furnish(g,p,FURN[BY[id].img+'-'+i]||[],cut,i===P.length-1);
       const ce=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),ceilM);ce.rotation.x=Math.PI/2;ce.position.y=LH;g.add(ce);
       root.add(g);levels.push({g,ce,p,Wm,Hm,walls});
     });
@@ -614,12 +731,12 @@ function initXP(){
     drawHud();
   }
   function drawHud(){
-    const t=BY[I.type];const lv=t.levels[I.lv];const p=I.levels[I.lv].p;
+    const t=BY[I.type];const lv=t.levels[I.lv];const p=I.levels[I.lv].p;const dim=planBounds(p);
     hud.classList.toggle('orbit',I.top);
     hud.innerHTML=`<div class="ih-top"><button class="chip" id="iexit">← Хотхон руу</button><div class="ih-title"><div class="eyebrow">${lbl(t)} · ${t.kind}</div><b>${lv[0]}</b></div></div>
     <div class="ih-lv">${t.levels.slice(0,I.levels.length).map((l,i)=>`<button class="chip ${i===I.lv?'on':''}" data-i="${i}">${l[0].replace(' давхар','')}</button>`).join('')}<span class="ih-sep"></span><button class="chip ${I.top?'':'on'}" id="iwalk">Алхах</button><button class="chip ${I.top?'on':''}" id="iorbit">Давхрын зураг</button></div>
     <div class="ih-map" id="imap" style="aspect-ratio:${p.w}/${p.h}"><img src="${p.tex}" alt="Давхрын төлөвлөгөө" draggable="false"><i id="idot"></i></div>
-    <div class="ih-card"><div class="k">Өрөөнүүд</div><table>${lv[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')}</table></div>
+    <div class="ih-card"><div class="k">Өрөөнүүд · ${t.area?fmt(t.area)+' м² нийт':''}</div><p style="margin:4px 0 8px;color:inherit;font-size:11px">Дүрслэлийн хүрээ: ойр. ${dim.w.toFixed(1)} × ${dim.d.toFixed(1)} м. Энэ нь барилгын баталгаат гадна хэмжээ биш.</p><table>${lv[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')}</table></div>
     <div class="ih-hint">${I.top?'Чирж эргүүлнэ · Скролл / хуруугаар томруулна · Өрөө дээр дарж орно':'Чирж эргэнэ · W A S D / сумаар алхана · Зураг дээр дарж шилжинэ'}</div>
     <div class="dpad"><button data-k="w">▲</button><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>`;
     I.dot=$('#idot');
