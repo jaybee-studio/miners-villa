@@ -208,10 +208,18 @@ footer{padding:28px max(20px,env(safe-area-inset-left,0px));border-top:1px solid
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hbg img{transition:none}}
 </style>
+<style>
+#catalog{scroll-margin-top:90px}.mv-flow{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0;color:var(--mut);font-size:.87rem}.mv-flow b{color:var(--fg)}
+.mv-catalog-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start;margin:18px 0}
+.mv-panel{min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:clamp(14px,2vw,23px)}.mv-visual{margin:0;min-width:0}.mv-visual>img,.mv-visual>canvas{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:14px;background:#e5ddd1}.mv-visual>canvas{touch-action:pan-y;cursor:grab}.mv-visual>canvas[hidden],.mv-visual>img[hidden],#mv-place[hidden],#mv-review[hidden]{display:none}.mv-visual figcaption{margin:8px 0;color:var(--mut);font-size:.85rem}.mv-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mv-actions button:disabled{opacity:.5;cursor:not-allowed}
+#mv-title{font-size:clamp(1.6rem,4vw,3rem);margin-top:10px}.mv-meta{font-size:1rem;margin:6px 0;color:var(--mut)}.mv-panel details{margin:15px 0}.mv-panel summary{cursor:pointer;padding:6px 0}.mv-panel details>ul{list-style:none;padding:0;margin:0}.mv-panel details li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}.mv-panel details li span:last-child{white-space:nowrap}
+#mv-place{scroll-margin-top:90px}.mv-map{position:relative;overflow:hidden;aspect-ratio:1360/1020;border-radius:14px;background:#c8c4ba;margin:12px 0}.mv-map>img,.mv-map>svg{position:absolute;width:100%;height:100%;inset:0}.mv-map>img{object-fit:fill}.mv-map text{pointer-events:none;fill:#fff;font-weight:bold;paint-order:stroke;stroke:#222;stroke-width:2px}.mv-map circle{cursor:pointer;fill:#522414;stroke:#fff;stroke-width:2.5px}.mv-map circle.mv-selected{fill:#e4572e;stroke-width:3.5px}.mv-location-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.mv-note{font-size:.87rem;color:var(--mut);margin:10px 0;line-height:1.5}.mv-inline{font-size:1rem;margin:10px 0}#mv-review{border:1px solid var(--line);border-radius:14px;padding:12px;white-space:pre-wrap;margin:8px 0;font:inherit}#mv-floor-plan{width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:#f5f1e9;margin:8px 0}
+@media(max-width:760px){.mv-catalog-grid{grid-template-columns:minmax(0,1fr)}.mv-location-controls{grid-template-columns:minmax(0,1fr)}.mv-location-controls>.btn{width:100%;justify-content:center}}
+#catalog button[hidden]{display:none!important}</style>
 </head><body><nav>
   <a class="logo" href="#top"><b>◆</b> MINERS VILLA</a>
-  <div class="links"><a href="#hero">Загвар</a><a href="#plan">Генплан</a><a href="#xp">3D</a><a href="#interior">Дотор</a><a href="#floors">Давхар</a><a href="#contact">Холбоо</a></div>
-  <a class="btn pri" href="#contact">Үзлэгт бүртгүүлэх</a>
+  <div class="links"><a href="#catalog">Загварууд</a><a href="#plan">Генплан</a><a href="#xp">3D</a><a href="#interior">Дотор</a><a href="#floors">Давхар</a><a href="#contact">Холбоо</a></div>
+  <a class="btn pri" href="#catalog">Загвар сонгох</a>
 </nav>
 
 <section id="hero" class="pin"><div class="stick" id="top">
@@ -278,16 +286,33 @@ footer{padding:28px max(20px,env(safe-area-inset-left,0px));border-top:1px solid
   </div>
 </div></section>
 
+<section class="pad" id="catalog"><div class="wrap">
+<div class="eyebrow">Miners Villa · Загварын каталог</div><h2>Өөрт тохирох хаусаа сонго</h2>
+<p class="mv-flow"><b>1. Загвар</b><span>→</span><span>2. Генплан дээрх байршил</span><span>→</span><span>3. Хүсэлт хянах</span></p>
+<div class="mv-catalog-grid">
+<figure class="mv-visual"><img id="mv-hero-image" alt=""><canvas id="mv-solo-canvas" aria-label="Сонгосон загварын интерактив 3D" hidden></canvas><figcaption id="mv-caption"></figcaption>
+<div class="mv-actions"><button class="btn" type="button" id="mv-toggle-3d">Гадна 3D-г эргүүлж үзэх</button><button class="btn" type="button" id="mv-rotate-left" hidden aria-label="Зүүн тийш эргүүлэх">↶</button><button class="btn" type="button" id="mv-rotate-right" hidden aria-label="Баруун тийш эргүүлэх">↷</button></div></figure>
+<div class="mv-panel"><label for="mv-model">Хаусны загвар<select id="mv-model"></select></label><h3 id="mv-title"></h3><p class="mv-meta" id="mv-meta"></p>
+<div class="mv-actions"><button class="btn pri" type="button" id="mv-choose">Энэ загварыг сонгох</button><a class="btn" href="#catalog" id="mv-link">Загварын холбоос</a></div>
+<label for="mv-floor">Давхар, план<select id="mv-floor"></select></label><a id="mv-plan-link" href="#catalog" target="_blank" rel="noopener noreferrer" aria-label="Давхрын планыг томоор нээх"><img id="mv-floor-plan" alt="Сонгосон давхрын план" loading="lazy"></a>
+<details><summary>Өрөө, талбайн жагсаалт</summary><ul id="mv-rooms"></ul></details>
+</div></div>
+<div class="mv-panel" id="mv-place" hidden><div class="eyebrow">Алхам 2 · Байршил</div><h3 id="mv-place-title" tabindex="-1">Генплан дээр байршлаа сонго</h3><p class="mv-note" id="mv-location-note"></p>
+<div class="mv-map"><img id="mv-map-image" alt="Miners Villa генплан"><svg id="mv-location-map" viewBox="0 0 1360 1020" aria-hidden="true"></svg></div>
+<div class="mv-location-controls"><label for="mv-location">Генплан дээрх байршил<select id="mv-location"></select></label><button class="btn pri" id="mv-go-contact" type="button" disabled>Хүсэлтээ үргэлжлүүлэх</button></div><p class="mv-note">Тэмдэглэгээ нь генпланы лавлах цэг. Албан ёсны дугаар, үнэ, сул эсэхийг батлаагүй.</p></div></div></section>
 <section class="pad contact" id="contact"><div class="wrap cgrid">
-  <div><div class="eyebrow">Үзлэг</div><h2>Загвараа сонгоод<br>бидэнтэй уулзаарай</h2><p class="mut" style="max-width:40ch;margin-top:16px">Нэр, утсаа үлдээвэл сонгосон загварын мэдээллийг тайлбарлан хүргэнэ.</p></div>
+  <div><div class="eyebrow">Алхам 3 · Захиалгын хүсэлт</div><h2>Сонголтоо хянах</h2><p class="mut" style="max-width:45ch;margin-top:16px">Эхлээд хаусны загвар, дараа нь генпланаас байршлаа сонгоно. Энэ preview захиалга баталгаажуулахгүй.</p><a class="btn" href="#catalog" style="margin-top:13px">Загвар сонгох</a></div>
   <form id="form">
-    <label for="fn">Нэр<input id="fn" required autocomplete="name"></label>
-    <label for="fp">Утас<input id="fp" required inputmode="tel" autocomplete="tel"></label>
-    <label for="ft">Загвар<select id="ft"></select></label>
-    <button class="btn pri" style="justify-content:center">Бүртгүүлэх</button>
-    <div class="note">Энэ бол демо хуудас: форм серверт холбогдоогүй, мэдээлэл хаана ч илгээгдэхгүй.</div>
+    <p class="mv-inline" id="mv-order-summary" role="status">Одоогоор загвар, байршил сонгоогүй.</p>
+    <label for="fn">Нэр<input id="fn" required autocomplete="name" maxlength="80"></label>
+    <label for="fp">Утас<input id="fp" type="tel" required inputmode="tel" autocomplete="tel" maxlength="20"></label>
+    <select id="ft" hidden aria-hidden="true"></select>
+    <button class="btn pri" id="mv-submit" style="justify-content:center" disabled>Хүсэлтийн ноорог харах</button>
+    <div class="note">Энэ preview серверт холбогдоогүй. Хувийн мэдээлэл илгээхгүй, хадгалахгүй.</div>
+    <output id="mv-review" tabindex="-1" hidden aria-live="polite"></output>
   </form>
 </div></section>
+<dialog id="mv-sheet-modal" style="width:min(94vw,1000px);max-height:92vh;border:1px solid #9b9285;border-radius:14px;padding:12px;background:#f5f1e9;color:#211b17"><form method="dialog"><button class="btn" aria-label="Планыг хаах">Хаах</button></form><img alt="" style="width:100%;margin-top:10px"></dialog>
 <footer><span>Орхон аймаг, Баянөндөр сум · Miners Villa төсөл</span><span>Зураг, талбайн мэдээлэл: төслийн танилцуулга</span></footer>
 <div class="lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
@@ -469,7 +494,7 @@ function initXP(){
     for(const g of hgroups)if(!g.userData.h.r){
       const m=g.children[0];previous.add(m.geometry);m.geometry=houseGeo(g.userData.h.t);
     }
-    for(const geo of previous)geo.dispose();
+    for(const geo of previous)if(mvSolo?.obj.geometry!==geo)geo.dispose();
   }).catch(()=>{});
   // Map dimensions are illustrative map units; interior values use each traced plan's scale.
   const facade={
@@ -558,6 +583,43 @@ function initXP(){
     return geoCache[key]=toGeo(g,0);
   }
   const bg=new THREE.BoxGeometry(1,1,1);
+  let mvSolo=null;
+  window.minersVillaSolo=(canvas,id)=>{
+    if(!BY[id])return null;
+    if(!mvSolo||mvSolo.canvas!==canvas){
+      const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+      r.setPixelRatio(Math.min(devicePixelRatio,1.65));r.outputEncoding=THREE.sRGBEncoding;
+      const scn=new THREE.Scene();scn.background=new THREE.Color(0xece4d8);
+      scn.add(new THREE.HemisphereLight(0xfff8ee,0x976b47,1.10));
+      const light=new THREE.DirectionalLight(0xfff7e8,1.32);light.position.set(7,11,4);scn.add(light);
+      const fill=new THREE.DirectionalLight(0xc5e0ff,.36);fill.position.set(-5,4,-4);scn.add(fill);
+      const cam=new THREE.PerspectiveCamera(39,1,.05,100);
+      const obj=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78}));scn.add(obj);
+      const floor=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshStandardMaterial({color:0xd8c9b5,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.014;scn.add(floor);
+      const v={canvas,r,scn,cam,obj,floor,angle:.65,tilt:.46,dist:10,target:new THREE.Vector3()};
+      function draw(){
+        if(canvas.hidden)return;
+        const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+        const a=w/h;if(v.cam.aspect!==a||v.lastW!==w||v.lastH!==h){v.cam.aspect=a;v.cam.updateProjectionMatrix();v.r.setSize(w,h,false);v.lastW=w;v.lastH=h}
+        v.cam.position.set(v.target.x+Math.sin(v.angle)*Math.cos(v.tilt)*v.dist,v.target.y+Math.sin(v.tilt)*v.dist,v.target.z+Math.cos(v.angle)*Math.cos(v.tilt)*v.dist);
+        v.cam.lookAt(v.target);v.r.render(v.scn,v.cam);
+      }
+      v.draw=draw;
+      v.rotate=d=>{v.angle+=d;draw()};
+      let start=null;
+      canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;start=e.clientX;canvas.setPointerCapture(e.pointerId)});
+      canvas.addEventListener('pointermove',e=>{if(start===null)return;v.rotate((e.clientX-start)*.011);start=e.clientX});
+      for(const name of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(name,()=>start=null);
+      if(typeof ResizeObserver==='function')new ResizeObserver(draw).observe(canvas);
+      mvSolo=v;
+    }
+    const v=mvSolo;
+    v.obj.geometry=['6','5A','5B'].includes(id)?blockGeo(id,id==='6'?8.5:5.8,id==='6'?4.4:3.2):houseGeo(id);
+    const box3=new THREE.Box3().setFromObject(v.obj),size=box3.getSize(new THREE.Vector3());box3.getCenter(v.target);
+    v.floor.scale.set(Math.max(size.x,size.z)*.78,Math.max(size.x,size.z)*.78,1);
+    v.dist=Math.max(size.x,size.y,size.z)*2.05+1;v.angle=.64;v.draw();
+    return v;
+  };
   const pick=[],hgroups=[];
   // Map rows run diagonally in either direction; infer the local row axis from same-type neighbours.
   function rowRotation(h){const ns=HOUSES.filter(q=>q!==h&&q.t===h.t&&!q.r).map(q=>({dx:(q.x-h.x)*W,dz:(q.y-h.y)*D})).filter(q=>Math.abs(q.dx)>1.4&&Math.abs(q.dx)<5&&Math.abs(q.dz)<2.2&&Math.abs(q.dz/q.dx)<.65).sort((a,b)=>Math.hypot(a.dx,a.dz)-Math.hypot(b.dx,b.dz));const q=ns[0];return q?-Math.atan(q.dz/q.dx):-16*Math.PI/180;}
@@ -870,9 +932,133 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 
 /* ---------- form ---------- */
 $('#ft').innerHTML=TYPES.map(t=>`<option value="${t.id}">${lbl(t)} · ${areaTxt(t)}</option>`).join('');
-$('#form').onsubmit=e=>{e.preventDefault();toast('Демо: хүсэлтийг хүлээн авлаа гэж үзнэ (хаана ч илгээгдээгүй)');e.target.reset();$('#ft').value=sel};
+$('#form').onsubmit=e=>e.preventDefault();
 
 /* ---------- boot ---------- */
 setHero(0);selectType('1');onScroll();
 try{if(window.THREE)initXP();else{$('#xfb').style.display='grid'}}catch(e){const f=$('#xfb');f.style.display='grid';f.textContent='3D ачаалж чадсангүй: '+e.message}
+</script><script>
+(()=>{
+'use strict';
+const byId=id=>document.getElementById(id);
+const assetURL=p=>typeof asset==='function'?asset(p):p;
+const control=byId('mv-model'), floor=byId('mv-floor'), place=byId('mv-place'), locations=byId('mv-location'), svg=byId('mv-location-map');
+const total6={A:126,B:125.21,C:192.25,D:189.64,E:116.46,F:136.42,G:178.79,H:198.52,I:189.66,J:126.32,K:100.77,L:120.85};
+const fmtArea=n=>n.toLocaleString('mn-MN',{minimumFractionDigits:2,maximumFractionDigits:2})+' м²';
+const typelist=TYPES.filter(t=>t.id!=='6').map(t=>({...t,base:t.id,levels:t.levels.map(([label,rooms])=>({label,rooms,src:'img/'+t.img+'_plans.jpg'}))}));
+const multi=TYPES.find(t=>t.id==='6');
+for(const [letter,area] of Object.entries(total6)){
+ const levels=multi.levels.flatMap(([label,rooms],i)=>label.startsWith(letter+' айл')?
+ [{label:label.includes('давхар')?label.split(' · ')[1]:'Нэг түвшний план',rooms,src:'img/'+multi.sheets[i]+'.jpg'}]:[]);
+ typelist.push({id:'6'+letter,base:'6',kind:'Мульт хаус',img:multi.img,area,levels});
+}
+const byModel=Object.fromEntries(typelist.map(m=>[m.id,m]));
+const name=m=>m.kind+' · '+m.id;
+function options(el,rows){
+ el.replaceChildren(...rows.map(([id,label])=>new Option(label,id)));
+}
+options(control,typelist.map(m=>[m.id,name(m)+' · '+fmtArea(m.area)]));
+byId('mv-map-image').src=assetURL('img/map.jpg');
+byId('ft').tabIndex=-1;
+let draft=null,location=null,points=[],solo=null,show3d=false;
+const canvas=byId('mv-solo-canvas'),hero=byId('mv-hero-image'),review=byId('mv-review');
+function dismissReview(){review.hidden=true;review.textContent='';}
+function render3d(m){
+ const t=byId('mv-toggle-3d');const feedback=byId('mv-caption');
+ const caption=m.base==='6'?'Зураг, 3D нь Мульт хаусын жишиг гадна төрх. Сонгосон айлын план тусдаа.':'Төслийн гадна төрх ба генпланы 3D дүрслэл.';
+ hero.hidden=show3d;canvas.hidden=!show3d;feedback.textContent=caption;
+ t.textContent=show3d?'Гадна зураг руу буцах':'Гадна 3D-г эргүүлж үзэх';
+ for(const key of ['mv-rotate-left','mv-rotate-right'])byId(key).hidden=!show3d;
+ if(show3d){
+   try{solo=typeof window.minersVillaSolo==='function'?window.minersVillaSolo(canvas,m.base):null;if(!solo)throw Error('No WebGL');}
+   catch{show3d=false;render3d(m);feedback.textContent=caption+' Энэ төхөөрөмж дээр 3D нээгдсэнгүй.';}
+ }
+}
+function resetLocation(){
+ draft=null;location=null;points=[];place.hidden=true;
+ options(locations,[['','Байршил сонгоно уу']]); svg.replaceChildren();
+ byId('mv-go-contact').disabled=true; byId('mv-order-summary').textContent='Одоогоор загвар, байршил сонгоогүй.';
+ byId('mv-submit').disabled=true;dismissReview();
+}
+function renderFloor(m){
+ const lv=m.levels[Number(floor.value)];if(!lv)return;
+ const img=byId('mv-floor-plan');
+ img.src=assetURL(lv.src);
+ img.alt=name(m)+' · '+lv.label;
+ const link=byId('mv-plan-link');
+ link.href=typeof asset==='function'?lv.src:lv.src;
+ if(typeof asset==='function'){
+   // The offline package opens its own embedded sheet, not a relative network path.
+   link.href='#catalog';
+   link.removeAttribute('target');
+   link.onclick=e=>{
+     e.preventDefault();
+     const modal=byId('mv-sheet-modal');modal.querySelector('img').src=assetURL(lv.src);
+     modal.querySelector('img').alt=img.alt;modal.showModal();
+   };
+ }
+ byId('mv-rooms').replaceChildren(...lv.rooms.map(([label,area])=>{
+   const row=document.createElement('li'),n=document.createElement('span'),a=document.createElement('span');
+   n.textContent=label.replace('АЦ','ариун цэврийн өрөө').replace(/^ариун/,'Ариун');a.textContent=fmtArea(area);row.append(n,a);return row;
+ }));
+}
+function renderModel(id,updateAddress){
+ const m=byModel[id];if(!m)return;
+ if(draft?.id!==id)resetLocation();
+ control.value=id;byId('mv-title').textContent=name(m);byId('mv-meta').textContent='Нийт талбай: '+fmtArea(m.area)+' · '+m.levels.length+' түвшин';
+ hero.src=assetURL('img/'+m.img+'_render.jpg');hero.alt=name(m)+' · гадна төрх';
+ byId('mv-link').href='#catalog/'+id;
+ if(updateAddress&&locationHash()!==id){try{history.replaceState(null,'','#catalog/'+id)}catch{}}
+ options(floor,m.levels.map((l,i)=>[String(i),l.label]));renderFloor(m);render3d(m);
+}
+function locationHash(){const m=window.location.hash.match(/^#catalog\/([1-6][A-L]?)$/);return m?.[1]||null}
+function syncHash(){const id=locationHash();if(id&&byModel[id]){renderModel(id,false);byId('catalog').scrollIntoView();}}
+function pickLocation(id){
+ location=points.find(p=>p.key===id)||null;
+ locations.value=location?.key||'';byId('mv-go-contact').disabled=!location;
+ for(const c of svg.querySelectorAll('circle'))c.classList.toggle('mv-selected',c.dataset.point===id);
+ byId('mv-submit').disabled=!location;
+ byId('mv-order-summary').textContent=location?name(draft)+' · '+location.title+(draft.base==='6'?' · хүссэн блок':''):'Загвар: '+name(draft)+' · Байршил сонгоно уу.';
+ dismissReview();
+}
+function chooseModel(){
+ draft=byModel[control.value];byId('ft').value=draft.base;
+ points=HOUSES.flatMap((p,i)=>p.t===draft.base?[{...p,i}]:[]).sort((a,b)=>a.y-b.y||a.x-b.x).map((p,i)=>({...p,key:draft.base+'-'+String(i+1).padStart(2,'0'),title:(draft.base==='6'?'Блок ':'Цэг ')+String(i+1).padStart(2,'0')}));
+ place.hidden=false;byId('mv-location-note').textContent=draft.base==='6'?'Загвар: '+name(draft)+'. Энд хүссэн блокоос сонгоно. Аль айл тухайн блокт байгааг борлуулалтын багаас баталгаажуулна.':'Загвар: '+name(draft)+'. Зурагт зөвхөн энэ загварт хамаарах '+points.length+' цэгийг харуулж байна.';
+ options(locations,[['','Байршил сонгоно уу'],...points.map(p=>[p.key,p.title])]);
+ const ns='http://www.w3.org/2000/svg',f=document.createDocumentFragment();
+ for(const p of points){
+   const x=p.x*1360,y=p.y*1020, group=document.createElementNS(ns,'g'),c=document.createElementNS(ns,'circle'),t=document.createElementNS(ns,'text');
+   for(const [k,v] of Object.entries({cx:x,cy:y,r:draft.base==='6'?19:13}))c.setAttribute(k,v);
+   c.dataset.point=p.key;c.addEventListener('click',()=>pickLocation(p.key));
+   for(const [k,v] of Object.entries({x,y:y+4,'font-size':draft.base==='6'?14:11,'text-anchor':'middle'}))t.setAttribute(k,v);
+   t.textContent=p.title.split(' ').pop();group.append(c,t);f.append(group);
+ }
+ svg.replaceChildren(f); pickLocation('');place.scrollIntoView({behavior:'smooth',block:'start'});byId('mv-place-title').focus({preventScroll:true});
+}
+control.addEventListener('change',()=>renderModel(control.value,true));
+floor.addEventListener('change',()=>renderFloor(byModel[control.value]));
+byId('mv-choose').addEventListener('click',chooseModel);
+byId('mv-toggle-3d').addEventListener('click',()=>{show3d=!show3d;render3d(byModel[control.value]);});
+byId('mv-rotate-left').addEventListener('click',()=>solo?.rotate(-.32));
+byId('mv-rotate-right').addEventListener('click',()=>solo?.rotate(.32));
+locations.addEventListener('change',()=>pickLocation(locations.value));
+byId('mv-go-contact').addEventListener('click',()=>{
+ if(!draft||!location)return;
+ byId('contact').scrollIntoView({behavior:'smooth'});
+ byId('fn').focus({preventScroll:true});
+});
+byId('fp').addEventListener('input',e=>{e.target.setCustomValidity('');dismissReview();});
+byId('fn').addEventListener('input',dismissReview);
+byId('form').onsubmit=e=>{
+ e.preventDefault();if(!draft||!location)return;
+ const phone=byId('fp'),number=phone.value.replace(/[\s()-]/g,'');
+ if(!/^(?:\+976)?\d{8}$/.test(number)){phone.setCustomValidity('Утасны дугаараа 8 оронтой бичнэ үү.');phone.reportValidity();return}
+ const who=byId('fn').value.trim();if(!who){byId('fn').focus();return}
+ review.textContent='Хүсэлтийн ноорог · илгээгдээгүй\n'+name(draft)+' · '+fmtArea(draft.area)+'\nГенпланы сонголт: '+location.title+'\nНэр: '+who+' · Утас: '+number+'\n'+(draft.base==='6'?'Сонгосон айл энэ блокт байгаа эсэхийг баталгаажуулна.\n':'')+'Энэ демо нь захиалга баталгаажуулахгүй, мэдээлэл дамжуулахгүй.';
+ review.hidden=false;review.focus();
+};
+window.addEventListener('hashchange',syncHash);
+if(locationHash()&&byModel[locationHash()])syncHash();else renderModel(typelist[0].id,false);
+})();
 </script></body></html>
