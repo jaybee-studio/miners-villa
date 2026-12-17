@@ -23,3 +23,11 @@
 #mvc-contract{padding-top:0}#mvc-contract .mvc-doc-header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.65rem 0;background:#192820;border-bottom:1px solid #d1b47b55;z-index:1}#mvc-contract .mvc-doc-header span,#mvc-contract .mvc-meta{font-size:.85rem;color:#ecd7ad}#mvc-contract h2{margin:1rem 0;font-size:clamp(1.35rem,4vw,2rem)}#mvc-terms{list-style:none;padding:0;margin:1.2rem 0}#mvc-terms>li{padding:1rem 0;border-top:1px solid #d1b47b42}#mvc-terms h3,.mvc-signatures h3{margin:0 0 .55rem;color:#edd5a8;font-size:1.05rem}#mvc-terms p,#mvc-contract p{line-height:1.6;margin:.55rem 0}#mvc-contract .mvc-draft-note{background:#d1b47b19;padding:.6rem .8rem;border-radius:6px}.mvc-signatures{border-top:1px solid #d1b47b55;padding-top:.9rem}
 
 #form .mvc-timing{border:1px solid #d1b47b55;border-radius:9px;background:#44392340;padding:.7rem .85rem;margin:.8rem 0;color:#fff3d9}#form .mvc-timing p{margin:.35rem 0;line-height:1.55;font-size:.9rem}#form .mvc-timing strong{color:#f2d7a7}#form #mvc-dates input{color-scheme:dark}#form #mvc-date-example{margin-bottom:.7rem}
+
+/* Area × unit-price quote, separate from the instalment rows. */
+.mvc-quote{margin:9px 0 12px;padding:13px;border:1px solid #d7b57956;border-radius:9px;background:#111e1766}
+.mvc-quote-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.mvc-quote-row strong,.mvc-quote-total output{color:#f1d6a4;font-weight:750;font-variant-numeric:tabular-nums}
+.mvc-quote .note{margin:5px 0 9px;line-height:1.5}
+.mvc-quote-total{padding-top:9px;border-top:1px solid #d7b57938}
+.mvc-quote input[readonly]{opacity:.85}

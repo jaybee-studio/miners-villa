@@ -1,5 +1,5 @@
 'use strict';
-function installMVContractBuyer(getSelection){
+function installMVContractBuyer(getSelection,getQuoteModel){
  const C=window.MVContract,id=x=>document.getElementById(x),form=id('form'),find=x=>id('mvc-'+x);
  const options=(obj,values)=>values.forEach(([v,label])=>obj.add(new Option(label,v)));
  options(find('mode'),Object.entries(C.modes).map(([v,[l]])=>[v,l]));
@@ -32,8 +32,41 @@ function installMVContractBuyer(getSelection){
   }
   datesFor(find('mode').value);
  };
- const total=()=>Number(find('price').value);
+ const rate=find('rate');
+ let priceRows=[],priceState='loading',quoteKey='',quote={total:0,rate:0,source:''};
+ function multRate(model){
+  if(model?.base!=='6'||!Number.isFinite(model.area))return 0;
+  const owns=p=>p.model==='Мульт хаус'&&p.unit==='₮/м²';
+  const low=priceRows.find(p=>owns(p)&&p.condition.includes('хүртэлх'));
+  const high=priceRows.find(p=>owns(p)&&p.condition.includes('дээш'));
+  const bound=p=>p?.condition.match(/(\d+(?:[.,]\d+)?)\s*м²/)?.[1]?.replace(',','.');
+  const limit=Number(bound(low));
+  if(!Number.isFinite(limit)||limit<=0||Number(bound(high))!==limit)return 0;
+  const row=Math.round(model.area*100)<=Math.round(limit*100)?low:high;
+  const amount=Number(row.price_per_m2_mnt??row.price_from_mnt);
+  return Number.isSafeInteger(amount)&&amount>0&&amount<=999999999?amount:0;
+ }
+ function calcQuote(){
+  const m=getQuoteModel(),hasArea=Number.isFinite(m?.area)&&m.area>0;
+  if((m?.id||'')!==quoteKey){quoteKey=m?.id||'';rate.value='';}
+  const snapshot=hasArea?multRate(m):0,pending=hasArea&&m.base==='6'&&priceState==='loading';
+  rate.readOnly=!!snapshot||pending;rate.required=hasArea&&!rate.readOnly;
+  if(snapshot)rate.value=String(snapshot);
+  const per=Number(rate.value),cents=hasArea?Math.round(m.area*100):0;
+  const checked=Number.isSafeInteger(per)&&per>0&&per<=999999999;
+  const total=hasArea&&checked?Math.round(cents*per/100):0;
+  quote={total,rate:checked?per:0,source:snapshot?'historical':'entered'};
+  find('area').textContent=hasArea?m.area.toLocaleString('mn-MN',{minimumFractionDigits:2,maximumFractionDigits:2})+' м²':'—';
+  find('rate-note').textContent=pending?'Өмнөх үнийн мэдээллийг уншиж байна.':snapshot
+    ?'Өмнөх бүртгэлээс авсан үнэ. Борлуулалтын баг баталгаажуулаагүй тул нийт дүн зөвхөн жишиг тооцоо.'
+    :'Энэ загварын 1 м²-ийн үнэ баталгаажаагүй. Мэдэж буй үнээ оруулж жишиг тооцоо хийнэ үү.';
+  find('price').textContent=total?C.money(total):'—';
+ }
+ fetch('../admin/knowledge.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('rates');return r.json()}).then(k=>{priceRows=Array.isArray(k.pricing?.previous_information)?k.pricing.previous_information:[];priceState='ready';sync()}).catch(()=>{priceState='unavailable';sync()});
+ const total=()=>quote.total;
+
  function sync(){
+  calcQuote();
   const mode=find('mode').value,loan=mode==='loan',barter=mode==='barter';datesFor(mode);
   find('loan-fields').hidden=!loan;find('barter-fields').hidden=!barter;
   find('bank').disabled=!loan;find('bank').required=loan;
@@ -44,14 +77,14 @@ function installMVContractBuyer(getSelection){
    const row=document.createElement('div'),label=document.createElement('span'),val=document.createElement('strong');
    label.textContent=r.label+' · '+r.pct+'%';val.textContent=C.money(r.amount);row.append(label,val);out.append(row);
   }
-  if(!out.childElementCount)out.textContent='Тооцоолохын тулд жишээ нийт үнэ оруулна уу.';
+  if(!out.childElementCount)out.textContent='Тооцоолохын тулд загвараа сонгож, 1 м²-ийн үнийг оруулна уу.';
  }
- form.addEventListener('input',sync);form.addEventListener('change',sync);sync();
+ form.addEventListener('input',sync);form.addEventListener('change',sync);document.addEventListener('mvc:selection',sync);sync();
  find('open').onclick=()=>find('contract').showModal();
- find('example').onclick=()=>{find('price').value='500000000';id('fn').value='Жишээ худалдан авагч';id('fp').value='00000000';id('fp').setCustomValidity('');sync()};
+ find('example').onclick=()=>{id('fn').value='Жишээ худалдан авагч';id('fp').value='00000000';id('fp').setCustomValidity('');sync()};
  let busy=false;
  form.onsubmit=async e=>{
-  e.preventDefault();const selection=getSelection();if(!selection||busy)return;
+  e.preventDefault();const selection=getSelection();if(!selection||busy)return;calcQuote();
   const out=id('mv-review'),phone=id('fp'),number=phone.value.replace(/[\s()-]/g,'');
   const show=s=>{out.hidden=false;out.textContent=s};
   if(!/^(?:\+976)?\d{8}$/.test(number)){phone.setCustomValidity('Утасны дугаарыг 8 оронтой бичнэ үү.');phone.reportValidity();return}
@@ -64,12 +97,12 @@ function installMVContractBuyer(getSelection){
   const created=new Date(), deadline=C.officeDue(C.localDay(created));
   const paymentDates=[deadline,...[...find('date-inputs').querySelectorAll('input')].map(x=>x.value)];
   if(paymentDates.some((x,i)=>i&&(!x||x<paymentDates[i-1]))){show('Төлбөрийн огноог хугацааны дарааллаар шалгана уу.');return;}
-  const submitted={total:total(),bank:find('bank').value,barter:find('barter').value};
+  const submitted={total:total(),unitPrice:quote.rate,priceSource:quote.source,bank:find('bank').value,barter:find('barter').value};
   busy=true;const submit=id('mv-submit');submit.disabled=true;submit.setAttribute('aria-busy','true');
   try{
    for(const img of photos){const bitmap=await createImageBitmap(img);bitmap.close();}
    const key='MV-'+crypto.randomUUID().slice(0,8).toUpperCase();
-   await C.add({...selection,mapAsset:new URL(selection.mapAsset,window.location.href).href,houseAsset:new URL(selection.houseAsset,window.location.href).href,id:key,created:created.toISOString(),officeDue:deadline,paymentDates,total:submitted.total,mode,name,phone:number,
+   await C.add({...selection,mapAsset:new URL(selection.mapAsset,window.location.href).href,houseAsset:new URL(selection.houseAsset,window.location.href).href,id:key,created:created.toISOString(),officeDue:deadline,paymentDates,total:submitted.total,unitPrice:submitted.unitPrice,priceSource:submitted.priceSource,mode,name,phone:number,
     bank:mode==='loan'?submitted.bank:'',barter:mode==='barter'?submitted.barter:'',
     detail:mode==='barter'?detail:'',photos});
    form.reset();sync();show(key+' · Демо хүсэлт бүртгэгдлээ. Оффист ирэх жишиг хугацаа: '+C.displayDate(deadline)+'. Энэ хөтчийн админ хэсгээс Word нооргийг татаж болно. Сервер рүү илгээгээгүй.');const link=document.createElement('a');link.href='../admin/#contracts';link.textContent='Админы хүсэлтийг харах';out.append(document.createElement('br'),link);out.focus();

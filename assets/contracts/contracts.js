@@ -135,6 +135,7 @@ window.MVContract=(()=>{
   return [
    'Хүсэлтийн дугаар: '+r.id,'Нэр: '+r.name+' · Утас: '+r.phone,
    'Хаус: '+r.model+' · '+r.area,'Генплан: '+r.location,
+   ...(Number.isSafeInteger(r.unitPrice)&&r.unitPrice>0?['1 м²-ийн жишиг үнэ: '+money(r.unitPrice)+(r.priceSource==='historical'?' · өмнөх бүртгэл, баталгаажаагүй':' · гараар оруулсан')]:[]),
    'Жишээ нийт үнэ: '+money(r.total),'Төлбөрийн нөхцөл: '+modes[r.mode][0],
    ...calculate(r.total,r.mode).map(x=>x.label+' ('+x.pct+'%): '+money(x.amount)),
    ...(r.bank?['Сонгосон банк: '+r.bank+' (зээл батлагдаагүй)']:[]),
