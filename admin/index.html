@@ -272,6 +272,18 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 :root:not([data-theme=light]) .kpi .v{color:#fcf7e8}
 :root:not([data-theme=light]) .hero .eyebrow,:root:not([data-theme=light]) .sec-h .eyebrow{color:#ebca94}
 :root:not([data-theme=light]) .sec-h h2{color:#f9f0de}
+
+#models .badge i{background:var(--warn)}
+#models{grid-template-columns:repeat(5,minmax(0,1fr))}
+.model-variants{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-color:#d3ad755c}
+.model-variants h3{font:500 22px Georgia,"Times New Roman",serif}
+.model-variants p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.model-variants nav{display:flex;flex-wrap:wrap;gap:6px}
+.model-variants a{display:grid;min-width:39px;min-height:38px;place-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;color:var(--accent-ink);font-size:12px;font-weight:700;text-decoration:none}
+.model-variants a:hover{border-color:var(--accent)}
+@media(max-width:1500px){#models{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){#models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#models{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="../assets/contracts/contract.css?v=3"></head>
 <body>
@@ -340,6 +352,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
     <section class="sec" id="houses">
       <div class="sec-h"><div><span class="eyebrow">Miners Villa · Төслийн каталог</span><h2>Хаусны загварууд</h2><p id="knMeta">Төслийн танилцуулгын мэдээлэл</p></div><span class="chip"><i></i>Үнэ, үлдэгдэл баталгаажаагүй</span></div>
       <div class="types" id="models"></div>
+      <div class="card model-variants" aria-labelledby="model-variants-title"><div><h3 id="model-variants-title">Мульт хаус · 6A–6L</h3><p>Төлөвлөгөө, талбайг айлын хувилбар тус бүрээр үзэх.</p></div><nav aria-label="Мульт хаусны 12 хувилбар"><a href="../villa/#catalog/6A" aria-label="Мульт хаус 6A">6A</a><a href="../villa/#catalog/6B" aria-label="Мульт хаус 6B">6B</a><a href="../villa/#catalog/6C" aria-label="Мульт хаус 6C">6C</a><a href="../villa/#catalog/6D" aria-label="Мульт хаус 6D">6D</a><a href="../villa/#catalog/6E" aria-label="Мульт хаус 6E">6E</a><a href="../villa/#catalog/6F" aria-label="Мульт хаус 6F">6F</a><a href="../villa/#catalog/6G" aria-label="Мульт хаус 6G">6G</a><a href="../villa/#catalog/6H" aria-label="Мульт хаус 6H">6H</a><a href="../villa/#catalog/6I" aria-label="Мульт хаус 6I">6I</a><a href="../villa/#catalog/6J" aria-label="Мульт хаус 6J">6J</a><a href="../villa/#catalog/6K" aria-label="Мульт хаус 6K">6K</a><a href="../villa/#catalog/6L" aria-label="Мульт хаус 6L">6L</a></nav></div>
       <div class="grid2">
         <div class="card"><div class="ch"><div><h3>Төслийн мэдээлэл</h3><p id="projLine"></p></div></div><ul class="cl" id="features"></ul><h4 class="gallery-title">Төслийн зургийн сан</h4><div class="gallery" id="gallery"></div></div>
         <div class="card"><div class="ch"><div><h3>Холбоо барих</h3><p>Борлуулалтын оффис</p></div></div><div id="contact" class="kv"></div>
@@ -550,22 +563,89 @@ function loadKnowledge(){
   fetch("knowledge.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(renderKnowledge).catch(function(){
     $("#knMeta").textContent="knowledge.json уншигдсангүй. Сайт дээрээс (GitHub Pages) нээж үзнэ үү.";$("#models").innerHTML=""})}
 function renderKnowledge(K){
-  $("#knMeta").textContent="Төслийн танилцуулгын мэдээлэл · "+K.reviewed_on+"-ны хувилбар";
+  $("#knMeta").textContent="10 үндсэн загвар · Төслийн танилцуулга · "+K.reviewed_on+"-ны хувилбар";
   var P=(K.pricing&&K.pricing.previous_information)||[];
   var defs=[
-    {key:"multi_house",id:"6A",label:"Загвар 6",img:"t6_render.jpg"},
-    {key:"townhouse",id:"5B",label:"Загвар 5B",img:"t5b_render.jpg"},
-    {key:"single_house",id:"1",label:"Загвар 1",img:"t1_render.jpg",example:296.97},
-    {key:"twin_house",id:"2A",label:"Загвар 2A",img:"t2a_render.jpg",example:199.20}
+    {
+      "id": "1",
+      "name": "Сингл хаус",
+      "area": 296.97,
+      "img": "t1_render.jpg",
+      "key": "single_house"
+    },
+    {
+      "id": "2A",
+      "name": "Твин хаус",
+      "area": 199.2,
+      "img": "t2a_render.jpg",
+      "key": "twin_house"
+    },
+    {
+      "id": "2B",
+      "name": "Хаус",
+      "area": 247.42,
+      "img": "t2b_render.jpg",
+      "key": null
+    },
+    {
+      "id": "3A",
+      "name": "Сингл хаус",
+      "area": 205.76,
+      "img": "t3a_render.jpg",
+      "key": "single_house"
+    },
+    {
+      "id": "3B",
+      "name": "Сингл хаус",
+      "area": 216.79,
+      "img": "t3b_render.jpg",
+      "key": "single_house"
+    },
+    {
+      "id": "4A",
+      "name": "Сингл хаус",
+      "area": 184.75,
+      "img": "t4a_render.jpg",
+      "key": "single_house"
+    },
+    {
+      "id": "4B",
+      "name": "Хаус",
+      "area": 281.36,
+      "img": "t4b_render.jpg",
+      "key": null
+    },
+    {
+      "id": "5A",
+      "name": "Таун хаус",
+      "area": 212.73,
+      "img": "t5a_render.jpg",
+      "key": "townhouse"
+    },
+    {
+      "id": "5B",
+      "name": "Таун хаус",
+      "area": 266.09,
+      "img": "t5b_render.jpg",
+      "key": "townhouse"
+    },
+    {
+      "id": "6",
+      "name": "Мульт хаус",
+      "area": null,
+      "img": "t6_render.jpg",
+      "key": "multi_house"
+    }
   ];
-  $("#models").innerHTML=defs.map(function(d){var m=K.models[d.key];if(!m)return"";
-    var area=m.areas_m2?m.areas_m2.map(function(x){return x.toFixed(2)}).join(" · ")+" м²":m.area_range_m2?m.area_range_m2.min.toFixed(2)+"–"+m.area_range_m2.max.toFixed(2)+" м²":d.example?"Зурагт буй загвар: "+d.example.toFixed(2)+" м²":"Талбайг лавлана уу";
-    var lines=P.filter(function(p){return p.model===m.name&&(p.price_from_mnt||p.price_per_m2_mnt)}).map(function(p){return"<span>"+esc(p.condition)+"<b>"+n0(p.price_from_mnt||p.price_per_m2_mnt)+" "+esc(p.unit)+"</b></span>"}).join("");
-    var done=/дууссан/i.test(m.availability_note||"");
-    return '<article class="card model"><div class="mph"><img src="../villa/img/'+d.img+'" alt="'+esc(m.name+' · '+d.label)+'" loading="lazy" decoding="async"><span class="model-id">'+d.label+'</span></div>'+
-      '<div class="mb"><h3 class="model-title">'+esc(m.name)+'</h3><p class="model-area num">'+esc(area)+'</p><span class="badge"><i style="background:'+(done?"var(--crit)":"var(--warn)")+'"></i>'+(done?"Дууссан · хуучин мэдээлэл":"Үлдэгдэл баталгаажаагүй")+'</span>'+
+  $("#models").innerHTML=defs.map(function(d){var m=(K.models||{})[d.key]||{};
+    var label="Загвар "+d.id;
+    var area=Number.isFinite(d.area)?"Каталогийн талбай: "+d.area.toFixed(2)+" м²":m.area_range_m2?m.area_range_m2.min.toFixed(2)+"–"+m.area_range_m2.max.toFixed(2)+" м²":"Талбайг лавлана уу";
+    var lines=d.id==="6"?P.filter(function(p){return p.model===d.name&&(p.price_from_mnt||p.price_per_m2_mnt)}).map(function(p){return"<span>"+esc(p.condition)+"<b>"+n0(p.price_from_mnt||p.price_per_m2_mnt)+" "+esc(p.unit)+"</b></span>"}).join(""):"";
+    var target=d.id==="6"?"6A":d.id;
+    return '<article class="card model" data-model="'+d.id+'"><div class="mph"><img src="../villa/img/'+d.img+'" alt="'+esc(d.name+' · '+label)+'" loading="lazy" decoding="async"><span class="model-id">'+label+'</span></div>'+
+      '<div class="mb"><h3 class="model-title">'+esc(d.name)+'</h3><p class="model-area num">'+esc(area)+'</p><span class="badge"><i></i>Үлдэгдэл баталгаажаагүй</span>'+
       (lines?'<div class="plines"><small>Өмнөх үнэ · баталгаажаагүй</small>'+lines+'</div>':'')+
-      '<a class="model-link" href="../villa/#catalog/'+d.id+'">Загварыг дэлгэрэнгүй үзэх <span aria-hidden="true">↗</span></a></div></article>';
+      '<a class="model-link" href="../villa/#catalog/'+target+'" aria-label="'+esc(label+' · '+d.name+' дэлгэрэнгүй')+'">Загварыг дэлгэрэнгүй үзэх <span aria-hidden="true">↗</span></a></div></article>';
   }).join("");
   var pr=K.project||{};
   $("#projLine").textContent=pr.name+" · "+pr.land_area+" · "+(pr.location||"");
