@@ -245,6 +245,33 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 #houses .gallery img{border-radius:0}
 #houses .gallery figcaption{padding:2px 0;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){#models .model{transition:none}}
+
+/* Approved forest-and-gold dashboard style; the light theme is preserved. */
+:root:not([data-theme=light]){
+  --bg:#101e1a;--surface:#192c25;--surface-2:#213a30;--ink:#f9f5e8;--muted:#b6c6b8;--line:#78978344;--grid:#bed6bc22;--axis:#75897c;
+  --side:#112820;--side-2:#17382e;--side-ink:#dddfc8;--accent:#e4bd7c;--gold-2:#efca8d;--accent-ink:#f1ce94;--accent-soft:#dbbb7929;
+  --kpi-units:#82c7a2;--kpi-requests:#8fc8ee;--s1:#8fc8ee;--s2:#e9977e;--s3:#76d6b5;--hot:#e9977e;--st-sold:#669e80;
+}
+:root:not([data-theme=light]) body{background:radial-gradient(ellipse at 75% 0%,#203e2d 0%,#14261e 40%,#101e1a 75%);margin:0}
+:root:not([data-theme=light]) .main{padding:20px clamp(18px,2.5vw,36px) 40px;gap:21px}
+:root:not([data-theme=light]) .side{border-right:1px solid #8bab9a35;background:linear-gradient(155deg,#1b3b30 0%,#122920 46%,#101f1b 100%)}
+:root:not([data-theme=light]) .side .nav button[aria-current="true"]{background:#213e33;color:#f4d69d;box-shadow:inset 3px 0 #e8bd78,inset 0 0 0 1px #9dc9aa38}
+:root:not([data-theme=light]) .side-card{background:linear-gradient(140deg,#244837,#1a3429);border-color:#ddbf744c}
+:root:not([data-theme=light]) .hero{border-color:#c7ab7170;background:#132920;min-height:330px;box-shadow:0 12px 30px #0b171655}
+:root:not([data-theme=light]) .hero-art::after{background:linear-gradient(90deg,#13271f 0%,#13271ff5 25%,#13271fd6 40%,#163b2e55 63%,#13271f09 87%),linear-gradient(0deg,#18291c86 0%,transparent 51%)}
+:root:not([data-theme=light]) .hero-card{background:#173022ec;color:#faf0d5;border-color:#bfa27185}
+:root:not([data-theme=light]) .hero-actions .hero-secondary{background:#254b3cc2}
+:root:not([data-theme=light]) .kpi{--k:#e8bc7d;background:linear-gradient(145deg,color-mix(in srgb,var(--k) 12%,#192d25) 0%,#192d25 77%);border-color:color-mix(in srgb,var(--k) 50%,#314b3d);position:relative;overflow:hidden}
+:root:not([data-theme=light]) .kpi::after{content:"";height:2px;width:46px;position:absolute;top:0;left:16px;border-radius:0 0 4px 4px;background:var(--k)}
+:root:not([data-theme=light]) #kpis>.kpi:nth-child(1){--k:#82c7a2}
+:root:not([data-theme=light]) #kpis>.kpi:nth-child(2){--k:#e9bf80}
+:root:not([data-theme=light]) #kpis>.kpi:nth-child(3){--k:#ed9b80}
+:root:not([data-theme=light]) #kpis>.kpi:nth-child(4){--k:#8fc8ee}
+:root:not([data-theme=light]) .kpi-i{background:color-mix(in srgb,var(--k) 19%,#1c3028)}
+:root:not([data-theme=light]) .kpi-i svg{stroke:var(--k)}
+:root:not([data-theme=light]) .kpi .v{color:#fcf7e8}
+:root:not([data-theme=light]) .hero .eyebrow,:root:not([data-theme=light]) .sec-h .eyebrow{color:#ebca94}
+:root:not([data-theme=light]) .sec-h h2{color:#f9f0de}
 </style>
 <link rel="stylesheet" href="../assets/contracts/contract.css?v=3"></head>
 <body>
@@ -502,10 +529,10 @@ var reach30=sum(soc.reach.fb)+sum(soc.reach.ig),visits30=sum(webVisits),req30=su
 /* ---------- KPIs + hero ---------- */
 function renderKpis(){
   var c=[
-    {t:"Зарагдсан хаус",v:sold.length,u:" / 40",sub:pct(sold.length,40)+"% зарагдсан",sp:unitsM,col:"var(--accent)",ic:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>'},
+    {t:"Зарагдсан хаус",v:sold.length,u:" / 40",sub:pct(sold.length,40)+"% зарагдсан",sp:unitsM,col:"var(--kpi-units,var(--accent))",ic:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>'},
     {t:"Борлуулалтын орлого",v:(contractTotal/1000).toFixed(2),u:" тэрбум ₮",sub:"Төлөвлөгөөний "+pct(sold.length,30)+"%",sp:revM,col:"var(--gold-2)",ic:'<path d="M3 20h18M6 16V9m6 7V5m6 11v-6"/>'},
     {t:"Сошиал хүрэлт (30х)",v:n0(reach30/1000),u:" мянга",sub:"Facebook + Instagram",sp:soc.reach.fb.map(function(v,i){return v+soc.reach.ig[i]}),col:"var(--s2)",ic:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>'},
-    {t:"Шинэ хүсэлт (30х)",v:req30,u:" хүсэлт",sub:n0(visits30)+" зочноос",sp:webReq,col:"var(--s3)",ic:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'}];
+    {t:"Шинэ хүсэлт (30х)",v:req30,u:" хүсэлт",sub:n0(visits30)+" зочноос",sp:webReq,col:"var(--kpi-requests,var(--s3))",ic:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'}];
   $("#kpis").innerHTML=c.map(function(k){return'<div class="card kpi"><div class="kpi-h"><span class="kpi-i"><svg viewBox="0 0 24 24">'+k.ic+'</svg></span>'+k.t+'</div><div class="v num">'+k.v+'<small>'+k.u+'</small></div><div class="sub">'+k.sub+'</div>'+spark(k.sp,k.col)+'</div>'}).join("");
   $("#heroTotal").textContent=money(contractTotal);
   $("#heroSub").textContent="▲ "+sold.length+" гэрээ · "+unitsM[11]+" шинэ энэ сард";
