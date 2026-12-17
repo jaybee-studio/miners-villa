@@ -8,26 +8,21 @@
 <style>
 /* Layout: dark teal sidebar + light work area; hero banner, KPI row, then analytic panels per department */
 :root{
-  --bg:#f3f7f6; --surface:#ffffff; --surface-2:#f6faf9; --ink:#0e2a2b; --muted:#5b7270; --line:#e2ebe9; --grid:#e7eeec; --axis:#c3d1ce;
-  --side:#0b2b2e; --side-2:#12393d; --side-ink:#cfe3df; --accent:#2fc08e; --accent-ink:#0b6b4d; --accent-soft:#e3f6ef;
-  --s1:#257de0; --s2:#f47230; --s3:#00b894;
-  --good:#0aac23; --good-ink:#006c10; --warn:#fbb315; --warn-ink:#8a5a00; --crit:#dc3c3d; --crit-ink:#b02a2b;
-  --st-sold:#1c6e57; --st-res:#f2a600; --st-free:#cfdcd9;
-  --shadow:0 1px 2px rgba(14,42,43,.05),0 4px 14px rgba(14,42,43,.04);
+  --bg:#101213; --surface:#1a1713; --surface-2:#241f1a; --ink:#f4efe8; --muted:#a59b8e; --line:rgba(255,255,255,.09); --grid:rgba(255,255,255,.06); --axis:#4a4036;
+  --side:#0e0d0b; --side-2:#1f1a15; --side-ink:#cdb99d; --accent:#c9a46c; --gold-2:#e4c184; --accent-ink:#e4c184; --accent-soft:rgba(201,164,108,.13); --hot:#ff8d28;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888;
+  --good:#0aac23; --good-ink:#53c556; --warn:#fbb315; --warn-ink:#fbb315; --crit:#dc3c3d; --crit-ink:#ef7273;
+  --st-sold:#8a6d3f; --st-res:#ff8d28; --st-free:#3a332b;
+  --shadow:none; color-scheme:dark;
   --f-head:"Manrope","Inter",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0a1b1d; --surface:#122a2d; --surface-2:#173236; --ink:#e8f2f0; --muted:#93aeaa; --line:#234145; --grid:#1e3a3e; --axis:#35575b;
-  --side:#071719; --side-2:#0f2b2e; --side-ink:#b9d2ce; --accent:#3ad19e; --accent-ink:#6fe3bb; --accent-soft:#143c35;
-  --s1:#338ced; --s2:#e76624; --s3:#00a888;
-  --good-ink:#53c556; --warn-ink:#fbb315; --crit-ink:#ef7273; --st-sold:#3ab58f; --st-res:#d28e05; --st-free:#2d4b4f;
-  --shadow:none; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0a1b1d; --surface:#122a2d; --surface-2:#173236; --ink:#e8f2f0; --muted:#93aeaa; --line:#234145; --grid:#1e3a3e; --axis:#35575b;
-  --side:#071719; --side-2:#0f2b2e; --side-ink:#b9d2ce; --accent:#3ad19e; --accent-ink:#6fe3bb; --accent-soft:#143c35;
-  --s1:#338ced; --s2:#e76624; --s3:#00a888;
-  --good-ink:#53c556; --warn-ink:#fbb315; --crit-ink:#ef7273; --st-sold:#3ab58f; --st-res:#d28e05; --st-free:#2d4b4f;
-  --shadow:none; color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#f3eee6; --surface:#fffaf2; --surface-2:#f7f0e4; --ink:#1a1713; --muted:#6b6256; --line:rgba(29,24,19,.14); --grid:rgba(29,24,19,.08); --axis:#c9bda9;
+  --side:#0e0d0b; --side-2:#1f1a15; --side-ink:#cdb99d; --accent:#c9a46c; --gold-2:#a98e69; --accent-ink:#7a5a2a; --accent-soft:#f1e5cc; --hot:#ff8d28;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --good-ink:#006c10; --warn-ink:#8a5a00; --crit-ink:#b02a2b;
+  --st-sold:#8a6d3f; --st-res:#ff8d28; --st-free:#ddd2bf;
+  --shadow:0 1px 2px rgba(29,24,19,.05),0 4px 14px rgba(29,24,19,.05); color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
 h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
@@ -42,13 +37,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--side-ink);font-weight:500}
 .nav button:hover{background:var(--side-2)}
-.nav button[aria-current="true"]{background:var(--accent);color:#06281f;font-weight:600}
+.nav button[aria-current="true"]{background:var(--accent);color:#1a1305;font-weight:600}
 .nav button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.side-card{margin-top:auto;border:1px solid #1d4a4e;border-radius:12px;padding:14px;background:linear-gradient(160deg,#0f3438,#0b2b2e)}
+.side-card{margin-top:auto;border:1px solid rgba(201,164,108,.25);border-radius:12px;padding:14px;background:linear-gradient(160deg,#241f1a,#1a1713)}
 .side-card b{font-family:var(--f-head);color:#fff;font-size:15px;display:block;margin-bottom:6px}
 .side-card p{margin:0 0 10px;font-size:12px}
-.pill-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:#06281f;font-weight:600;font-size:13px}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:#1a1305;font-weight:600;font-size:13px}
 .main{min-width:0;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
 .top{display:flex;align-items:center;gap:12px}
 .search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:40px}
@@ -58,21 +53,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--warn);display:block}
 .iconbtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
 .user{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
-.avatar{width:34px;height:34px;border-radius:50%;background:var(--side);color:#fff;display:grid;place-items:center;font:700 12px var(--f-head)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--side);color:var(--accent);border:1px solid rgba(201,164,108,.4);display:grid;place-items:center;font:700 12px var(--f-head)}
 .user small{display:block;color:var(--muted);font-weight:400;font-size:11px}
-.hero{position:relative;border-radius:16px;overflow:hidden;color:#fff;background:linear-gradient(110deg,#07272b 0%,#0b3b3e 55%,#124b49 100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:240px}
+.hero{position:relative;border-radius:16px;overflow:hidden;color:#fff;background:linear-gradient(110deg,#0e0d0b 0%,#1a1713 55%,#2a2118 100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:240px}
 .hero-copy{padding:28px 28px 28px;position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a8d5ca}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .hero h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:800}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{margin:0;max-width:44ch;color:#cfe5e0;font-size:13.5px}
+.hero p{margin:0;max-width:44ch;color:#cdb99d;font-size:13.5px}
 .hero-art{position:relative;min-height:200px}
 .hero-art svg{position:absolute;inset:0;width:100%;height:100%}
-.hero-card{position:absolute;right:20px;bottom:20px;z-index:3;background:rgba(7,39,43,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:12px;padding:14px 16px;min-width:210px}
-.hero-card small{color:#b5d6cf;font-size:12px}
+.hero-card{position:absolute;right:20px;bottom:20px;z-index:3;background:rgba(14,13,11,.84);border:1px solid rgba(201,164,108,.4);backdrop-filter:blur(6px);border-radius:12px;padding:14px 16px;min-width:210px}
+.hero-card small{color:#cdb99d;font-size:12px}
 .hero-card .big{font:800 26px var(--f-head);margin:2px 0}
 .up{color:var(--good-ink);font-weight:600;font-size:12px}
-.hero .up{color:#5fe3a8}
+.hero .up{color:#e4c184}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
 .kpi{display:flex;flex-direction:column;gap:4px}
@@ -127,7 +122,7 @@ td.r,th.r{text-align:right}
 .funnel{display:flex;flex-direction:column;gap:8px}
 .fr{display:grid;grid-template-columns:130px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:12.5px}
 .fr .bar{height:22px;border-radius:5px;background:var(--surface-2)}
-.fr .bar b{border-radius:5px;background:var(--s1)}
+.fr .bar b{border-radius:5px;background:var(--accent)}
 .fr .n{text-align:right;font-weight:600}
 .fr .n small{color:var(--muted);font-weight:400}
 .drop{border:1.5px dashed var(--axis);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--surface-2);cursor:pointer}
@@ -177,7 +172,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 <div class="app">
   <aside class="side">
     <div class="logo">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 14 15 4l12 10v12H3z" fill="#2fc08e"/><path d="M11 26v-8h8v8" fill="#0b2b2e"/></svg>
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 14 15 4l12 10v12H3z" fill="#c9a46c"/><path d="M11 26v-8h8v8" fill="#0e0d0b"/></svg>
       <div>Miners Villa<small>ERP систем</small></div>
     </div>
     <nav class="nav" id="nav" aria-label="Үндсэн цэс">
@@ -207,16 +202,16 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
         <span class="eyebrow">Miners Villa · 2026 оны тайлан</span>
         <h1>Борлуулалт. Захиалга.<br><em>Нэг самбарт.</em></h1>
         <p>Хаусны борлуулалт, сошиал хандалт, вэб хүсэлт, гэрээ, санхүүгийн мэдээллийг бодит цагт хянана.</p>
-        <button class="pill-btn" data-go="sales">Борлуулалт харах <svg class="ico" style="stroke:#06281f" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+        <button class="pill-btn" data-go="sales">Борлуулалт харах <svg class="ico" style="stroke:#1a1305" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
       </div>
       <div class="hero-art">
         <svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a4c"/><stop offset="1" stop-color="#1a6a5e"/></linearGradient></defs>
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a2c"/><stop offset="1" stop-color="#8a6a42"/></linearGradient></defs>
           <rect width="520" height="260" fill="url(#sky)"/>
-          <path d="M0 170 90 120l60 36 70-60 80 70 70-46 150 62v78H0z" fill="#0b3b3e" opacity=".75"/>
-          <g fill="#06272b"><path d="M40 260v-70l50-34 50 34v70z"/><path d="M170 260v-95l62-42 62 42v95z"/><path d="M320 260v-80l54-36 54 36v80z"/><path d="M440 260v-60l44-30 44 30v60z"/></g>
+          <path d="M0 170 90 120l60 36 70-60 80 70 70-46 150 62v78H0z" fill="#2a221b" opacity=".75"/>
+          <g fill="#120f0c"><path d="M40 260v-70l50-34 50 34v70z"/><path d="M170 260v-95l62-42 62 42v95z"/><path d="M320 260v-80l54-36 54 36v80z"/><path d="M440 260v-60l44-30 44 30v60z"/></g>
           <g fill="#f6d57a" opacity=".92"><rect x="76" y="196" width="12" height="16" rx="2"/><rect x="214" y="170" width="14" height="18" rx="2"/><rect x="240" y="170" width="14" height="18" rx="2"/><rect x="214" y="206" width="14" height="18" rx="2"/><rect x="360" y="196" width="12" height="16" rx="2"/><rect x="470" y="212" width="12" height="14" rx="2"/></g>
-          <rect y="238" width="520" height="22" fill="#05201f"/>
+          <rect y="238" width="520" height="22" fill="#0b0907"/>
         </svg>
         <div class="hero-card"><small>Нийт гэрээний дүн</small><div class="big num" id="heroTotal">—</div><span class="up" id="heroSub"></span></div>
       </div>
@@ -229,7 +224,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <div class="grid2">
         <div class="card">
           <div class="ch"><div><h3>Сарын борлуулалтын орлого</h3><p>Сая ₮ · гэрээ байгуулсан сараар</p></div>
-            <div class="legend"><span><i style="background:var(--s1)"></i>Гүйцэтгэл</span><span><i style="background:var(--axis)"></i>Төлөвлөгөө</span></div></div>
+            <div class="legend"><span><i style="background:var(--accent)"></i>Гүйцэтгэл</span><span><i style="background:var(--axis)"></i>Төлөвлөгөө</span></div></div>
           <div class="chart" id="revChart"></div>
         </div>
         <div class="card">
@@ -388,7 +383,7 @@ function barChart(host,o){
   o.values.forEach(function(v,i){var x=L+bw*i+(bw-w)/2,h=ih*v/mx;
     s+='<g data-tip="<b>'+o.labels[i]+'</b><br>Гүйцэтгэл: <b>'+n0(v)+' сая ₮</b><br>'+o.units[i]+' хаус<br>Төлөвлөгөө: '+n0(o.target[i])+' сая ₮">'+
     '<rect x="'+(L+bw*i)+'" y="'+T+'" width="'+bw+'" height="'+ih+'" fill="transparent"/>'+
-    (h>0?'<path d="M'+x+" "+(T+ih)+"V"+(ys(v)+4)+"a4 4 0 0 1 4 -4h"+(w-8)+"a4 4 0 0 1 4 4V"+(T+ih)+'Z" fill="var(--s1)"/>':"")+'</g>';
+    (h>0?'<path d="M'+x+" "+(T+ih)+"V"+(ys(v)+4)+"a4 4 0 0 1 4 -4h"+(w-8)+"a4 4 0 0 1 4 4V"+(T+ih)+'Z" fill="var(--accent)"/>':"")+'</g>';
     s+='<text x="'+(L+bw*i+bw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+(i+1)+'</text>'});
   var d=o.target.map(function(v,i){return(i?"L":"M")+(L+bw*i+bw/2)+" "+ys(v)}).join("");
   s+='<path d="'+d+'" fill="none" stroke="var(--axis)" stroke-width="2" stroke-dasharray="5 4"/></svg>';
@@ -421,7 +416,7 @@ var reach30=sum(soc.reach.fb)+sum(soc.reach.ig),visits30=sum(webVisits),req30=su
 function renderKpis(){
   var c=[
     {t:"Зарагдсан хаус",v:sold.length,u:" / 40",sub:pct(sold.length,40)+"% зарагдсан",sp:unitsM,col:"var(--accent)",ic:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>'},
-    {t:"Борлуулалтын орлого",v:(contractTotal/1000).toFixed(2),u:" тэрбум ₮",sub:"Төлөвлөгөөний "+pct(sold.length,30)+"%",sp:revM,col:"var(--s1)",ic:'<path d="M3 20h18M6 16V9m6 7V5m6 11v-6"/>'},
+    {t:"Борлуулалтын орлого",v:(contractTotal/1000).toFixed(2),u:" тэрбум ₮",sub:"Төлөвлөгөөний "+pct(sold.length,30)+"%",sp:revM,col:"var(--gold-2)",ic:'<path d="M3 20h18M6 16V9m6 7V5m6 11v-6"/>'},
     {t:"Сошиал хүрэлт (30х)",v:n0(reach30/1000),u:" мянга",sub:"Facebook + Instagram",sp:soc.reach.fb.map(function(v,i){return v+soc.reach.ig[i]}),col:"var(--s2)",ic:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>'},
     {t:"Шинэ хүсэлт (30х)",v:req30,u:" хүсэлт",sub:n0(visits30)+" зочноос",sp:webReq,col:"var(--s3)",ic:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'}];
   $("#kpis").innerHTML=c.map(function(k){return'<div class="card kpi"><div class="kpi-h"><span class="kpi-i"><svg viewBox="0 0 24 24">'+k.ic+'</svg></span>'+k.t+'</div><div class="v num">'+k.v+'<small>'+k.u+'</small></div><div class="sub">'+k.sub+'</div>'+spark(k.sp,k.col)+'</div>'}).join("");
@@ -442,7 +437,7 @@ function renderHouses(){
   var c={S:0,R:0,F:0};houses.forEach(function(h){c[h.status]++});
   var cols={S:"var(--st-sold)",R:"var(--st-res)",F:"var(--st-free)"},tot=40,r=52,C=2*Math.PI*r,off=0,seg="";
   ["S","R","F"].forEach(function(k){var l=C*c[k]/tot;seg+='<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+cols[k]+'" stroke-width="18" stroke-dasharray="'+Math.max(0,l-2)+" "+(C-Math.max(0,l-2))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>';off+=l});
-  $("#donut").innerHTML='<svg viewBox="0 0 140 140" role="img" aria-label="Төлөвийн хуваарилалт">'+seg+'<text x="70" y="68" text-anchor="middle" style="font:800 22px var(--f-head);fill:var(--ink)">'+pct(c.S,tot)+'%</text><text x="70" y="86" text-anchor="middle" style="font-size:11px">зарагдсан</text></svg><div class="dl">'+["S","R","F"].map(function(k){return'<div><i style="background:'+cols[k]+'"></i>'+SL[k]+"<b class=num>"+c[k]+"</b></div>"}).join("")+"</div>";
+  $("#donut").innerHTML='<svg viewBox="0 0 140 140" role="img" aria-label="Төлөвийн хуваарилалт">'+seg+'<text x="70" y="68" text-anchor="middle" style="font:800 22px var(--f-head);fill:var(--ink)">'+pct(c.S,tot)+'%</text><text x="70" y="86" text-anchor="middle" style="font-size:11px;fill:var(--muted)">зарагдсан</text></svg><div class="dl">'+["S","R","F"].map(function(k){return'<div><i style="background:'+cols[k]+'"></i>'+SL[k]+"<b class=num>"+c[k]+"</b></div>"}).join("")+"</div>";
   $("#typeCards").innerHTML=Object.keys(TYPES).map(function(t){var T=TYPES[t],a=houses.filter(function(h){return h.type===t}),s=a.filter(function(h){return h.status==="S"}).length,r=a.filter(function(h){return h.status==="R"}).length,f=a.length-s-r;
     return'<div class="card type"><div class="t"><b>'+T.name+'</b><small>'+T.area+" м²</small></div><div class=num style='font-size:13px'>"+n0(T.price)+' сая ₮</div><div class="stack"><i style="flex:'+s+';background:var(--st-sold)"></i><i style="flex:'+r+';background:var(--st-res)"></i><i style="flex:'+f+';background:var(--st-free)"></i></div><small>'+s+" зарагдсан · "+r+" захиалсан · "+f+" сул</small></div>"}).join("")}
 
@@ -518,7 +513,7 @@ function renderApi(){
 
 /* ---------- nav, theme, search ---------- */
 $$("[data-go]").forEach(function(b){b.addEventListener("click",function(){var el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});$$("#nav button").forEach(function(x){x.setAttribute("aria-current",String(x.dataset.go===b.dataset.go))})})});
-$("#theme").addEventListener("click",function(){var r=document.documentElement,cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");r.setAttribute("data-theme",cur==="dark"?"light":"dark")});
+$("#theme").addEventListener("click",function(){var r=document.documentElement,cur=r.getAttribute("data-theme")||"dark";r.setAttribute("data-theme",cur==="dark"?"light":"dark")});
 $("#q").addEventListener("keydown",function(e){if(e.key!=="Enter")return;var v=e.target.value.trim(),m=v.match(/\d+/);if(m&&+m[0]>=1&&+m[0]<=40){var t=$$(".house")[+m[0]-1];$("#houses").scrollIntoView({block:"start"});t.focus();var r=t.getBoundingClientRect();showTip(t.getAttribute("data-tip"),r.left+r.width/2,r.top)}});
 
 renderKpis();renderSales();renderHouses();renderSocial("reach");renderChat();renderWeb();renderFinance(ledgerFromSample(),"Жишээ өгөгдөл");renderContracts();renderApi();
