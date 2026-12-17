@@ -289,7 +289,7 @@ section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hbg img{transition:none!important}#catalog *,#contact *{scroll-behavior:auto!important}}
 @media(max-width:760px){.mv-model-strip{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:110px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px}.mv-model-tile{scroll-snap-align:start}.mv-model-tile:focus-visible{outline-offset:0}}
 </style>
-<link rel="stylesheet" href="../assets/contracts/contract.css?v=2"></head><body><nav>
+<link rel="stylesheet" href="../assets/contracts/contract.css?v=3"></head><body><nav>
   <a class="logo" href="#top"><b>◆</b> MINERS VILLA</a>
   <div class="links"><a href="#xp">Хотхоны 3D</a><a href="#plan">Генплан</a><a href="#catalog">Загварууд</a><a href="#floors">План, талбай</a><a href="#contact">Холбоо</a></div>
   <details class="mv-menu"><summary>Цэс</summary><div><a href="#xp">Хотхоны 3D</a><a href="#plan">Генплан</a><a href="#catalog">Загварууд</a><a href="#interior">Давхрын 3D</a><a href="#floors">План, талбай</a><a href="#contact">Холбоо</a><a href="../index.html">Luxwood нүүр</a></div></details><a class="btn pri" href="#catalog">Загвар сонгох</a>
@@ -358,6 +358,8 @@ section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead
       <label for="mvc-price">Жишээ нийт үнэ (₮)<input id="mvc-price" type="number" inputmode="numeric" required min="1" max="999999999999" step="1" placeholder="500000000"></label>
       <label for="mvc-mode">Төлбөрийн хэлбэр<select id="mvc-mode"></select></label>
       <div id="mvc-schedule" aria-live="polite"></div>
+      <div class="mvc-timing"><strong>Ажлын 3 өдрийн дотор</strong><p>Бодит хүсэлт илгээсний дараа оффист ирж гэрээгээ баталгаажуулан урьдчилгаа буюу эхний төлбөрөө төлнө. 100%-ийн нөхцөлд нийт дүнг төлнө.</p><p id="mvc-deadline"></p></div>
+      <div id="mvc-dates" hidden><p class="note">Дараагийн төлбөр, зээл эсвэл бартерын санал болгож буй огноогоо оруулна уу.</p><div id="mvc-date-inputs"></div><button type="button" class="btn" id="mvc-date-example">Жишээ огноо бөглөх</button></div>
       <div id="mvc-loan-fields" hidden><label for="mvc-bank">Банк сонгох<select id="mvc-bank"><option value="">Банк сонгоно уу</option></select></label><p class="note">Банкны зээлийн үндсэн дүнг харуулна. Хүү, хугацаа, сарын төлөлт тооцоогүй.</p></div>
       <div id="mvc-barter-fields" hidden>
         <label for="mvc-barter">Бартерын санал<select id="mvc-barter"><option value="">Төрлөө сонгоно уу</option></select></label>
@@ -371,12 +373,12 @@ section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead
     <output id="mv-review" tabindex="-1" hidden aria-live="polite"></output>
   </form>
 </div></section>
-<dialog id="mvc-contract" aria-labelledby="mvc-contract-title"><header class="mvc-doc-header"><span>MINERS VILLA · ДЕМО НООРОГ</span><form method="dialog"><button class="btn">Хаах</button></form></header><h2 id="mvc-contract-title">Үл хөдлөх эд хөрөнгө худалдах, худалдан авах гэрээ</h2><p class="mvc-draft-note">Танилцах зориулалттай загвар. Албан ёсны гэрээ биш, гарын үсэг зурахгүй.</p><p class="mvc-meta">Гэрээний дугаар: [____] · Огноо: [____] · Үйлдсэн газар: [____]</p><ol id="mvc-terms"></ol><section class="mvc-signatures"><h3>Гарын үсгийн хэсэг · жишээ</h3><p>Худалдагч: [нэр, албан тушаал] __________________</p><p>Худалдан авагч: [нэр] __________________</p></section></dialog>
+<dialog id="mvc-contract" aria-labelledby="mvc-contract-title"><header class="mvc-doc-header"><span>MINERS VILLA · ДЕМО НООРОГ</span><form method="dialog"><button class="btn">Хаах</button></form></header><h2 id="mvc-contract-title">Үл хөдлөх эд хөрөнгө худалдах, худалдан авах гэрээ</h2><p class="mvc-draft-note">Танилцах зориулалттай загвар. Албан ёсны гэрээ биш, гарын үсэг зурахгүй.</p><p class="mvc-meta">Гэрээний дугаар: [____] · Огноо: [____] · Үйлдсэн газар: [____]</p><ol id="mvc-terms"></ol><section class="mvc-signatures"><h3>Хавсралтууд</h3><p>1. Сонгосон байршлын генплан. 2. Сонгосон хаусны зураг. 3. Огноотой төлбөрийн хуваарь. Хүсэлт бүртгэсний дараа зураг, тооцоо нь Word ноорогт хавсарна.</p></section><section class="mvc-signatures"><h3>Гарын үсгийн хэсэг · жишээ</h3><p>Худалдагч: [нэр, албан тушаал] __________________</p><p>Худалдан авагч: [нэр] __________________</p></section></dialog>
 <dialog id="mv-sheet-modal" style="width:min(94vw,1000px);max-height:92vh;border:1px solid #9b9285;border-radius:14px;padding:12px;background:#f5f1e9;color:#211b17"><form method="dialog"><button class="btn" aria-label="Планыг хаах">Хаах</button></form><img alt="" style="width:100%;margin-top:10px"></dialog>
 <footer><span>Орхон аймаг, Баянөндөр сум · Miners Villa төсөл</span><span>Зураг, талбайн мэдээлэл: төслийн танилцуулга</span></footer>
 <div class="lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
-<script src="../assets/contracts/contracts.js?v=2"></script><script src="../assets/contracts/buyer-contract.js?v=2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+<script src="../assets/contracts/contracts.js?v=3"></script><script src="../assets/contracts/buyer-contract.js?v=3"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const fmt=n=>n.toFixed(2);
 const R=(a,b)=>[a,b];
 const TYPES=[
@@ -1322,7 +1324,7 @@ byId('mv-go-contact').addEventListener('click',()=>{
 });
 byId('fp').addEventListener('input',e=>{e.target.setCustomValidity('');dismissReview();});
 byId('fn').addEventListener('input',dismissReview);
-installMVContractBuyer(()=>draft&&location?{model:name(draft),area:fmtArea(draft.area),location:location.title}:null);
+installMVContractBuyer(()=>draft&&location?{model:name(draft),area:fmtArea(draft.area),location:location.title,mapX:location.x,mapY:location.y,mapAsset:assetURL('img/map.jpg'),houseAsset:assetURL('img/'+draft.img+'_render.jpg')}:null);
 window.addEventListener('hashchange',syncHash);
 renderModel(typelist[0].id,false);syncHash();
 })();
