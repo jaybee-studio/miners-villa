@@ -146,6 +146,29 @@ td.r,th.r{text-align:right}
 .api p{margin:0;color:var(--muted);font-size:12px}
 .note{font-size:12px;color:var(--muted)}
 .foot{border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.model{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.mph{aspect-ratio:16/9;background:var(--surface-2);display:grid;place-items:center;color:var(--muted);font-size:12px}
+.mph img{width:100%;height:100%;object-fit:cover;display:block}
+.mb{padding:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mb .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;width:100%}
+.mb .t b{font:800 18px var(--f-head)}
+.mb small{color:var(--muted);font-size:12px}
+.plines{display:flex;flex-direction:column;gap:3px;font-size:12.5px;width:100%}
+.plines span{display:flex;justify-content:space-between;gap:8px}
+.plines b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:13px}
+.cl li{position:relative;padding-left:20px}
+.cl li:before{content:"";position:absolute;left:2px;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.cl.warn{grid-template-columns:minmax(0,1fr)}
+.cl.warn li:before{background:var(--warn)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;background:var(--surface-2)}
+.gallery figcaption{font-size:11.5px;color:var(--muted);margin-top:4px}
+.kv{display:flex;flex-direction:column;gap:10px}
+.kv small{display:block;color:var(--muted);font-size:12px}
+.kv b{font-weight:600;font-size:13px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:1100px){.kpis,.api{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.fin-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr)}
@@ -157,6 +180,7 @@ td.r,th.r{text-align:right}
   .user div{display:none}
 }
 @media (max-width:560px){
+  .cl{grid-template-columns:minmax(0,1fr)}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpis,.api,.types{grid-template-columns:minmax(0,1fr)}
   .fin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fr{grid-template-columns:96px minmax(0,1fr) 84px}
@@ -192,7 +216,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
   <main class="main">
     <div class="top">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Хаус, худалдан авагч, гэрээний дугаар хайх…" aria-label="Хайх"></label>
-      <span class="chip hide-s"><i></i>Жишээ өгөгдөл · API холбоогүй</span>
+      <span class="chip hide-s"><i></i>Борлуулалт жишээ · хаусны мэдээлэл ботоос</span>
       <button class="iconbtn" id="theme" aria-label="Загвар солих" title="Харанхуй / гэрэл"><svg class="ico" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
       <div class="user"><span class="avatar">JB</span><div>JayBee<small>Админ</small></div></div>
     </div>
@@ -220,7 +244,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
     <div class="kpis" id="kpis"></div>
 
     <section class="sec" id="sales">
-      <div class="sec-h"><div><h2>Хаусны борлуулалт</h2><p>2026 оны сараар, төлөвлөгөөтэй харьцуулсан орлого</p></div><span class="chip" id="planChip"></span></div>
+      <div class="sec-h"><div><h2>Хаусны борлуулалт</h2><p>2026 оны сараар, төлөвлөгөөтэй харьцуулсан орлого · жишээ тоо</p></div><span class="chip" id="planChip"></span></div>
       <div class="grid2">
         <div class="card">
           <div class="ch"><div><h3>Сарын борлуулалтын орлого</h3><p>Сая ₮ · гэрээ байгуулсан сараар</p></div>
@@ -235,13 +259,17 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
     </section>
 
     <section class="sec" id="houses">
-      <div class="sec-h"><div><h2>Хаусны нөөц</h2><p>40 хаус · төлөв бүрийг хулганаар заавал дэлгэрэнгүй гарна</p></div>
-        <div class="legend"><span><i style="background:var(--st-sold)"></i>Зарагдсан</span><span><i style="background:var(--st-res)"></i>Захиалсан</span><span><i style="background:var(--st-free)"></i>Сул</span></div></div>
+      <div class="sec-h"><div><h2>Хаусны загвар ба төслийн мэдээлэл</h2><p id="knMeta">Ботын knowledge.json-оос</p></div><span class="chip"><i></i>Үнэ, үлдэгдэл баталгаажаагүй</span></div>
+      <div class="types" id="models"></div>
       <div class="grid2">
-        <div class="card"><div class="houses" id="houseGrid"></div></div>
-        <div class="card"><div class="ch"><div><h3>Төлөвийн хуваарилалт</h3><p>Нийт 40 хаус</p></div></div><div class="donut-wrap" id="donut"></div></div>
+        <div class="card"><div class="ch"><div><h3>Төслийн мэдээлэл</h3><p id="projLine"></p></div></div><ul class="cl" id="features"></ul><div class="gallery" id="gallery"></div></div>
+        <div class="card"><div class="ch"><div><h3>Холбоо барих</h3><p>Борлуулалтын оффис</p></div></div><div id="contact" class="kv"></div>
+          <div class="ch" style="margin-top:16px"><div><h3>Шинэчлэн баталгаажуулах</h3><p>Ботын мэдээлэлд "баталгаажаагүй" гэж тэмдэглэсэн</p></div></div><ul class="cl warn" id="todo"></ul></div>
       </div>
-      <div class="types" id="typeCards"></div>
+      <div class="grid2">
+        <div class="card"><div class="ch"><div><h3>Дэд бүтэц ба орчин</h3><p>Сургууль, цэцэрлэг, инженерийн шугам</p></div></div><div id="infra"></div></div>
+        <div class="card"><div class="ch"><div><h3>Барилга ба нөхцөл</h3><p>Фасад, террас, үйлчилгээний талбай</p></div></div><div id="build" class="kv"></div></div>
+      </div>
     </section>
 
     <section class="sec" id="social">
@@ -314,7 +342,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <div class="api" id="apiCards"></div>
     </section>
 
-    <div class="foot"><span>© 2026 Miners Villa · JayBee</span><span>Бүх тоо жишээ. Бодит API холбосны дараа автоматаар шинэчлэгдэнэ.</span></div>
+    <div class="foot"><span>© 2026 Miners Villa · JayBee</span><span>Борлуулалт, сошиал, санхүүгийн тоо жишээ. Хаусны загвар, төслийн мэдээлэл ботын knowledge.json-оос.</span></div>
   </main>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
@@ -332,13 +360,16 @@ function pct(a,b){return b?Math.round(a/b*100):0}
 var MON=["1 сар","2 сар","3 сар","4 сар","5 сар","6 сар","7 сар","8 сар","9 сар","10 сар","11 сар","12 сар"];
 
 /* ---------- sample data ---------- */
-var TYPES={A:{name:"A · 2 өрөө",area:96,price:285,n:14,st:"SSSSSSSSSSSRFF"},B:{name:"B · 3 өрөө",area:128,price:365,n:14,st:"SSSSSSSSRRRFFF"},C:{name:"C · 4 өрөө",area:172,price:475,n:8,st:"SSSRRFFF"},D:{name:"D · Премиум",area:220,price:640,n:4,st:"FFFF"}};
+var TYPES={"М":{name:"Мульт хаус"},"Т":{name:"Таун хаус"}};
+var M_AREAS=[125.21,136.42,142,160,178,189.5,198.52],T_AREAS=[213.33,267.48];
 var SALE_M=[1,1,2,3,3,4,5,5,6,6,6,7,7,8,8,8,9,9,10,10,11,12];
 var MGR=["Б.Тэмүүлэн","Д.Номин","Э.Ганзориг"];
-var houses=[],id=0,k=0;
-Object.keys(TYPES).forEach(function(t){var T=TYPES[t];for(var i=0;i<T.n;i++){id++;var s=T.st[i],h={id:id,type:t,area:T.area,price:T.price,status:s,month:0,paid:0,mgr:""};
-  if(s==="S"){h.month=SALE_M[k];h.mgr=MGR[k%3];h.paid=h.price*(k%4===0?.7:k%5===0?.85:1);k++}
-  else if(s==="R"){h.paid=h.price*.1}
+var houses=[],k=0;
+[["М",30,"SSSSSSSSSSSSSSSSSRRRRRFFFFFFFF"],["Т",10,"SSSSSRFFFF"]].forEach(function(g){for(var n=0;n<g[1];n++){
+  var area=g[0]==="М"?M_AREAS[n%M_AREAS.length]:T_AREAS[n%2],price=Math.round(area*(area<=136.42?5.8:5.5)),st=g[2][n];
+  var h={id:houses.length+1,type:g[0],area:area,price:price,status:st,month:0,paid:0,mgr:""};
+  if(st==="S"){h.month=SALE_M[k];h.mgr=MGR[k%3];h.paid=h.price*(k%4===0?.7:k%5===0?.85:1);k++}
+  else if(st==="R"){h.paid=h.price*.1}
   houses.push(h)}});
 var PLAN_UNITS=2.5;
 
@@ -431,16 +462,41 @@ function renderSales(){
   $("#mgrTable").innerHTML="<tr><th>Менежер</th><th class=r>Хаус</th><th class=r>Орлого</th><th>Хувь</th></tr>"+rows.map(function(r){var p=pct(r.c,tot);return"<tr><td>"+r.n+'</td><td class="r num">'+r.c+'</td><td class="r num">'+n0(r.v)+' сая</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar" style="flex:1"><b style="width:'+p+'%"></b></div><span class="num">'+p+"%</span></div></td></tr>"}).join("")}
 
 /* ---------- houses ---------- */
-var SL={S:"Зарагдсан",R:"Захиалсан",F:"Сул"};
-function renderHouses(){
-  $("#houseGrid").innerHTML=houses.map(function(h){return'<div class="house '+h.status+'" tabindex="0" data-tip="<b>Хаус №'+h.id+'</b> · '+TYPES[h.type].name+'<br>'+h.area+' м² · '+n0(h.price)+' сая ₮<br>'+SL[h.status]+(h.mgr?" · "+h.mgr:"")+'">'+h.id+"</div>"}).join("");
-  var c={S:0,R:0,F:0};houses.forEach(function(h){c[h.status]++});
-  var cols={S:"var(--st-sold)",R:"var(--st-res)",F:"var(--st-free)"},tot=40,r=52,C=2*Math.PI*r,off=0,seg="";
-  ["S","R","F"].forEach(function(k){var l=C*c[k]/tot;seg+='<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+cols[k]+'" stroke-width="18" stroke-dasharray="'+Math.max(0,l-2)+" "+(C-Math.max(0,l-2))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>';off+=l});
-  $("#donut").innerHTML='<svg viewBox="0 0 140 140" role="img" aria-label="Төлөвийн хуваарилалт">'+seg+'<text x="70" y="68" text-anchor="middle" style="font:800 22px var(--f-head);fill:var(--ink)">'+pct(c.S,tot)+'%</text><text x="70" y="86" text-anchor="middle" style="font-size:11px;fill:var(--muted)">зарагдсан</text></svg><div class="dl">'+["S","R","F"].map(function(k){return'<div><i style="background:'+cols[k]+'"></i>'+SL[k]+"<b class=num>"+c[k]+"</b></div>"}).join("")+"</div>";
-  $("#typeCards").innerHTML=Object.keys(TYPES).map(function(t){var T=TYPES[t],a=houses.filter(function(h){return h.type===t}),s=a.filter(function(h){return h.status==="S"}).length,r=a.filter(function(h){return h.status==="R"}).length,f=a.length-s-r;
-    return'<div class="card type"><div class="t"><b>'+T.name+'</b><small>'+T.area+" м²</small></div><div class=num style='font-size:13px'>"+n0(T.price)+' сая ₮</div><div class="stack"><i style="flex:'+s+';background:var(--st-sold)"></i><i style="flex:'+r+';background:var(--st-res)"></i><i style="flex:'+f+';background:var(--st-free)"></i></div><small>'+s+" зарагдсан · "+r+" захиалсан · "+f+" сул</small></div>"}).join("")}
-
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function loadKnowledge(){
+  fetch("knowledge.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(renderKnowledge).catch(function(){
+    $("#knMeta").textContent="knowledge.json уншигдсангүй. Сайт дээрээс (GitHub Pages) нээж үзнэ үү.";$("#models").innerHTML=""})}
+function renderKnowledge(K){
+  $("#knMeta").textContent="Ботын knowledge.json · "+K.reviewed_on+"-нд шинэчилсэн · нэг удаа хуулсан";
+  var P=(K.pricing&&K.pricing.previous_information)||[];
+  var defs=[["multi_house","img/mult.jpg"],["townhouse","img/townhouse-266.jpg"],["single_house",""],["twin_house",""]];
+  $("#models").innerHTML=defs.map(function(d){var m=K.models[d[0]];if(!m)return"";
+    var area=m.areas_m2?m.areas_m2.map(function(x){return x.toFixed(2)}).join(" · ")+" м²":m.area_range_m2?m.area_range_m2.min.toFixed(2)+"–"+m.area_range_m2.max.toFixed(2)+" м²":"Талбай заагаагүй";
+    var lines=P.filter(function(p){return p.model===m.name&&(p.price_from_mnt||p.price_per_m2_mnt)}).map(function(p){return"<span>"+esc(p.condition)+"<b>"+n0(p.price_from_mnt||p.price_per_m2_mnt)+" "+esc(p.unit)+"</b></span>"}).join("");
+    var done=/дууссан/i.test(m.availability_note||"");
+    return'<div class="card model"><div class="mph">'+(d[1]?'<img src="'+d[1]+'" alt="'+esc(m.name)+'" loading="lazy" width="1200" height="714">':"Зураг байхгүй")+'</div><div class="mb"><div class="t"><b>'+esc(m.name)+"</b><small class=num>"+esc(area)+'</small></div><span class="badge"><i style="background:'+(done?"var(--crit)":"var(--warn)")+'"></i>'+(done?"Дууссан · хуучин мэдээлэл":"Үлдэгдэл баталгаажаагүй")+"</span>"+(lines?'<div class="plines"><small>Өмнөх үнэ (баталгаажаагүй)</small>'+lines+"</div>":"")+"<small>"+esc(m.availability_note||"")+"</small></div></div>"}).join("");
+  var pr=K.project||{};
+  $("#projLine").textContent=pr.name+" · "+pr.land_area+" · "+(pr.location||"");
+  $("#features").innerHTML=(pr.features||[]).map(function(f){return"<li>"+esc(f)+"</li>"}).join("");
+  var G=[["general","Ерөнхий дүр"],["general-plan","Ерөнхий төлөвлөгөө"],["green-garden","Террас, тохижилт"],["landscaping","Олон нийтийн схем"],["sports-plan","Тохижилт"],["relaxation","Амрах талбай"]];
+  $("#gallery").innerHTML=G.map(function(g){return'<figure><img src="img/'+g[0]+'.jpg" alt="'+g[1]+'" loading="lazy" width="1200" height="714"><figcaption>'+g[1]+"</figcaption></figure>"}).join("");
+  var S=K.sales||{};
+  $("#contact").innerHTML="<div><small>Оффис</small><b>"+esc(S.office||"")+"</b></div><div><small>Утас</small><b class=num>"+(S.phones||[]).map(esc).join(" · ")+"</b></div>";
+  var T=[];
+  if(K.pricing&&K.pricing.status)T.push("Үнэ: "+K.pricing.status);
+  if(K.payment&&K.payment.status)T.push("Төлбөр: "+K.payment.status);
+  if(K.parking&&K.parking.status)T.push("Зогсоол: "+K.parking.status);
+  var c=K.construction||{};
+  if(c.interior_work)T.push("Дотоод засал: "+c.interior_work.status+" ("+c.interior_work.previous_information+")");
+  if(c.overall_completion)T.push("Ашиглалтад оруулах хугацаа: "+c.overall_completion.status+" ("+c.overall_completion.previous_information+")");
+  if(K.terrace&&K.terrace.pricing_status)T.push("Террас: "+K.terrace.pricing_status);
+  $("#todo").innerHTML=T.map(function(t){return"<li>"+esc(t)+"</li>"}).join("");
+  var nf=K.nearby_facilities||{};
+  $("#infra").innerHTML='<div class="chips">'+((K.infrastructure&&K.infrastructure.items)||[]).map(function(x){return'<span class="badge">'+esc(x)+"</span>"}).join("")+"</div>"+
+    '<div class="tw" style="margin-top:12px"><table><tr><th>Байгууламж</th><th class=r>Багтаамж</th><th>Байршил</th><th>Өмнөх зорилт</th></tr>'+Object.keys(nf).map(function(k2){var f=nf[k2];return"<tr><td>"+esc(f.type)+'</td><td class="r num">'+esc(f.capacity_children)+' хүүхэд</td><td>'+esc(f.location)+"</td><td>"+esc(f.previous_target_year)+" он</td></tr>"}).join("")+"</table></div>"+
+    '<p class="note" style="margin:8px 0 0">'+esc(((nf.school||{}).funding)||"")+" · барилгын явцыг баталгаажуулах шаардлагатай</p>";
+  var rows=[];if(c.facade)rows.push(["Фасад",c.facade]);if(K.terrace)rows.push(["Террас",K.terrace.description+" "+(K.terrace.pricing_rule_previous||"")]);if(K.commercial_space)rows.push(["Үйлчилгээний талбай",K.commercial_space.location+" "+(K.commercial_space.price_status||"")]);
+  $("#build").innerHTML=rows.map(function(r){return"<div><small>"+esc(r[0])+"</small><b>"+esc(r[1])+"</b></div>"}).join("")}
 /* ---------- social ---------- */
 var MET={reach:"Өдөр тутмын хүрэлт",eng:"Өдөр тутмын оролцоо (like, сэтгэгдэл, хуваалцсан)",clicks:"Линк дарсан тоо"};
 function renderSocial(m){
@@ -514,9 +570,9 @@ function renderApi(){
 /* ---------- nav, theme, search ---------- */
 $$("[data-go]").forEach(function(b){b.addEventListener("click",function(){var el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});$$("#nav button").forEach(function(x){x.setAttribute("aria-current",String(x.dataset.go===b.dataset.go))})})});
 $("#theme").addEventListener("click",function(){var r=document.documentElement,cur=r.getAttribute("data-theme")||"dark";r.setAttribute("data-theme",cur==="dark"?"light":"dark")});
-$("#q").addEventListener("keydown",function(e){if(e.key!=="Enter")return;var v=e.target.value.trim(),m=v.match(/\d+/);if(m&&+m[0]>=1&&+m[0]<=40){var t=$$(".house")[+m[0]-1];$("#houses").scrollIntoView({block:"start"});t.focus();var r=t.getBoundingClientRect();showTip(t.getAttribute("data-tip"),r.left+r.width/2,r.top)}});
+$("#q").addEventListener("keydown",function(e){if(e.key!=="Enter")return;var v=e.target.value.trim().toLowerCase();if(!v)return;var t=$$(".model").filter(function(c){return c.textContent.toLowerCase().indexOf(v)>=0})[0];if(t){t.scrollIntoView({block:"center"});t.style.outline="2px solid var(--accent)";setTimeout(function(){t.style.outline=""},1800)}});
 
-renderKpis();renderSales();renderHouses();renderSocial("reach");renderChat();renderWeb();renderFinance(ledgerFromSample(),"Жишээ өгөгдөл");renderContracts();renderApi();
+renderKpis();renderSales();loadKnowledge();renderSocial("reach");renderChat();renderWeb();renderFinance(ledgerFromSample(),"Жишээ өгөгдөл");renderContracts();renderApi();
 })();
 </script>
 </body>
