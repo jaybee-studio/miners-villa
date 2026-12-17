@@ -4,10 +4,12 @@ function installMVContractBuyer(getSelection){
  const options=(obj,values)=>values.forEach(([v,label])=>obj.add(new Option(label,v)));
  options(find('mode'),Object.entries(C.modes).map(([v,[l]])=>[v,l]));
  options(find('bank'),C.banks.map(v=>[v,v]));options(find('barter'),C.types.map(v=>[v,v]));
- for(const [title,body] of C.terms){
-  const item=document.createElement('li'),strong=document.createElement('strong');
-  strong.textContent=title;item.append(strong,document.createElement('br'),body);find('terms').append(item);
- }
+ C.terms.forEach(([title,clauses],i)=>{
+  const item=document.createElement('li'),heading=document.createElement('h3');
+  heading.textContent=(i+1)+'. '+title;item.append(heading);
+  clauses.forEach((line,j)=>{const p=document.createElement('p');p.textContent=(i+1)+'.'+(j+1)+'. '+line;item.append(p)});
+  find('terms').append(item);
+ });
  const total=()=>Number(find('price').value);
  function sync(){
   const mode=find('mode').value,loan=mode==='loan',barter=mode==='barter';

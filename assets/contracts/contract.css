@@ -18,3 +18,6 @@
 #mv-contracts .mvc-preview-images img{width:88px;height:72px;object-fit:cover;border-radius:8px}
 
 #contact form a{color:#eed4a2;text-decoration:underline}#mv-contracts .mvc-request p{margin:.45em 0}#mv-contracts #mvc-inbox{color:var(--ink)}
+
+#form .mvc-phone-note{border:1px solid #ddc18c70;background:#473d2940;color:#f1e4ca;border-radius:8px;padding:.7rem .85rem;font-size:.9rem;line-height:1.55}#form .mvc-phone-note strong{display:block;color:#f5dcac}
+#mvc-contract{padding-top:0}#mvc-contract .mvc-doc-header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.65rem 0;background:#192820;border-bottom:1px solid #d1b47b55;z-index:1}#mvc-contract .mvc-doc-header span,#mvc-contract .mvc-meta{font-size:.85rem;color:#ecd7ad}#mvc-contract h2{margin:1rem 0;font-size:clamp(1.35rem,4vw,2rem)}#mvc-terms{list-style:none;padding:0;margin:1.2rem 0}#mvc-terms>li{padding:1rem 0;border-top:1px solid #d1b47b42}#mvc-terms h3,.mvc-signatures h3{margin:0 0 .55rem;color:#edd5a8;font-size:1.05rem}#mvc-terms p,#mvc-contract p{line-height:1.6;margin:.55rem 0}#mvc-contract .mvc-draft-note{background:#d1b47b19;padding:.6rem .8rem;border-radius:6px}.mvc-signatures{border-top:1px solid #d1b47b55;padding-top:.9rem}

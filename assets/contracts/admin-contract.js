@@ -32,12 +32,15 @@ function wordContract(r){
  const C=window.MVContract,w='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
  const clean=s=>xml(s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,''));
  const para=(s,style='')=>'<w:p>'+(style?'<w:pPr><w:pStyle w:val="'+style+'"/></w:pPr>':'')+s.split(/\r?\n/).map((x,i)=>(i?'<w:r><w:br/></w:r>':'')+'<w:r><w:t xml:space="preserve">'+clean(x)+'</w:t></w:r>').join('')+'</w:p>';
- const headings=['Гэрээний ноорог', 'Сонголт ба төлбөр', 'Жишээ нөхцөл'];
+ const headings=['Үл хөдлөх эд хөрөнгө худалдах, худалдан авах гэрээ', 'Сонголт ба төлбөр', 'Гэрээний жишиг заалтууд'];
  const styles=decl+'<w:styles xmlns:w="'+w+'"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:pPr><w:keepNext/></w:pPr><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:pPr><w:keepNext/><w:spacing w:before="180" w:after="90"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="30"/></w:rPr></w:style></w:styles>';
  const doc=decl+'<w:document xmlns:w="'+w+'"><w:body>'+para(headings[0],'Title')+
- para('MINERS VILLA · ДЕМО · Албан ёсны гэрээ биш')+
+ para('MINERS VILLA · ДЕМО НООРОГ · ГАРЫН ҮСЭГ ЗУРАХГҮЙ')+
+ para('Гэрээний дугаар: [____]     Огноо: [____]     Үйлдсэн газар: [____]')+
  para(headings[1],'Heading1')+C.lines(r).map(l=>para(l)).join('')+
- para(headings[2],'Heading1')+C.terms.map(([t,b],i)=>para((i+1)+'. '+t+': '+b)).join('')+
+ para(headings[2],'Heading1')+C.terms.map(([t,clauses],i)=>para((i+1)+'. '+t,'Heading1')+clauses.map((line,j)=>para((i+1)+'.'+(j+1)+'. '+line)).join('')).join('')+
+ para('Гарын үсгийн хэсэг · жишээ','Heading1')+para('Худалдагч: [нэр, албан тушаал] __________________')+
+ para('Худалдан авагч: [нэр] __________________')+
  '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>';
  const content=decl+'<Types xmlns="'+typeNS+'"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
  const rel=(type,target)=>decl+'<Relationships xmlns="'+pNS+'"><Relationship Id="rId1" Type="'+relNS+'/'+type+'" Target="'+target+'"/></Relationships>';
