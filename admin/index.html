@@ -3,86 +3,83 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Miners Villa · Хяналтын самбар</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<title>Miners Villa ERP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
 <style>
 /* Layout: dark teal sidebar + light work area; hero banner, KPI row, then analytic panels per department */
 :root{
-  --bg:#eee9dd; --surface:#fffaf0; --surface-2:#f7f1e3; --ink:#1d3027; --muted:#56675a; --line:#d9d0bd; --grid:#e6dfcd; --axis:#bfb59d;
-  --side:#111d17; --side-2:#1b2a21; --side-ink:#d9ddd0; --accent:#d6b47e; --accent-ink:#224434; --accent-soft:#efe3c9; --brand:#224434;
+  --bg:#f3f7f6; --surface:#ffffff; --surface-2:#f6faf9; --ink:#0e2a2b; --muted:#5b7270; --line:#e2ebe9; --grid:#e7eeec; --axis:#c3d1ce;
+  --side:#0b2b2e; --side-2:#12393d; --side-ink:#cfe3df; --accent:#2fc08e; --accent-ink:#0b6b4d; --accent-soft:#e3f6ef;
   --s1:#257de0; --s2:#f47230; --s3:#00b894;
   --good:#0aac23; --good-ink:#006c10; --warn:#fbb315; --warn-ink:#8a5a00; --crit:#dc3c3d; --crit-ink:#b02a2b;
-  --st-sold:#224434; --st-res:#d6b47e; --st-free:#cfc7b3;
-  --shadow:0 1px 2px rgba(17,29,23,.05),0 4px 14px rgba(17,29,23,.04);
-  --f-head:Georgia,"Times New Roman",serif; --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --st-sold:#1c6e57; --st-res:#f2a600; --st-free:#cfdcd9;
+  --shadow:0 1px 2px rgba(14,42,43,.05),0 4px 14px rgba(14,42,43,.04);
+  --f-head:"Manrope","Inter",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c140f; --surface:#17241c; --surface-2:#1d2d23; --ink:#f1ece0; --muted:#a9b5a5; --line:#2b3d31; --grid:#243428; --axis:#425646;
-  --side:#0a120d; --side-2:#18261d; --side-ink:#c9d2c4; --accent:#d6b47e; --accent-ink:#e5c692; --accent-soft:#2b2a1e; --brand:#7fb596;
+  --bg:#0a1b1d; --surface:#122a2d; --surface-2:#173236; --ink:#e8f2f0; --muted:#93aeaa; --line:#234145; --grid:#1e3a3e; --axis:#35575b;
+  --side:#071719; --side-2:#0f2b2e; --side-ink:#b9d2ce; --accent:#3ad19e; --accent-ink:#6fe3bb; --accent-soft:#143c35;
   --s1:#338ced; --s2:#e76624; --s3:#00a888;
-  --good-ink:#53c556; --warn-ink:#fbb315; --crit-ink:#ef7273; --st-sold:#4f9a78; --st-res:#d6b47e; --st-free:#34463a;
+  --good-ink:#53c556; --warn-ink:#fbb315; --crit-ink:#ef7273; --st-sold:#3ab58f; --st-res:#d28e05; --st-free:#2d4b4f;
   --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0c140f; --surface:#17241c; --surface-2:#1d2d23; --ink:#f1ece0; --muted:#a9b5a5; --line:#2b3d31; --grid:#243428; --axis:#425646;
-  --side:#0a120d; --side-2:#18261d; --side-ink:#c9d2c4; --accent:#d6b47e; --accent-ink:#e5c692; --accent-soft:#2b2a1e; --brand:#7fb596;
+  --bg:#0a1b1d; --surface:#122a2d; --surface-2:#173236; --ink:#e8f2f0; --muted:#93aeaa; --line:#234145; --grid:#1e3a3e; --axis:#35575b;
+  --side:#071719; --side-2:#0f2b2e; --side-ink:#b9d2ce; --accent:#3ad19e; --accent-ink:#6fe3bb; --accent-soft:#143c35;
   --s1:#338ced; --s2:#e76624; --s3:#00a888;
-  --good-ink:#53c556; --warn-ink:#fbb315; --crit-ink:#ef7273; --st-sold:#4f9a78; --st-res:#d6b47e; --st-free:#34463a;
+  --good-ink:#53c556; --warn-ink:#fbb315; --crit-ink:#ef7273; --st-sold:#3ab58f; --st-res:#d28e05; --st-free:#2d4b4f;
   --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
-h1,h2,h3{font-family:var(--f-head);font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .side{background:var(--side);color:var(--side-ink);padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:20px}
-.mv-mark{display:flex;align-items:center;gap:9px;color:#f5f0e5;letter-spacing:.16em;font-size:12px;font-weight:800;white-space:nowrap}
-.mv-mark b{color:var(--accent);font-size:15px;letter-spacing:0}
-.mv-mark small{font-size:10px;font-weight:600;color:var(--side-ink);letter-spacing:.14em}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--f-head);font-weight:800;font-size:18px}
+.logo small{display:block;font:500 10px var(--f-body);color:var(--side-ink);letter-spacing:.08em;text-transform:uppercase}
+.logo svg{flex:none}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--side-ink);font-weight:500}
 .nav button:hover{background:var(--side-2)}
-.nav button[aria-current="true"]{background:var(--accent);color:#172219;font-weight:700}
+.nav button[aria-current="true"]{background:var(--accent);color:#06281f;font-weight:600}
 .nav button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.side-card{margin-top:auto;border:1px solid #b8c1b329;border-radius:9px;padding:14px;background:#18241d}
+.side-card{margin-top:auto;border:1px solid #1d4a4e;border-radius:12px;padding:14px;background:linear-gradient(160deg,#0f3438,#0b2b2e)}
 .side-card b{font-family:var(--f-head);color:#fff;font-size:15px;display:block;margin-bottom:6px}
 .side-card p{margin:0 0 10px;font-size:12px}
-.pill-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:#172219;font-weight:700;font-size:13px}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:#06281f;font-weight:600;font-size:13px}
 .main{min-width:0;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
 .top{display:flex;align-items:center;gap:12px}
-.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 12px;height:40px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:40px}
 .search input{all:unset;flex:1;min-width:0;font-size:13px;color:var(--ink)}
 .search svg,.ico{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:5px 10px;background:var(--accent-soft);color:var(--accent-ink);white-space:nowrap}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--warn);display:block}
-.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:9px 12px;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
-.back:hover{background:var(--surface-2)}
-.iconbtn{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.iconbtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
 .user{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
-.avatar{width:34px;height:34px;border-radius:50%;background:var(--side);color:var(--accent);display:grid;place-items:center;font:700 12px var(--f-head)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--side);color:#fff;display:grid;place-items:center;font:700 12px var(--f-head)}
 .user small{display:block;color:var(--muted);font-weight:400;font-size:11px}
-.hero{position:relative;border-radius:10px;overflow:hidden;color:#fff;background:linear-gradient(147deg,#101a16 20%,#18241d 100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:240px}
+.hero{position:relative;border-radius:16px;overflow:hidden;color:#fff;background:linear-gradient(110deg,#07272b 0%,#0b3b3e 55%,#124b49 100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:240px}
 .hero-copy{padding:28px 28px 28px;position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;font-weight:400;letter-spacing:-.03em}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a8d5ca}
+.hero h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:800}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{margin:0;max-width:44ch;color:#b8c1b3;font-size:13.5px}
+.hero p{margin:0;max-width:44ch;color:#cfe5e0;font-size:13.5px}
 .hero-art{position:relative;min-height:200px}
-.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hero-art:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#14201a 0%,rgba(20,32,26,.55) 28%,rgba(20,32,26,0) 62%),linear-gradient(0deg,rgba(16,26,22,.55),rgba(16,26,22,0) 45%)}
-.hero-card{position:absolute;right:20px;bottom:20px;z-index:3;background:rgba(16,26,22,.84);border:1px solid rgba(214,180,126,.35);backdrop-filter:blur(6px);border-radius:9px;padding:14px 16px;min-width:210px}
-.hero-card small{color:#b8c1b3;font-size:12px}
-.hero-card .big{font:400 26px var(--f-head);margin:2px 0}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-card{position:absolute;right:20px;bottom:20px;z-index:3;background:rgba(7,39,43,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:12px;padding:14px 16px;min-width:210px}
+.hero-card small{color:#b5d6cf;font-size:12px}
+.hero-card .big{font:800 26px var(--f-head);margin:2px 0}
 .up{color:var(--good-ink);font-weight:600;font-size:12px}
 .hero .up{color:#5fe3a8}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
 .kpi{display:flex;flex-direction:column;gap:4px}
 .kpi-h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--muted)}
 .kpi-i{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);display:grid;place-items:center}
 .kpi-i svg{width:16px;height:16px;stroke:var(--accent-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.kpi .v{font:400 28px var(--f-head);margin-top:6px}
+.kpi .v{font:800 28px var(--f-head);margin-top:6px}
 .kpi .v small{font:500 13px var(--f-body);color:var(--muted)}
 .kpi .sub{font-size:12px;color:var(--muted)}
 .kpi svg.spark{width:100%;height:44px;margin-top:4px;display:block}
@@ -116,31 +113,31 @@ td.r,th.r{text-align:right}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .badge i{width:7px;height:7px;border-radius:50%;display:block}
 .bar{height:8px;border-radius:4px;background:var(--grid);overflow:hidden;min-width:70px}
-.bar b{display:block;height:100%;border-radius:4px;background:var(--brand)}
+.bar b{display:block;height:100%;border-radius:4px;background:var(--accent)}
 .houses{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
 .house{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font:600 11px var(--f-body);color:#fff;border:0;cursor:default}
 .house.S{background:var(--st-sold)}.house.R{background:var(--st-res);color:#1b1300}.house.F{background:var(--st-free);color:var(--ink)}
 .types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .type{display:flex;flex-direction:column;gap:8px}
 .type .t{display:flex;justify-content:space-between;align-items:baseline}
-.type .t b{font:400 20px var(--f-head)}
+.type .t b{font:800 18px var(--f-head)}
 .type small{color:var(--muted);font-size:12px}
 .stack{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}
 .stack i{display:block;height:100%}
 .funnel{display:flex;flex-direction:column;gap:8px}
 .fr{display:grid;grid-template-columns:130px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:12.5px}
 .fr .bar{height:22px;border-radius:5px;background:var(--surface-2)}
-.fr .bar b{border-radius:5px;background:var(--brand)}
+.fr .bar b{border-radius:5px;background:var(--s1)}
 .fr .n{text-align:right;font-weight:600}
 .fr .n small{color:var(--muted);font-weight:400}
-.drop{border:1.5px dashed var(--axis);border-radius:9px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--surface-2);cursor:pointer}
+.drop{border:1.5px dashed var(--axis);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--surface-2);cursor:pointer}
 .drop.over{border-color:var(--accent);background:var(--accent-soft)}
 .drop input{display:none}
 .drop small{color:var(--muted)}
 .fin-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.fk{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:12px}
+.fk{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px}
 .fk small{color:var(--muted);font-size:12px;display:block}
-.fk b{font:400 19px var(--f-head);display:block;margin-top:4px}
+.fk b{font:800 19px var(--f-head);display:block;margin-top:4px}
 .donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .donut-wrap svg{width:140px;height:140px;flex:none}
 .dl{display:flex;flex-direction:column;gap:8px;flex:1;min-width:140px;font-size:12.5px}
@@ -165,7 +162,6 @@ td.r,th.r{text-align:right}
   .user div{display:none}
 }
 @media (max-width:560px){
-  .back{display:none}
   .kpis,.api,.types{grid-template-columns:minmax(0,1fr)}
   .fin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fr{grid-template-columns:96px minmax(0,1fr) 84px}
@@ -180,7 +176,10 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 <body>
 <div class="app">
   <aside class="side">
-    <div class="mv-mark"><b aria-hidden="true">◆</b><span>MINERS VILLA</span><small>· ERP</small></div>
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 14 15 4l12 10v12H3z" fill="#2fc08e"/><path d="M11 26v-8h8v8" fill="#0b2b2e"/></svg>
+      <div>Miners Villa<small>ERP систем</small></div>
+    </div>
     <nav class="nav" id="nav" aria-label="Үндсэн цэс">
       <button data-go="overview" aria-current="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Хяналтын самбар</button>
       <button data-go="sales"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16V9m6 7V5m6 11v-6"/></svg>Борлуулалт</button>
@@ -200,7 +199,6 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Хаус, худалдан авагч, гэрээний дугаар хайх…" aria-label="Хайх"></label>
       <span class="chip hide-s"><i></i>Жишээ өгөгдөл · API холбоогүй</span>
       <button class="iconbtn" id="theme" aria-label="Загвар солих" title="Харанхуй / гэрэл"><svg class="ico" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
-      <a class="back" href="../villa/">← Сайт руу</a>
       <div class="user"><span class="avatar">JB</span><div>JayBee<small>Админ</small></div></div>
     </div>
 
@@ -209,10 +207,17 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
         <span class="eyebrow">Miners Villa · 2026 оны тайлан</span>
         <h1>Борлуулалт. Захиалга.<br><em>Нэг самбарт.</em></h1>
         <p>Хаусны борлуулалт, сошиал хандалт, вэб хүсэлт, гэрээ, санхүүгийн мэдээллийг бодит цагт хянана.</p>
-        <button class="pill-btn" data-go="sales">Борлуулалт харах <svg class="ico" style="stroke:#172219" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+        <button class="pill-btn" data-go="sales">Борлуулалт харах <svg class="ico" style="stroke:#06281f" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
       </div>
       <div class="hero-art">
-        <img src="../villa/img/t3a_render.jpg" alt="Miners Villa хаусны рендер" width="2048" height="1112" fetchpriority="high">
+        <svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a4c"/><stop offset="1" stop-color="#1a6a5e"/></linearGradient></defs>
+          <rect width="520" height="260" fill="url(#sky)"/>
+          <path d="M0 170 90 120l60 36 70-60 80 70 70-46 150 62v78H0z" fill="#0b3b3e" opacity=".75"/>
+          <g fill="#06272b"><path d="M40 260v-70l50-34 50 34v70z"/><path d="M170 260v-95l62-42 62 42v95z"/><path d="M320 260v-80l54-36 54 36v80z"/><path d="M440 260v-60l44-30 44 30v60z"/></g>
+          <g fill="#f6d57a" opacity=".92"><rect x="76" y="196" width="12" height="16" rx="2"/><rect x="214" y="170" width="14" height="18" rx="2"/><rect x="240" y="170" width="14" height="18" rx="2"/><rect x="214" y="206" width="14" height="18" rx="2"/><rect x="360" y="196" width="12" height="16" rx="2"/><rect x="470" y="212" width="12" height="14" rx="2"/></g>
+          <rect y="238" width="520" height="22" fill="#05201f"/>
+        </svg>
         <div class="hero-card"><small>Нийт гэрээний дүн</small><div class="big num" id="heroTotal">—</div><span class="up" id="heroSub"></span></div>
       </div>
     </section>
@@ -224,7 +229,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <div class="grid2">
         <div class="card">
           <div class="ch"><div><h3>Сарын борлуулалтын орлого</h3><p>Сая ₮ · гэрээ байгуулсан сараар</p></div>
-            <div class="legend"><span><i style="background:var(--brand)"></i>Гүйцэтгэл</span><span><i style="background:var(--axis)"></i>Төлөвлөгөө</span></div></div>
+            <div class="legend"><span><i style="background:var(--s1)"></i>Гүйцэтгэл</span><span><i style="background:var(--axis)"></i>Төлөвлөгөө</span></div></div>
           <div class="chart" id="revChart"></div>
         </div>
         <div class="card">
@@ -314,7 +319,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <div class="api" id="apiCards"></div>
     </section>
 
-    <div class="foot"><span>© 2026 Miners Villa · JayBee</span><span>Бүх тоо жишээ. Энэ хуудсанд нэвтрэлт байхгүй тул бодит нууц мэдээлэл бүү оруул.</span></div>
+    <div class="foot"><span>© 2026 Miners Villa · JayBee</span><span>Бүх тоо жишээ. Бодит API холбосны дараа автоматаар шинэчлэгдэнэ.</span></div>
   </main>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
@@ -383,7 +388,7 @@ function barChart(host,o){
   o.values.forEach(function(v,i){var x=L+bw*i+(bw-w)/2,h=ih*v/mx;
     s+='<g data-tip="<b>'+o.labels[i]+'</b><br>Гүйцэтгэл: <b>'+n0(v)+' сая ₮</b><br>'+o.units[i]+' хаус<br>Төлөвлөгөө: '+n0(o.target[i])+' сая ₮">'+
     '<rect x="'+(L+bw*i)+'" y="'+T+'" width="'+bw+'" height="'+ih+'" fill="transparent"/>'+
-    (h>0?'<path d="M'+x+" "+(T+ih)+"V"+(ys(v)+4)+"a4 4 0 0 1 4 -4h"+(w-8)+"a4 4 0 0 1 4 4V"+(T+ih)+'Z" fill="var(--brand)"/>':"")+'</g>';
+    (h>0?'<path d="M'+x+" "+(T+ih)+"V"+(ys(v)+4)+"a4 4 0 0 1 4 -4h"+(w-8)+"a4 4 0 0 1 4 4V"+(T+ih)+'Z" fill="var(--s1)"/>':"")+'</g>';
     s+='<text x="'+(L+bw*i+bw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+(i+1)+'</text>'});
   var d=o.target.map(function(v,i){return(i?"L":"M")+(L+bw*i+bw/2)+" "+ys(v)}).join("");
   s+='<path d="'+d+'" fill="none" stroke="var(--axis)" stroke-width="2" stroke-dasharray="5 4"/></svg>';
@@ -415,7 +420,7 @@ var reach30=sum(soc.reach.fb)+sum(soc.reach.ig),visits30=sum(webVisits),req30=su
 /* ---------- KPIs + hero ---------- */
 function renderKpis(){
   var c=[
-    {t:"Зарагдсан хаус",v:sold.length,u:" / 40",sub:pct(sold.length,40)+"% зарагдсан",sp:unitsM,col:"var(--brand)",ic:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>'},
+    {t:"Зарагдсан хаус",v:sold.length,u:" / 40",sub:pct(sold.length,40)+"% зарагдсан",sp:unitsM,col:"var(--accent)",ic:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>'},
     {t:"Борлуулалтын орлого",v:(contractTotal/1000).toFixed(2),u:" тэрбум ₮",sub:"Төлөвлөгөөний "+pct(sold.length,30)+"%",sp:revM,col:"var(--s1)",ic:'<path d="M3 20h18M6 16V9m6 7V5m6 11v-6"/>'},
     {t:"Сошиал хүрэлт (30х)",v:n0(reach30/1000),u:" мянга",sub:"Facebook + Instagram",sp:soc.reach.fb.map(function(v,i){return v+soc.reach.ig[i]}),col:"var(--s2)",ic:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>'},
     {t:"Шинэ хүсэлт (30х)",v:req30,u:" хүсэлт",sub:n0(visits30)+" зочноос",sp:webReq,col:"var(--s3)",ic:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'}];
@@ -437,7 +442,7 @@ function renderHouses(){
   var c={S:0,R:0,F:0};houses.forEach(function(h){c[h.status]++});
   var cols={S:"var(--st-sold)",R:"var(--st-res)",F:"var(--st-free)"},tot=40,r=52,C=2*Math.PI*r,off=0,seg="";
   ["S","R","F"].forEach(function(k){var l=C*c[k]/tot;seg+='<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+cols[k]+'" stroke-width="18" stroke-dasharray="'+Math.max(0,l-2)+" "+(C-Math.max(0,l-2))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>';off+=l});
-  $("#donut").innerHTML='<svg viewBox="0 0 140 140" role="img" aria-label="Төлөвийн хуваарилалт">'+seg+'<text x="70" y="68" text-anchor="middle" style="font:400 22px var(--f-head);fill:var(--ink)">'+pct(c.S,tot)+'%</text><text x="70" y="86" text-anchor="middle" style="font-size:11px">зарагдсан</text></svg><div class="dl">'+["S","R","F"].map(function(k){return'<div><i style="background:'+cols[k]+'"></i>'+SL[k]+"<b class=num>"+c[k]+"</b></div>"}).join("")+"</div>";
+  $("#donut").innerHTML='<svg viewBox="0 0 140 140" role="img" aria-label="Төлөвийн хуваарилалт">'+seg+'<text x="70" y="68" text-anchor="middle" style="font:800 22px var(--f-head);fill:var(--ink)">'+pct(c.S,tot)+'%</text><text x="70" y="86" text-anchor="middle" style="font-size:11px">зарагдсан</text></svg><div class="dl">'+["S","R","F"].map(function(k){return'<div><i style="background:'+cols[k]+'"></i>'+SL[k]+"<b class=num>"+c[k]+"</b></div>"}).join("")+"</div>";
   $("#typeCards").innerHTML=Object.keys(TYPES).map(function(t){var T=TYPES[t],a=houses.filter(function(h){return h.type===t}),s=a.filter(function(h){return h.status==="S"}).length,r=a.filter(function(h){return h.status==="R"}).length,f=a.length-s-r;
     return'<div class="card type"><div class="t"><b>'+T.name+'</b><small>'+T.area+" м²</small></div><div class=num style='font-size:13px'>"+n0(T.price)+' сая ₮</div><div class="stack"><i style="flex:'+s+';background:var(--st-sold)"></i><i style="flex:'+r+';background:var(--st-res)"></i><i style="flex:'+f+';background:var(--st-free)"></i></div><small>'+s+" зарагдсан · "+r+" захиалсан · "+f+" сул</small></div>"}).join("")}
 
@@ -447,7 +452,7 @@ function renderSocial(m){
   $("#socTitle").textContent=MET[m];
   lineChart($("#socChart"),{labels:DAYS,series:[{name:"Facebook",color:"var(--s1)",values:soc[m].fb},{name:"Instagram",color:"var(--s2)",values:soc[m].ig}],area:false,label:MET[m]});
   var f=[{n:"Facebook",c:"var(--s1)",v:18420,g:612},{n:"Instagram",c:"var(--s2)",v:12960,g:894}];
-  $("#followers").innerHTML=f.map(function(x){return'<div><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="display:flex;align-items:center;gap:8px;font-weight:600"><i style="width:10px;height:10px;border-radius:3px;background:'+x.c+'"></i>'+x.n+'</span><span class="up">+'+x.g+' ('+(x.g/x.v*100).toFixed(1)+'%)</span></div><div class="num" style="font:400 26px var(--f-head);margin-top:2px">'+n0(x.v)+'</div></div>'}).join("")+
+  $("#followers").innerHTML=f.map(function(x){return'<div><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="display:flex;align-items:center;gap:8px;font-weight:600"><i style="width:10px;height:10px;border-radius:3px;background:'+x.c+'"></i>'+x.n+'</span><span class="up">+'+x.g+' ('+(x.g/x.v*100).toFixed(1)+'%)</span></div><div class="num" style="font:800 26px var(--f-head);margin-top:2px">'+n0(x.v)+'</div></div>'}).join("")+
   '<p class="note" style="margin:0">Хүрэлт: '+n0(sum(soc.reach.fb))+' (FB) · '+n0(sum(soc.reach.ig))+' (IG)</p>'}
 $$("#metricSeg button").forEach(function(b){b.addEventListener("click",function(){$$("#metricSeg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});renderSocial(b.dataset.m)})});
 
