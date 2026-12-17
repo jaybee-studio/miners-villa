@@ -190,6 +190,35 @@ td.r,th.r{text-align:right}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* Overview cover: project gallery render with an uninterrupted dark-to-photo transition. */
+.hero{isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(282px,23vw,330px);border:1px solid #c9a46c38;border-radius:20px;background:#15130f}
+.hero-copy{grid-column:1;grid-row:1;justify-content:center;padding:clamp(23px,3.15vw,52px);gap:15px;z-index:2}
+.hero .eyebrow{display:flex;align-items:center;gap:9px;color:#e6c693;letter-spacing:.13em}
+.hero .eyebrow::before{content:"";width:17px;height:1px;background:#d5ae76}
+.hero h1{margin:0;font:500 clamp(34px,3.35vw,61px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.042em;color:#fbf2df;text-wrap:balance}
+.hero h1 em{color:#e6c28a}
+.hero p{font-size:14px;line-height:1.55;color:#d9cdbb;max-width:41ch}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hero-actions .pill-btn{min-height:41px}
+.hero-actions .hero-secondary{background:#211a15aa;border:1px solid #d4ae755e;color:#f3dfbb}
+.hero-actions .hero-secondary:hover{border-color:#e6c693}
+.hero-art{grid-column:1/-1;grid-row:1;position:relative;min-height:0;z-index:1;pointer-events:none}
+.hero-art>img{display:block;position:absolute;inset:0 0 0 auto;width:72%;height:100%;object-fit:cover;object-position:64% 51%}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14120f 0%,#14120ffa 28%,#15130fe0 39%,#17140f5e 60%,#17140f0f 84%),linear-gradient(0deg,#100e0bbb 0%,transparent 51%)}
+.hero-credit{position:absolute;z-index:2;top:17px;right:22px;padding:6px 9px;font-size:10px;letter-spacing:.06em;border:1px solid #e7d4b057;border-radius:100px;background:#181510dd;color:#f6e7cc}
+.hero-card{z-index:2;right:21px;bottom:20px;min-width:190px;border-color:#d2ad7369;background:#17130eea;box-shadow:0 8px 22px #0004}
+.hero-card .big{font-size:clamp(21px,2vw,29px);color:#fff4e1}
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-copy{grid-row:1;padding:24px 22px;gap:12px}
+  .hero h1{font-size:clamp(33px,7vw,52px)}
+  .hero-art{grid-row:2;min-height:190px}
+  .hero-art>img{width:100%;object-position:52% 60%}
+  .hero-art::after{background:linear-gradient(180deg,#15130f65,transparent 35%,#100e0b75)}
+  .hero-card{left:auto;right:12px;bottom:12px;padding:8px 12px;min-width:0}
+  .hero-credit{right:auto;left:12px;top:12px}
+}
 </style>
 <link rel="stylesheet" href="../assets/contracts/contract.css?v=3"></head>
 <body>
@@ -221,23 +250,20 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <div class="user"><span class="avatar">JB</span><div>JayBee<small>Админ</small></div></div>
     </div>
 
-    <section class="hero" id="overview">
+    <section class="hero" id="overview" aria-labelledby="overview-title">
       <div class="hero-copy">
-        <span class="eyebrow">Miners Villa · 2026 оны тайлан</span>
-        <h1>Борлуулалт. Захиалга.<br><em>Нэг самбарт.</em></h1>
-        <p>Хаусны борлуулалт, сошиал хандалт, вэб хүсэлт, гэрээ, санхүүгийн мэдээллийг бодит цагт хянана.</p>
-        <button class="pill-btn" data-go="sales">Борлуулалт харах <svg class="ico" style="stroke:#1a1305" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+        <span class="eyebrow">Miners Villa · Хяналтын самбар</span>
+        <h1 id="overview-title">Борлуулалт, захиалга<br><em>нэг самбарт</em></h1>
+        <p>Борлуулалт, гэрээний хүсэлт, санхүү, сошиал хандалтыг нэг дор харна. Энд жишээ өгөгдөл ашигласан.</p>
+        <div class="hero-actions">
+          <button class="pill-btn" type="button" data-go="sales">Борлуулалт харах <svg class="ico" style="stroke:#1a1305" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+          <button class="pill-btn hero-secondary" type="button" data-go="contracts">Гэрээний хүсэлт</button>
+        </div>
       </div>
       <div class="hero-art">
-        <svg viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a2c"/><stop offset="1" stop-color="#8a6a42"/></linearGradient></defs>
-          <rect width="520" height="260" fill="url(#sky)"/>
-          <path d="M0 170 90 120l60 36 70-60 80 70 70-46 150 62v78H0z" fill="#2a221b" opacity=".75"/>
-          <g fill="#120f0c"><path d="M40 260v-70l50-34 50 34v70z"/><path d="M170 260v-95l62-42 62 42v95z"/><path d="M320 260v-80l54-36 54 36v80z"/><path d="M440 260v-60l44-30 44 30v60z"/></g>
-          <g fill="#f6d57a" opacity=".92"><rect x="76" y="196" width="12" height="16" rx="2"/><rect x="214" y="170" width="14" height="18" rx="2"/><rect x="240" y="170" width="14" height="18" rx="2"/><rect x="214" y="206" width="14" height="18" rx="2"/><rect x="360" y="196" width="12" height="16" rx="2"/><rect x="470" y="212" width="12" height="14" rx="2"/></g>
-          <rect y="238" width="520" height="22" fill="#0b0907"/>
-        </svg>
-        <div class="hero-card"><small>Нийт гэрээний дүн</small><div class="big num" id="heroTotal">—</div><span class="up" id="heroSub"></span></div>
+        <img src="img/general.jpg" alt="Miners Villa хотхоны дээрээс харсан ерөнхий дүрслэл" width="1200" height="675" fetchpriority="high">
+        <span class="hero-credit">Төслийн ерөнхий дүрслэл</span>
+        <div class="hero-card"><small>Гэрээний дүн · жишээ</small><div class="big num" id="heroTotal">—</div><span class="up" id="heroSub"></span></div>
       </div>
     </section>
 
