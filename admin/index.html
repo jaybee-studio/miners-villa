@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .side{background:var(--side);color:var(--side-ink);padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--f-head);font-weight:800;font-size:18px}
 .logo small{display:block;font:500 10px var(--f-body);color:var(--side-ink);letter-spacing:.08em;text-transform:uppercase}
-.logo svg{flex:none}
+.logo svg,.logo .official-villa-logo{flex:none}.logo .official-villa-logo{display:block;width:44px;height:44px;object-fit:contain}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--side-ink);font-weight:500}
 .nav button:hover{background:var(--side-2)}
@@ -196,7 +196,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 <div class="app">
   <aside class="side">
     <div class="logo">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 14 15 4l12 10v12H3z" fill="#c9a46c"/><path d="M11 26v-8h8v8" fill="#0e0d0b"/></svg>
+      <img class="official-villa-logo" src="../assets/brand/miners-villa-official.png" width="44" height="44" alt="">
       <div>Miners Villa<small>ERP систем</small></div>
     </div>
     <nav class="nav" id="nav" aria-label="Үндсэн цэс">
