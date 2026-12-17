@@ -71,7 +71,3 @@ body.lw [hidden]{display:none!important}
 .lw :is(.road .th,.road .ex .im,.ab .av,.uk .gt):not(:has(img)){display:none}
 .lw .road .ex .in{min-width:0}
 .lw .ci a:hover,.lw .cc a:hover{color:var(--lw-metal);text-decoration:underline;text-underline-offset:4px}
-
-/* The source image is untouched; the frame hides only excess empty margins. */
-.lw .logo.official-company-logo{display:block;position:relative;flex:none;width:clamp(110px,12vw,132px);aspect-ratio:2/1;overflow:hidden;background:#fff;border-radius:3px}
-.lw .logo.official-company-logo img,.lw .bar .logo.official-company-logo img{position:absolute;top:50%;left:50%;width:106%;max-width:none;height:auto;transform:translate(-50%,-50%);mix-blend-mode:normal}
