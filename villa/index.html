@@ -218,7 +218,7 @@ footer{padding:28px max(20px,env(safe-area-inset-left,0px));border-top:1px solid
 #xp .xtop p{font-size:clamp(.86rem,1.5vw,1.12rem);letter-spacing:.04em;color:#fff4db}
 #xp:focus-within .city-controls,#xp .city-controls{position:absolute;z-index:3;right:max(14px,3vw);bottom:88px;display:grid;gap:6px}
 .city-controls button{width:44px;height:44px;border:1px solid #ffe9b457;border-radius:8px;background:#14221bee;color:#f6e7c7;font:600 1.24rem/1 system-ui;display:grid;place-items:center;cursor:pointer}
-.city-controls button:hover{background:#2d4437}#xp.inside .city-controls,#xp.city-failed .city-controls{display:none}
+.city-controls [data-city="context"]{font:650 .65rem/1 system-ui;letter-spacing:0}.city-controls button:hover{background:#2d4437}#xp.inside .city-controls,#xp.city-failed .city-controls{display:none}
 #xp #xpill{background:#14221bf3;border-radius:12px;margin:0}
 #xp .xpanel{top:20px;right:max(12px,3vw);z-index:5}
 #xp .fallback{z-index:2;background:#25372e;color:#f3e8d6;isolation:isolate}
@@ -301,7 +301,7 @@ section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead
   <canvas id="gl" aria-label="Miners Villa хотхоны интерактив 3D"></canvas>
   <div class="xtop"><div class="eyebrow">Орхон аймаг · Баян-Өндөр</div><h1>Miners Villa</h1><p>Хотхоны 3D тойм</p></div>
   <div class="city-controls" aria-label="Хотхоны 3D удирдлага">
-    <button type="button" data-city="plus" aria-label="Ойртуулах">＋</button><button type="button" data-city="minus" aria-label="Холдуулах">−</button><button type="button" data-city="reset" aria-label="Хотхоныг бүтнээр харах" title="Хотхоныг бүтнээр харах">⌂</button>
+    <button type="button" data-city="plus" aria-label="Ойртуулах">＋</button><button type="button" data-city="minus" aria-label="Холдуулах">−</button><button type="button" data-city="reset" aria-label="Хотхоныг бүтнээр харах" title="Хотхоныг бүтнээр харах">⌂</button><button type="button" data-city="context" aria-label="Хотхон ба уулын орчныг харах" title="Хотхон ба уулын орчин">Орчин</button>
   </div>
   <button class="tag" id="xtag">Дотогш орох →</button>
   <div class="xpanel" id="xpanel"></div>
@@ -310,7 +310,7 @@ section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead
   <div class="fallback" id="xfb" hidden><img id="city-poster" alt="Miners Villa-ийн ерөнхий төлөвлөгөө"><div class="city-offline"><p id="city-error" role="status">Энэ төхөөрөмж дээр 3D нээгдсэнгүй. Хотхоны ерөнхий зургийг харуулж байна.</p><a class="btn pri" href="#plan">Генплан үзэх</a></div></div>
 </section>
 
-<div class="city-guide"><div class="wrap"><p>Чирж эргүүлнэ. Барилга дээр дарж загварыг харна.</p><a href="#plan">Генплан ↓</a><a href="#catalog">Хаусны загварууд ↓</a></div></div>
+<div class="city-guide"><div class="wrap"><p>«Орчин» товчоор хотхоныг уул, хөндийтэй нь харна. Гаднах орчин нь лавлагаанд тулгуурласан дүрслэл бөгөөд хэмжилтийн зураг биш.</p><a href="#plan">Генплан ↓</a><a href="#catalog">Хаусны загварууд ↓</a></div></div>
 <div class="band"><div class="wrap">
   <div><b>21</b><span>Сууцны сонголт</span></div>
   <div><b>100.77</b><span>Бага талбай · м²</span></div>
@@ -496,31 +496,80 @@ function initXP(){
   const W=136,D=102,S=W/1360;
   const tex=new THREE.TextureLoader().load('img/map.webp');tex.anisotropy=8;tex.encoding=THREE.sRGBEncoding;
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(W,D),new THREE.MeshStandardMaterial({map:tex,color:0xd8d5ce,roughness:1,transparent:true}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;ground.position.y=.02;scene.add(ground);
-  const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d');gx.fillStyle='#8c9a63';gx.fillRect(0,0,256,256);
-  for(let i=0;i<2600;i++){const a=Math.random();gx.fillStyle=a<.5?'rgba(104,122,70,.35)':a<.8?'rgba(170,170,110,.28)':'rgba(70,92,56,.3)';gx.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*3,1+Math.random()*3)}
-  const gtex=new THREE.CanvasTexture(gc);gtex.wrapS=gtex.wrapT=THREE.RepeatWrapping;gtex.repeat.set(90,90);gtex.anisotropy=4;gtex.encoding=THREE.sRGBEncoding;
-  const outer=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({map:gtex,roughness:1}));outer.rotation.x=-Math.PI/2;outer.position.y=-.05;outer.receiveShadow=true;scene.add(outer);
-  // hills + trees around
-  const hm=new THREE.MeshStandardMaterial({color:0x6c7a58,roughness:1,flatShading:true});
-  for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.2,r=135+Math.random()*60;const h=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),hm);h.scale.set(28+Math.random()*22,7+Math.random()*10,24+Math.random()*16);h.position.set(Math.cos(a)*r*1.1,-2,Math.sin(a)*r*.9);h.castShadow=false;scene.add(h)}
-  const tg=new THREE.ConeGeometry(1.3,4.2,6),tm=new THREE.MeshStandardMaterial({color:0x4d6a45,roughness:1,flatShading:true});
-  const trees=new THREE.InstancedMesh(tg,tm,420);const m4=new THREE.Matrix4();let n=0;
-  while(n<420){const x=(Math.random()-.5)*340,z=(Math.random()-.5)*300;if(Math.abs(x)<76&&Math.abs(z)<58)continue;const s=.7+Math.random()*1.2;m4.compose(new THREE.Vector3(x,2*s,z),new THREE.Quaternion(),new THREE.Vector3(s,s,s));trees.setMatrixAt(n++,m4)}
-  trees.castShadow=true;scene.add(trees);
+  // Illustrative off-site context, modelled from the supplied oblique reference.
+  // Keep the entire brochure map rectangle flat; no address, parcel or survey heights are inferred.
+  const smooth=(a,b,v)=>{const u=Math.max(0,Math.min(1,(v-a)/(b-a)));return u*u*(3-2*u)};
+  const rise=(x,z,cx,cz,rx,rz,h)=>h*Math.exp(-(((x-cx)/rx)**2+((z-cz)/rz)**2));
+  function siteY(x,z){
+    const edge=Math.max(Math.abs(x)-W/2,Math.abs(z)-D/2);
+    const fade=smooth(2,32,edge);
+    const left=rise(x,z,-116,-143,91,70,49)+rise(x,z,-185,-203,110,95,30);
+    const right=rise(x,z,137,-132,97,72,57)+rise(x,z,201,-190,124,104,31);
+    const saddle=rise(x,z,2,-224,126,89,28);
+    const near=rise(x,z,-117,65,56,58,4)+rise(x,z,126,91,58,68,6);
+    const breaks=(Math.sin(x*.071+z*.021)*1.23+Math.cos(z*.107-x*.033)*.63)*smooth(2,27,left+right+saddle);
+    return -.19+fade*(.72*(left+right+saddle)+near+breaks);
+  }
+  const scrub=(x,z)=>Math.sin(x*.049+z*.039)*.44+Math.sin(x*.134-z*.104)*.22+Math.cos(z*.235+x*.18)*.16;
+  const terrainGeo=new THREE.PlaneGeometry(870,850,144,140);terrainGeo.rotateX(-Math.PI/2);
+  const verts=terrainGeo.attributes.position,colors=[];
+  const dryColor=new THREE.Color(0x6f6449),grassColor=new THREE.Color(0x365837),darkColor=new THREE.Color(0x233f30);
+  const groundColor=new THREE.Color();
+  for(let i=0;i<verts.count;i++){
+    const x=verts.getX(i),z=verts.getZ(i),y=siteY(x,z);
+    verts.setY(i,y);
+    const patch=scrub(x,z)+.16*Math.sin(z*.37+x*.29)+.09*Math.cos(x*.48-z*.236);
+    const treeBelt=rise(x,z,-11,-172,108,52,1)*smooth(6,27,y);
+    groundColor.copy(dryColor).lerp(grassColor,Math.max(.15,Math.min(1,.69+patch*1.12)));
+    groundColor.lerp(darkColor,Math.max(0,Math.min(.68,treeBelt*(.44+patch*.54))));
+    colors.push(groundColor.r,groundColor.g,groundColor.b);
+  }
+  terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));terrainGeo.computeVertexNormals();
+  const outer=new THREE.Mesh(terrainGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));
+  outer.name='Reference terrain (off-site)';outer.receiveShadow=true;scene.add(outer);
 
-  // sky dome, mountains, clouds, round trees
+  // Approximate exterior road ribbons only; the internal roads remain in the original masterplan.
+  const routes=[
+    [[-240,123],[-150,102],[-98,87],[-56,78],[-9,72],[41,67],[68,55],[85,29],[92,-1],[108,-18],[138,-31],[190,-43],[251,-50]],
+    [[-162,176],[-133,135],[-106,103],[-87,84]],
+  ];
+  const turfBase=new THREE.MeshStandardMaterial({color:0x72674f,roughness:1,side:THREE.DoubleSide});
+  const asphalt=new THREE.MeshStandardMaterial({color:0x33332f,roughness:.96,side:THREE.DoubleSide});
+  function ribbon(curve,width,height,mat){
+    const p=[],ind=[];
+    for(let i=0;i<=96;i++){
+      const u=i/96,q=curve.getPointAt(u),t=curve.getTangentAt(u);
+      for(const sign of [-1,1]){
+        const x=q.x+t.z*width/2*sign,z=q.z-t.x*width/2*sign;
+        p.push(x,siteY(x,z)+height,z);
+      }
+      if(i){const k=i*2;ind.push(k-2,k-1,k,k,k-1,k+1)}
+    }
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ind);g.computeVertexNormals();
+    const m=new THREE.Mesh(g,mat);m.receiveShadow=true;scene.add(m);
+  }
+  routes.forEach((r,i)=>{
+    const c=new THREE.CatmullRomCurve3(r.map(([x,z])=>new THREE.Vector3(x,0,z)));
+    ribbon(c,i===0?8.2:6.2,.28,turfBase);ribbon(c,i===0?5.8:4.2,.37,asphalt);
+  });
+  let seed=27019;
+  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  const trees=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:0x52744a,roughness:1,flatShading:true}),300);
+  const tmatrix=new THREE.Matrix4(),trot=new THREE.Quaternion();let count=0;
+  for(let k=0;k<3300&&count<300;k++){
+    const x=-117+rand()*240,z=-220+rand()*99,y=siteY(x,z);
+    if(y<12||scrub(x,z)+rand()*.85<.46)continue;
+    const s=.46+rand()*.61;
+    tmatrix.compose(new THREE.Vector3(x,y+s*.8,z),trot,new THREE.Vector3(s,s*1.5,s));
+    trees.setMatrixAt(count++,tmatrix);
+  }
+  trees.count=count;scene.add(trees);
+
+  // Daylight gradient behind the continuous valley terrain.
   const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new THREE.Color(0x4f86c6)},bot:{value:new THREE.Color(0xcfe0f0)}},
     vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:'uniform vec3 top;uniform vec3 bot;varying vec3 vP;void main(){float h=normalize(vP).y;gl_FragColor=vec4(mix(bot,top,smoothstep(.0,.55,h)),1.);}'});
   const skyDome=new THREE.Mesh(new THREE.SphereGeometry(800,24,16),skyMat);scene.add(skyDome);
-  const mtM=new THREE.MeshStandardMaterial({color:0x5f7a68,roughness:1,flatShading:true}),mtM2=new THREE.MeshStandardMaterial({color:0x72898a,roughness:1,flatShading:true});
-  for(let i=0;i<34;i++){const a=i/34*Math.PI*2+Math.random()*.1,r=300+Math.random()*90;const hh=45+Math.random()*80;const m=new THREE.Mesh(new THREE.ConeGeometry(45+Math.random()*50,hh,7),i%2?mtM:mtM2);m.position.set(Math.cos(a)*r,hh/2-4,Math.sin(a)*r);m.rotation.y=Math.random()*6;scene.add(m)}
-  const cloudM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.82,fog:false,depthWrite:false});const clouds=[];
-  for(let i=0;i<9;i++){const c=new THREE.Group();for(let k=0;k<4;k++){const s=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),cloudM);s.scale.set(14+Math.random()*10,4+Math.random()*3,8+Math.random()*5);s.position.set(k*13-20,Math.random()*2,Math.random()*5);c.add(s)}c.position.set((Math.random()-.5)*500,90+Math.random()*40,(Math.random()-.5)*500);scene.add(c);clouds.push(c)}
-  const rtG=new THREE.IcosahedronGeometry(1.7,0),rtM=new THREE.MeshStandardMaterial({color:0x6f9150,roughness:1,flatShading:true});
-  const rtrees=new THREE.InstancedMesh(rtG,rtM,260);let rn=0;const q4=new THREE.Matrix4();
-  while(rn<260){const x=(Math.random()-.5)*330,z=(Math.random()-.5)*290;if(Math.abs(x)<75&&Math.abs(z)<57)continue;const s=.8+Math.random()*1.1;q4.compose(new THREE.Vector3(x,1.8*s,z),new THREE.Quaternion(),new THREE.Vector3(s,s*1.15,s));rtrees.setMatrixAt(rn++,q4)}
-  rtrees.castShadow=true;scene.add(rtrees);
   // houses — procedural low-poly models (merged geometry + vertex colours, 1 mesh per house)
   const baseM={},upM={};
   TYPES.forEach(t=>{const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78,metalness:0});baseM[t.id]=m;upM[t.id]=m});
@@ -1089,18 +1138,18 @@ function initXP(){
   function setSun(v){const t=v/100;const a=t*Math.PI;const el=Math.sin(a)*1.0+.12;
     sun.position.set(Math.cos(a)*-120,Math.max(.12,el)*120,40);sun.intensity=.25+Math.sin(a)*.85;
     const c=t<.5?sky[0].clone().lerp(sky[1],Math.min(1,t*3)):sky[1].clone().lerp(sky[2],Math.max(0,(t-.6)*2.5));
-    scene.background=c;scene.fog=new THREE.Fog(c,260,1000);skyMat.uniforms.bot.value.copy(c);skyMat.uniforms.top.value.setHSL(.6,.55,.28+Math.sin(a)*.22);mtM.color.copy(c).lerp(new THREE.Color(0x4f6b58),.55);mtM2.color.copy(c).lerp(new THREE.Color(0x5e7782),.5);hemi.intensity=.3+Math.sin(a)*.35;sun.color.setHSL(.09,.7,.5+Math.sin(a)*.4);
+    scene.background=c;scene.fog=new THREE.Fog(c,260,1000);skyMat.uniforms.bot.value.copy(c);skyMat.uniforms.top.value.setHSL(.6,.55,.28+Math.sin(a)*.22);hemi.intensity=.3+Math.sin(a)*.35;sun.color.setHSL(.09,.7,.5+Math.sin(a)*.4);
     const hh=hours+t*12;$('#sunt').textContent=String(Math.floor(hh)).padStart(2,'0')+':'+String(Math.floor(hh%1*60)).padStart(2,'0')}
   $('#sunr').oninput=e=>setSun(+e.target.value);setSun(55);applyFilt();
   function size(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
   function homeDistance(){return Math.min(380,Math.max(148,165/Math.max(.43,cam.aspect)))}
-  function overview(){
+  function overview(context=false){
     cur=null;ring.visible=false;tag.style.display='none';panel.classList.remove('on');hideDoll();
-    st.tx=0;st.tz=-4;st.th=.16;st.ph=.57;st.tr=homeDistance();st.fly=0;
+    st.tx=0;st.tz=context?-12:-4;st.th=context?.03:.16;st.ph=context?1.31:.57;st.tr=context?Math.min(380,Math.max(212,220/Math.max(.6,cam.aspect))):homeDistance();st.fly=0;
   }
   $$('.city-controls button',box).forEach(b=>b.onclick=()=>{
     if(mode!=='city')return;
-    if(b.dataset.city==='reset')overview();
+    if(b.dataset.city==='reset'||b.dataset.city==='context')overview(b.dataset.city==='context');
     else st.tr=Math.min(385,Math.max(doll?5:18,st.tr*(b.dataset.city==='plus'?.76:1.31)));
   });
   addEventListener('resize',()=>{size();if(!cur&&mode==='city'){st.tr=homeDistance();}});
@@ -1110,7 +1159,6 @@ function initXP(){
   let loopErr=false;
   (function loop(){requestAnimationFrame(loop);if(!vis||loopErr)return;try{
     if(mode==='in'){stepIn();renderer.render(iscene,cam);return}
-    clouds.forEach(c=>{c.visible=st.ph>1.04;c.position.x+=.03;if(c.position.x>260)c.position.x=-260});
     if(doll){const k=Math.min(1,(performance.now()-doll.t0)/1000),e=1-Math.pow(1-k,3);doll.root.scale.y=doll.S*(.001+e)}
     st.r+=(st.tr-st.r)*(st.fly?.09:.06);if(st.fly){st.tx+=0;}place();renderer.render(scene,cam);
     if(cur){const bounds=new THREE.Box3().setFromObject(cur);v.copy(cur.position);v.y=bounds.max.y+.25;v.project(cam);const w=box.clientWidth,h=box.clientHeight;tag.style.display=v.z>-1&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1?'block':'none';tag.style.left=(v.x*.5+.5)*w+'px';tag.style.top=(-v.y*.5+.5)*h+'px'}
