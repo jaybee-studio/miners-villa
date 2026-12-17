@@ -1,0 +1,20 @@
+#form .mvc-panel{border:1px solid #dbc29245;border-radius:12px;padding:clamp(12px,2vw,20px);margin:4px 0;min-width:0;color:inherit}
+#form .mvc-panel legend{padding:0 7px;color:#ead4ab;font-weight:650}
+#form .mvc-panel label{display:grid;gap:.4rem;margin:.65rem 0}
+#form .mvc-panel input,#form .mvc-panel select,#form textarea{width:100%;max-width:100%;background:#111d17;color:#f8f2e6;border:1px solid #dac29450;border-radius:8px;padding:11px;font:inherit}
+#form .mvc-nav{display:flex;flex-wrap:wrap;gap:8px}
+#form [hidden],#mv-contracts[hidden]{display:none!important}
+#mvc-schedule>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:.55rem 0;border-bottom:1px solid #dbc29245}
+#mvc-schedule strong{color:#efd5a3}
+#mvc-schedule{font-size:.95rem;margin:.8rem 0}
+#mvc-contract{background:#192820;color:#fff8e8;width:min(720px,92vw);max-height:86vh;padding:clamp(18px,4vw,32px);border:1px solid #d1b47b;border-radius:14px;overflow:auto}
+#mvc-contract::backdrop{background:#070c09bd}
+#mvc-terms{padding-inline-start:1.3em}#mvc-terms li{margin:.9em 0}
+#mvc-agreement-label{display:flex!important;align-items:flex-start;gap:10px}#mvc-agreement-label input{width:auto;margin-top:.3em;accent-color:#dfc391}
+#mvc-submit-panel{border-top:1px solid #dbc29245;padding-top:.9rem}
+#mv-contracts .mvc-request{padding:1rem 0;border-top:1px solid #9da99766;overflow-wrap:anywhere}
+#mv-contracts .mvc-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+#mv-contracts .mvc-preview-images{display:flex;flex-wrap:wrap;gap:.6rem}
+#mv-contracts .mvc-preview-images img{width:88px;height:72px;object-fit:cover;border-radius:8px}
+
+#contact form a{color:#eed4a2;text-decoration:underline}#mv-contracts .mvc-request p{margin:.45em 0}#mv-contracts #mvc-inbox{color:var(--ink)}

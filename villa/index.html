@@ -289,7 +289,7 @@ section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hbg img{transition:none!important}#catalog *,#contact *{scroll-behavior:auto!important}}
 @media(max-width:760px){.mv-model-strip{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:110px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px}.mv-model-tile{scroll-snap-align:start}.mv-model-tile:focus-visible{outline-offset:0}}
 </style>
-</head><body><nav>
+<link rel="stylesheet" href="../assets/contracts/contract.css?v=1"></head><body><nav>
   <a class="logo" href="#top"><b>◆</b> MINERS VILLA</a>
   <div class="links"><a href="#xp">Хотхоны 3D</a><a href="#plan">Генплан</a><a href="#catalog">Загварууд</a><a href="#floors">План, талбай</a><a href="#contact">Холбоо</a></div>
   <details class="mv-menu"><summary>Цэс</summary><div><a href="#xp">Хотхоны 3D</a><a href="#plan">Генплан</a><a href="#catalog">Загварууд</a><a href="#interior">Давхрын 3D</a><a href="#floors">План, талбай</a><a href="#contact">Холбоо</a><a href="../index.html">Luxwood нүүр</a></div></details><a class="btn pri" href="#catalog">Загвар сонгох</a>
@@ -346,22 +346,36 @@ section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead
 <div class="mv-map"><img id="mv-map-image" alt="Miners Villa генплан"><svg id="mv-location-map" viewBox="0 0 1360 1020" aria-hidden="true"></svg></div>
 <div class="mv-location-controls"><label for="mv-location">Генплан дээрх байршил<select id="mv-location"></select></label><button class="btn pri" id="mv-go-contact" type="button" disabled>Хүсэлтээ үргэлжлүүлэх</button></div><p class="mv-note">Тэмдэглэгээ нь генпланы лавлах цэг. Албан ёсны дугаар, үнэ, сул эсэхийг батлаагүй.</p></div></div></section>
 <section class="pad contact" id="contact"><div class="wrap cgrid">
-  <div><div class="eyebrow">Алхам 3 · Захиалгын хүсэлт</div><h2>Сонголтоо хянах</h2><p class="mut" style="max-width:45ch;margin-top:16px">Эхлээд хаусны загвар, дараа нь генпланаас байршлаа сонгоно. Энэ preview захиалга баталгаажуулахгүй.</p><a class="btn" href="#catalog" style="margin-top:13px">Загвар сонгох</a></div>
+  <div><div class="eyebrow">Алхам 3 · Захиалгын хүсэлт</div><h2>Сонголтоо хянах</h2><p class="mut" style="max-width:45ch;margin-top:16px">Эхлээд хаусны загвар, дараа нь генпланаас байршлаа сонгоно. Гэрээний нөхцөлтэй танилцаад төлбөрөө тооцоолоорой. Демо хүсэлт нь захиалга баталгаажуулахгүй.</p><a class="btn" href="#catalog" style="margin-top:13px">Загвар сонгох</a></div>
   <form id="form">
     <p class="mv-inline" id="mv-order-summary" role="status">Одоогоор загвар, байршил сонгоогүй.</p>
-    <label for="fn">Нэр<input id="fn" required autocomplete="name" maxlength="80"></label>
-    <label for="fp">Утас<input id="fp" type="tel" required inputmode="tel" autocomplete="tel" maxlength="20"></label>
+    <div class="mvc-nav"><button class="btn" type="button" id="mvc-open">Гэрээтэй танилцах</button><button class="btn" type="button" id="mvc-example">Жишээгээр бөглөх</button></div>
+    <p class="note">Демо горим. Зөвхөн жишээ нэр, утас, зураг ашиглаарай. Мэдээлэл энэ хөтөч дотор үлдэнэ. <a href="../admin/#contracts">Админы гэрээний хүсэлт</a></p>
+    <label for="fn">Нэр<input id="fn" required autocomplete="off" maxlength="80"></label>
+    <label for="fp">Утас<input id="fp" type="tel" required inputmode="tel" autocomplete="off" maxlength="20"></label>
     <select id="ft" hidden aria-hidden="true"></select>
-    <button class="btn pri" id="mv-submit" style="justify-content:center" disabled>Хүсэлтийн ноорог харах</button>
-    <div class="note">Энэ preview серверт холбогдоогүй. Хувийн мэдээлэл илгээхгүй, хадгалахгүй.</div>
+    <fieldset class="mvc-panel"><legend>Төлбөрийн нөхцөл</legend>
+      <label for="mvc-price">Жишээ нийт үнэ (₮)<input id="mvc-price" type="number" inputmode="numeric" required min="1" max="999999999999" step="1" placeholder="500000000"></label>
+      <label for="mvc-mode">Төлбөрийн хэлбэр<select id="mvc-mode"></select></label>
+      <div id="mvc-schedule" aria-live="polite"></div>
+      <div id="mvc-loan-fields" hidden><label for="mvc-bank">Банк сонгох<select id="mvc-bank"><option value="">Банк сонгоно уу</option></select></label><p class="note">Банкны зээлийн үндсэн дүнг харуулна. Хүү, хугацаа, сарын төлөлт тооцоогүй.</p></div>
+      <div id="mvc-barter-fields" hidden>
+        <label for="mvc-barter">Бартерын санал<select id="mvc-barter"><option value="">Төрлөө сонгоно уу</option></select></label>
+        <label for="mvc-detail">Дэлгэрэнгүй мэдээлэл<textarea id="mvc-detail" rows="3" maxlength="800" placeholder="Байршил, нөхцөл, үзүүлэлт эсвэл хамтран ажиллах санал"></textarea></label>
+        <label for="mvc-photos">Зураг хавсаргах (4 хүртэл, зураг бүр 2 МБ)<input id="mvc-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+      </div>
+    </fieldset>
+    <label id="mvc-agreement-label"><input type="checkbox" id="mvc-agreement" required> Жишээ нөхцөлтэй танилцсан. Энэ хүсэлт нь гэрээ байгуулсан, захиалга баталгаажсан гэсэн үг биш.</label>
+    <button class="btn pri" id="mv-submit" style="justify-content:center" disabled>Гэрээ байгуулах хүсэлт илгээх</button>
     <output id="mv-review" tabindex="-1" hidden aria-live="polite"></output>
   </form>
 </div></section>
+<dialog id="mvc-contract" aria-labelledby="mvc-contract-title"><form method="dialog"><button class="btn">Хаах</button></form><h2 id="mvc-contract-title">Гэрээний жишээ нөхцөл</h2><p>Танилцах зориулалттай. Албан ёсны гэрээ биш.</p><ol id="mvc-terms"></ol></dialog>
 <dialog id="mv-sheet-modal" style="width:min(94vw,1000px);max-height:92vh;border:1px solid #9b9285;border-radius:14px;padding:12px;background:#f5f1e9;color:#211b17"><form method="dialog"><button class="btn" aria-label="Планыг хаах">Хаах</button></form><img alt="" style="width:100%;margin-top:10px"></dialog>
 <footer><span>Орхон аймаг, Баянөндөр сум · Miners Villa төсөл</span><span>Зураг, талбайн мэдээлэл: төслийн танилцуулга</span></footer>
 <div class="lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+<script src="../assets/contracts/contracts.js?v=1"></script><script src="../assets/contracts/buyer-contract.js?v=1"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const fmt=n=>n.toFixed(2);
 const R=(a,b)=>[a,b];
 const TYPES=[
@@ -1307,14 +1321,7 @@ byId('mv-go-contact').addEventListener('click',()=>{
 });
 byId('fp').addEventListener('input',e=>{e.target.setCustomValidity('');dismissReview();});
 byId('fn').addEventListener('input',dismissReview);
-byId('form').onsubmit=e=>{
- e.preventDefault();if(!draft||!location)return;
- const phone=byId('fp'),number=phone.value.replace(/[\s()-]/g,'');
- if(!/^(?:\+976)?\d{8}$/.test(number)){phone.setCustomValidity('Утасны дугаараа 8 оронтой бичнэ үү.');phone.reportValidity();return}
- const who=byId('fn').value.trim();if(!who){byId('fn').focus();return}
- review.textContent='Хүсэлтийн ноорог · илгээгдээгүй\n'+name(draft)+' · '+fmtArea(draft.area)+'\nГенпланы сонголт: '+location.title+'\nНэр: '+who+' · Утас: '+number+'\n'+(draft.base==='6'?'Сонгосон айл энэ блокт байгаа эсэхийг баталгаажуулна.\n':'')+'Энэ демо нь захиалга баталгаажуулахгүй, мэдээлэл дамжуулахгүй.';
- review.hidden=false;review.focus();
-};
+installMVContractBuyer(()=>draft&&location?{model:name(draft),area:fmtArea(draft.area),location:location.title}:null);
 window.addEventListener('hashchange',syncHash);
 renderModel(typelist[0].id,false);syncHash();
 })();
