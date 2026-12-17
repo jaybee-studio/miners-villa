@@ -150,6 +150,7 @@ background:radial-gradient(ellipse 330px 330px at 50% 6%,rgba(255,235,200,.10),t
 .bar2 div{padding:0 6px;font-size:11px}.ex{min-width:260px}.ll div{flex-direction:column;gap:4px}}
 .hero .wm{--lx:50%;--ly:50%;background:radial-gradient(circle 160px at var(--lx) var(--ly),#fff1d3 0%,#c8ab8f 35%,rgba(255,255,255,.26) 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
 @media(prefers-reduced-motion:reduce){.hero .wm{background:none;color:rgba(255,255,255,.26)}}
+.ex{justify-content:flex-start}.ex .in{min-height:0;overflow:auto;flex:1;padding-bottom:8px}.roadmap-name{font-size:19px;line-height:1.22;margin:0;color:var(--hi)}.ex .d{font-size:14px;line-height:1.47}.ex .more{margin-top:8px;flex:none;text-decoration:none}.ex .more:hover{text-decoration:underline}.roadmap-file-note{min-height:56px;padding:14px;display:grid;place-items:center;background:#2a2219;color:#c0ad90;border:1px dashed #8a6a3a;border-radius:9px;font-size:12px;flex:none}
 </style><link rel="stylesheet" href="luxwood.css">
 </head><body class="lw pg"><a class="lw-skip" href="#lw-main">Агуулга руу алгасах</a>
 <header class="bar"><div class="in">
@@ -284,38 +285,29 @@ background:radial-gradient(ellipse 330px 330px at 50% 6%,rgba(255,235,200,.10),t
 </section>
 <footer class="lw-footer-nav"><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="#license">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
 </main>
+<script src="assets/luxwood-project-register.js"></script>
 <script>
-var R=[
-["2012–2013","Цонжин Болдог цогцолбор","Төв аймаг, Эрдэнэ сум, Цонжин Болдог цогцолборын зоогийн газартай оффисын барилга угсралт","Түмэн хишигтэн ХХК",0],
-["2013","Эрдэнэт фүүдс оффис","","",0],
-["2013","Амарбуянт хийд","","",0],
-["2013–2014","Боловсрол хотхон","","",0],
-["2014–2015","Ровен таун хаус","","",0],
-["2015–2016","Мэдээлэл холбоо · 10 сум","","",0],
-["2016","Шар цавын палеонтологи","","",0],
-["2016–2017","Мэдээлэл холбоо · 15 сум","","",0],
-["2017","Борнуур борлуулах цэг","","",0],
-["2018","Агуулахын дээвэр","","",0],
-["2018–2019","Сэндвич хана солих","","",0],
-["2015–2021","Спорт цогцолбор","","",0],
-["2020–2026","Уурхайчин-3","Уурхайчин-3 хорооллын дэд бүтэц, 668 айлын амины орон сууцны барилга угсралт","Эрдэнэт үйлдвэр ТӨҮГ",1]
-];
-var filt="all",act=12;
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function th(i){return '<span class="th'+(i>4&&i<12?' d':'')+'"><img src="assets/roadmap-p'+(i+1)+'.png" alt="" onerror="this.remove()"></span>'}
-function render(){
- var h="",list=R.map(function(r,i){return i}).filter(function(i){return filt=="all"||(filt=="live")==!!R[i][4]});
- if(list.indexOf(act)<0)act=list[0];
- list.forEach(function(i){var r=R[i];
-  if(i==act){h+='<div class="ex"><div><div class="im"><img src="assets/roadmap-p'+(i+1)+'.png" alt="" onerror="this.remove()"></div><div class="in"><div class="y">'+r[0]+'</div><div class="d">'+esc(r[2]||r[1])+'</div>'+(r[3]?'<div class="c">'+esc(r[3])+'</div>':'')+'<div class="bd'+(r[4]?' lv':'')+'">'+(r[4]?'Хэрэгжиж буй':'Дууссан')+'</div></div></div><div class="more">Дэлгэрэнгүй →</div></div>'}
-  else h+='<button class="rc'+(r[4]?' lv':'')+'" data-i="'+i+'" aria-label="'+esc(r[1])+'">'+th(i)+'<span class="yr">'+r[0]+'</span><span class="nm">'+esc(r[1])+'</span><span class="dot"></span></button>';
- });
- document.getElementById("rail").innerHTML=h;
+var R=window.LUXWOOD_PROJECTS||[],filt="all",act=R.length-1;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function th(r){return r.photo?'<span class="th"><img src="'+esc(r.photo)+'" alt="" decoding="async"></span>':'<span class="th d" aria-hidden="true"></span>';}
+function render(focus,scrollCard){
+ var rail=document.getElementById("rail"),list=R.map(function(r,i){return i}).filter(function(i){return filt==="all"||(filt==="live")===R[i].ongoing;});
+ if(!list.includes(act))act=list[0];
+ var x=rail.scrollLeft;
+ rail.innerHTML=list.map(function(i){var r=R[i];
+  if(i!==act)return '<button type="button" class="rc'+(r.ongoing?' lv':'')+'" data-i="'+i+'" aria-label="'+esc(r.title)+'">'+th(r)+'<span class="yr">'+esc(r.year)+'</span><span class="nm">'+esc(r.title)+'</span><span class="dot"></span></button>';
+  var media=r.photo?'<div class="im"><img src="'+esc(r.photo)+'" alt="'+esc(r.title+' · '+(r.ongoing?'төслийн дүрслэл':'ажлын зураг'))+'" decoding="async"></div>':'<div class="roadmap-file-note">Зураг хавсаргаагүй</div>';
+  return '<article class="ex'+(r.photo?'':' ex-text')+'" id="registry-project-'+r.id+'">'+media+'<div class="in"><div class="y">'+esc(r.year)+'</div><h3 class="roadmap-name" tabindex="-1">'+esc(r.title)+'</h3><div class="d">'+esc(r.description)+'</div><div class="c">Захиалагч: '+esc(r.client)+'</div><div class="bd'+(r.ongoing?' lv':'')+'">'+(r.ongoing?'Хэрэгжиж буй':'Дууссан')+'</div></div><a class="more" href="projects.html#project-'+r.id+'">Дэлгэрэнгүй →</a></article>';
+ }).join("");
+ rail.scrollLeft=x;
+ var selected=rail.querySelector('.ex');
+ if(scrollCard&&selected&&selected.offsetWidth<rail.clientWidth){var left=selected.getBoundingClientRect().left-rail.getBoundingClientRect().left+x; if(left<x)rail.scrollLeft=left; else if(left+selected.offsetWidth>x+rail.clientWidth)rail.scrollLeft=left+selected.offsetWidth-rail.clientWidth;}
+ if(focus)selected?.querySelector('.roadmap-name')?.focus({preventScroll:true});
 }
-document.getElementById("rail").addEventListener("click",function(e){var b=e.target.closest(".rc");if(b){act=+b.dataset.i;render()}});
+document.getElementById("rail").addEventListener("click",function(e){var b=e.target.closest(".rc");if(b){act=+b.dataset.i;render(true,true)}});
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filt=b.dataset.f;
- [].forEach.call(this.children,function(c){c.classList.toggle("on",c===b)});render()});
-render();
+ [].forEach.call(this.children,function(c){c.classList.toggle("on",c===b);c.setAttribute("aria-pressed",String(c===b))});render(false,true)});
+render(false,true);
 var G=["Гадна дулаан, цэвэр ус хангамжийн шугам сүлжээ","Гадна ландшафт","Хороолол доторх авто зам","Дулааны шугам","Загвар 1 барилга","Загвар 2A, 2Б барилга","Загвар 3А, 4А барилга","Загвар 3Б, 4Б барилга","Загвар 5А, 5Б барилга","Загвар 6 барилга"];
 document.getElementById("gal").innerHTML=G.map(function(t,i){return '<div class="gt"><img src="assets/progress-'+(i+1)+'.png" alt="" onerror="this.remove()"><span>'+t+'</span></div>'}).join("");
 </script><script>(()=>{const h=document.querySelector('.hero'),w=h?.querySelector('.wm');if(!w)return;h.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=w.getBoundingClientRect();w.style.setProperty('--lx',e.clientX-r.left+'px');w.style.setProperty('--ly',e.clientY-r.top+'px')});h.addEventListener('pointerleave',()=>{w.style.setProperty('--lx','50%');w.style.setProperty('--ly','50%')})})();</script><script>
