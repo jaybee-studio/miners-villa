@@ -127,6 +127,22 @@ body{background:#18181a}
 .home footer nav{flex-wrap:wrap;gap:12px 25px}
 @media(max-width:1250px){.ab{flex-direction:column;align-items:stretch}.ab .l{width:100%}.ap{width:100%;height:auto;aspect-ratio:755/470}.ap .ph{height:100%}.ts{flex-direction:column;align-items:stretch}.tq{width:100%}}
 @media(max-width:640px){.home .hh,.home .vl h2,.home .ts h2{font-size:28px;line-height:1.25}.home .hq{font-size:16px}.vs{grid-template-columns:1fr}.ap .ph{max-width:100%}.sn{left:8px}.strip{padding-left:20px}.tc{grid-template-columns:minmax(0,1fr) 52px;padding:16px 12px 16px 40px;min-height:0;gap:8px}.tc .q{left:10px;width:20px}.tc .av{width:52px;height:52px}.tc p.t{font-size:14px}.home{padding-left:12px;padding-right:12px}}
+
+/* Home, About and Projects now share the same 13-work register. */
+.lw .lw-home-register{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible;scrollbar-width:auto;margin-top:21px;padding-bottom:3px}
+.lw .lw-home-register .pk{min-width:0;width:auto;height:auto;min-height:0;display:flex;flex-direction:column;padding:12px 12px 16px;border:1px solid #d6b57949;border-radius:17px;text-decoration:none}
+.lw .lw-home-register .pk .ph{height:auto;aspect-ratio:16/8;background:#252119}
+.lw .lw-home-register .pk h4{min-height:0;line-height:1.2;margin:9px 4px 0;color:#f3e9d8;font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,1.65vw,23px)}
+.lw .lw-home-register .pk p{margin:8px 4px 14px;min-height:0;line-height:1.45;color:#d2c9b8}
+.lw .lw-home-register .pk .a{position:static;margin:0 4px;margin-top:auto;width:25px;height:25px}
+.lw .lw-home-register .project-meta{display:flex;flex-wrap:wrap;gap:7px 11px;margin:10px 4px 0;color:#e4c083;font-size:11px;line-height:1.35}
+.lw .lw-home-register .project-meta .is-live{color:#f2d598}
+.lw .lw-home-register-note{margin:9px 0 0;color:#dbc49f;font-size:13px}
+.lw .lw-home-register-sub{font:500 23px/1.22 Georgia,"Times New Roman",serif;color:#f1e6ce;margin:26px 0 0}
+.lw .lw-home-register--text{margin-top:12px}
+.lw .lw-home-register--text .pk{padding-top:8px}
+@media(max-width:850px){.lw .lw-home-register{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:530px){.lw .lw-home-register{grid-template-columns:minmax(0,1fr)}}
 </style><link rel="stylesheet" href="luxwood.css">
 </head><body class="lw"><a class="lw-skip" href="#lw-main">Агуулга руу алгасах</a>
 <header class="bar"><div class="in">
@@ -153,10 +169,13 @@ body{background:#18181a}
 
 <div class="hr"></div>
 
-<section class="pj">
+<section class="pj" id="home-projects">
  <div class="hq">Luxwood Group</div>
  <div class="hd"><div class="ttl"><h2 class="hh">Бидний хэрэгжүүлсэн төслүүд</h2><a class="rb" href="projects.html" aria-label="Төслүүд"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div></div>
- <div class="ct" id="ct"></div>
+ <p class="lw-home-register-note" id="lw-home-project-count"></p>
+ <div class="ct lw-home-register" id="ct"></div>
+ <h3 class="lw-home-register-sub" id="lw-home-project-more">Бусад хэрэгжүүлсэн ажил</h3>
+ <div class="ct lw-home-register lw-home-register--text" id="ct-other"></div>
 </section>
 
 <section class="vl" >
@@ -182,11 +201,19 @@ body{background:#18181a}
 
 <footer class="lw-footer-nav"><a class="logo" href="index.html" style="opacity:.8"><img src="assets/logo.png" alt="Luxwood Group" style="height:36px" onerror="this.replaceWith(document.createTextNode('LUXWOOD GROUP'))"></a><span>Бүх эрх хуулиар хамгаалагдсан © 2026 “Люксвүүд Групп” ХХК</span><nav><a href="about.html">Бидний тухай</a><a href="projects.html">Төслүүд</a><a href="about.html#license">Тусгай зөвшөөрөл</a><a href="contact.html">Холбоо барих</a></nav></footer>
 </main>
+<script src="assets/luxwood-project-register.js"></script>
 <script>
 var A='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-var P=[["Цонжин Болдог цогцолбор","Төв аймаг, Эрдэнэ сум, Цонжин Болдог цогцолборын зоогийн газар, оффисын барилга угсралтын ажил"],["“Эрдэнэт фүүдс” ХХК","Орхон аймаг Баян-Өндөр суманд байрлах “Эрдэнэт фүүдс” ХХК-ийн 202 м² оффисын барилга угсралтын ажил."],["Амарбуянт хийд","Баянхонгор аймаг, Баян-Өндөр сум, “АМАРБУЯНТ” хийдийн лам нарын 392 м² байрны барилга угсралтын ажил"],["БОЛОВСРОЛ ХОТХОН","Сүхбаатар аймаг Баруун-Урт сумын 250 айлын амины орон сууцны барилга угсралтын ажил"],["“Ровен” ХХК таун хаус төсөл","“Ровен” ХХК-ийн захиалгаар Улаанбаатар хот, Хан-Уул дүүрэг, Богинын ам, 18 айлын таун хаус барих ажил"]];
-var ct=document.getElementById("ct");
-ct.innerHTML=P.map(function(p,i){return '<a class="pk" href="projects.html#project-'+(i+1)+'"><div class="ph"><img src="assets/home-project'+(i+1)+'.png" alt="" onerror="this.remove()"></div><h4'+(i==3?' class="u"':'')+'>'+p[0]+'</h4><p>'+p[1]+'</p><span class="a">'+A+'</span></a>'}).join("");
+var P=window.LUXWOOD_PROJECTS||[];
+var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
+function projectCard(p){
+ var photo=p.photo?'<div class="ph"><img src="'+esc(p.photo)+'" alt="'+esc(p.title+' · '+(p.ongoing?'төслийн дүрслэл':'ажлын зураг'))+'" loading="lazy" decoding="async"></div>':'';
+ return '<a class="pk" href="projects.html#project-'+p.id+'">'+photo+'<div class="project-meta"><time>'+esc(p.year)+'</time><span'+(p.ongoing?' class="is-live"':'')+'>'+(p.ongoing?'Хэрэгжиж буй':'Дууссан')+'</span></div><h4>'+esc(p.title)+'</h4><p>'+esc(p.description)+'</p><span class="a" aria-hidden="true">'+A+'</span></a>';
+}
+document.getElementById('ct').innerHTML=P.filter(function(p){return p.photo}).map(projectCard).join('');
+document.getElementById('ct-other').innerHTML=P.filter(function(p){return !p.photo}).map(projectCard).join('');
+var activeProjects=P.filter(function(p){return p.ongoing}).length;
+document.getElementById('lw-home-project-count').textContent=P.length?P.length+' гэрээ · '+(P.length-activeProjects)+' дууссан · '+activeProjects+' хэрэгжиж буй':'';
 document.getElementById("strip").innerHTML=[1,2,3].map(function(i){return '<div class="ph"><img src="assets/home-villa'+i+'.png" alt="" onerror="this.remove()"></div>'}).join("");
 var star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.900 7.500.7-5.700 5 1.700 7.400L12 18l-6.500 4 1.700-7.400-5.700-5L9 8.900z"/></svg>';
 document.querySelector(".stars").innerHTML=star+star+star+star+star;
