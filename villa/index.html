@@ -95,7 +95,7 @@ section.pad{padding-block:110px}
 .lg.on{border-color:var(--acc);background:#1d1815}
 .mapbox{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#ebebe6;aspect-ratio:1360/1020}
 .mapbox img,.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
-.mapbox .mv-neutral-plan{filter:grayscale(1)}.mapbox circle{transition:.2s;cursor:pointer}
+.mapbox .mv-neutral-plan{filter:grayscale(1)}.mapbox[data-all] .mv-neutral-plan{filter:none}.legend .lg-all i{background:conic-gradient(#e0595a,#e8de6e,#91ca68,#4fb3bf,#6f8fd6,#e0595a)}.mapbox circle{transition:.2s;cursor:pointer}
 .tip{position:absolute;pointer-events:none;background:#14110fee;color:var(--fg);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;transform:translate(-50%,-140%);opacity:0;transition:opacity .15s;white-space:nowrap;z-index:3}
 .card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2)}
 .card img{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -319,7 +319,7 @@ section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead
 </div></div>
 
 <section class="pad" id="plan"><div class="wrap">
-  <div class="shead"><div><div class="eyebrow">Барилгуудын схем</div><h2>Генплан дээрээс<br>байшингаа сонгоно</h2></div><p>Сонгосон загвар өнгөтэй, бусад нь саарал харагдана. Цэг дээр дарж загвараа сольж болно.</p></div>
+  <div class="shead"><div><div class="eyebrow">Барилгуудын схем</div><h2>Генплан дээрээс<br>байшингаа сонгоно</h2></div><p>«Бүх загвар» дээр бүх өнгө харагдана. Нэг загвар сонгоход бусад нь саарал болно.</p></div>
   <div class="mp">
     <div class="legend" id="legend"></div>
     <div class="mapbox" id="mapbox"><img class="mv-neutral-plan" src="img/map.jpg" alt="Miners Villa генплан"><svg id="mapsvg" viewBox="0 0 1360 1020"></svg><div class="tip" id="tip"></div></div>
@@ -417,7 +417,7 @@ const BY=Object.fromEntries(TYPES.map(t=>[t.id,t]));
 const FULL=TYPES.filter(t=>t.img);
 const HERO=['1','2A','2B','3A','3B','4A','4B','5A','5B','6'];
 const FOCUS={'1':'38%','2A':'58%','2B':'48%','3A':'56%','3B':'46%','4A':'52%','4B':'58%','5A':'50%','5B':'52%','6':'60%'};
-let sel='1';
+let sel='1',mapAll=false;
 const lbl=t=>t.id+' загвар';
 const areaTxt=t=>t.area?fmt(t.area)+' м²':'—';
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -437,13 +437,14 @@ const MV_MULTI_LOCATION={
 };
 const counts={};HOUSES.forEach(h=>counts[h.t]=(counts[h.t]||0)+1);
 const lg=$('#legend');
-lg.innerHTML=TYPES.map(t=>`<button class="lg" data-id="${t.id}"><i style="background:${t.color}"></i><span>${t.id} загвар</span><em>${t.area?fmt(t.area)+' м²':'блок'}</em></button>`).join('');
+lg.innerHTML='<button type="button" class="lg lg-all" data-id="all" aria-pressed="false"><i></i><span>Бүх загвар</span><em>'+TYPES.length+' загвар</em></button>'+TYPES.map(t=>`<button class="lg" data-id="${t.id}"><i style="background:${t.color}"></i><span>${t.id} загвар</span><em>${t.area?fmt(t.area)+' м²':'блок'}</em></button>`).join('');
 const svg=$('#mapsvg'),tip=$('#tip');
 svg.innerHTML='<defs><clipPath id="mv-selected-plan-clip"></clipPath></defs><image href="img/map.jpg" width="1360" height="1020" preserveAspectRatio="none" clip-path="url(#mv-selected-plan-clip)" pointer-events="none" aria-hidden="true"></image>'+HOUSES.filter(h=>h.t!=='6').map((h,i)=>`<circle data-t="${h.t}" cx="${(h.x*1360).toFixed(1)}" cy="${(h.y*1020).toFixed(1)}" r="9" fill="${BY[h.t].color}" stroke="#14110f" stroke-opacity=".55" stroke-width="2" fill-opacity=".0" />`).join('')
  + HOUSES.filter(h=>h.t==='6').map(h=>`<circle data-t="6" data-cluster="6.${h.cluster}" cx="${(h.x*1360).toFixed(1)}" cy="${(h.y*1020).toFixed(1)}" r="16" fill="${BY['6'].color}" stroke="#14110f" stroke-opacity=".55" stroke-width="2" fill-opacity="0"/>`).join('');
 function paintMap(){
   const ns='http://www.w3.org/2000/svg',clip=$('#mv-selected-plan-clip'),fragment=document.createDocumentFragment();
-  HOUSES.filter(h=>h.t===sel).forEach(h=>{
+  $('#mapbox').toggleAttribute('data-all',mapAll);
+  HOUSES.filter(h=>!mapAll&&h.t===sel).forEach(h=>{
     const x=h.x*1360,y=h.y*1020;
     const shape=document.createElementNS(ns,h.r?'rect':'ellipse');
     const props=h.r?{x:x-h.r[0]/2,y:y-h.r[1]/2,width:h.r[0],height:h.r[1],rx:2,transform:'rotate('+(-h.r[2])+' '+x+' '+y+')'}:{cx:x,cy:y,rx:14,ry:13};
@@ -451,16 +452,21 @@ function paintMap(){
     fragment.append(shape);
   });
   clip.replaceChildren(fragment);
-  $$('#mapsvg circle').forEach(c=>{const on=c.dataset.t===sel;c.setAttribute('fill-opacity',on?.79:0);c.setAttribute('stroke-opacity',on?.9:0);c.setAttribute('r',c.dataset.t==='6'?16:(on?11:9));});
-  $$('.lg').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===sel)));
+  $$('#mapsvg circle').forEach(c=>{const on=!mapAll&&c.dataset.t===sel;c.setAttribute('fill-opacity',on?.79:0);c.setAttribute('stroke-opacity',on?.9:0);c.setAttribute('r',c.dataset.t==='6'?16:(on?11:9));});
+  const active=mapAll?'all':sel;
+  $$('.lg').forEach(b=>{const on=b.dataset.id===active;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
 }
 svg.addEventListener('pointermove',e=>{const c=e.target.closest('circle');if(!c){tip.style.opacity=0;return}
   const b=$('#mapbox').getBoundingClientRect();tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';
   const t=BY[c.dataset.t];tip.textContent=c.dataset.cluster?'Мульт хаус · '+c.dataset.cluster:lbl(t)+' · '+areaTxt(t);tip.style.opacity=1});
 svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
 svg.addEventListener('click',e=>{const c=e.target.closest('circle');if(c)selectType(c.dataset.t)});
-lg.onclick=e=>{const b=e.target.closest('.lg');if(b)selectType(b.dataset.id)};
+lg.onclick=e=>{const b=e.target.closest('.lg');if(!b)return;if(b.dataset.id==='all'){mapAll=true;tip.style.opacity=0;paintMap();mpCard();}else selectType(b.dataset.id);};
 function mpCard(){
+  if(mapAll){
+    $('#mpcard').innerHTML='<img src="../admin/img/general.jpg" alt="Miners Villa хотхоны ерөнхий дүрслэл"><div class="in"><div class="eyebrow">Хотхоны ерөнхий төлөвлөгөө</div><h3>Бүх загвар</h3><p class="mut">Бүх загвар генплан дээр анхны өнгөөрөө харагдаж байна. Жагсаалт эсвэл генплан дээрх барилгыг дарж дэлгэрэнгүй үзнэ үү.</p><a class="btn pri" href="#catalog">Загваруудыг үзэх</a></div>';
+    return;
+  }
   const t=BY[sel];const has=!!t.img;
   $('#mpcard').innerHTML=(has?`<img src="img/${t.img}_render.jpg" alt="${lbl(t)}">`:'')+`<div class="in"><div class="eyebrow">${t.kind}</div><h3>${lbl(t)}</h3><div class="mut">Нийт талбай: <b style="color:var(--fg)">${areaTxt(t)}</b> · Генплан дээр ${counts[t.id]||0} цэг тодорлоо</div>`+
    (has?`<div class="acts"><button class="btn pri" id="c1">Дотор нь үзэх</button><button class="btn" id="c2">Давхрын төлөвлөгөө</button></div>`:`<p class="mut" style="margin:12px 0 0">Энэ загварын зураг, төлөвлөгөө танилцуулгын энэ хэсэгт ороогүй байна.</p>`)+`</div>`;
@@ -469,7 +475,8 @@ function mpCard(){
 
 /* ---------- SELECT ---------- */
 function selectType(id){
-  sel=id;$$('.lg').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  if(!BY[id])return;
+  sel=id;mapAll=false;
   paintMap();mpCard();xpSync&&xpSync();
   $('#ft').value=id;
 }
