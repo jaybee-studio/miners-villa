@@ -1006,7 +1006,7 @@ function initXP(){
       const flights=(TRACE_STAIRS[key]||[]).filter(r=>r[0]>=0&&r[1]>=0&&r[0]+r[2]<=p.w&&r[1]+r[3]<=p.h&&!p.rects.some(w=>overlap(r,w)));
       let landing=TRACE_LANDINGS[key]||null;if(landing&&p.rects.some(w=>overlap(landing,w)))landing=null;
       const holes=flights.filter(f=>f[6]==='down').map(f=>f.slice(0,4));if(landing)holes.push(landing);
-      const depth=holes.length?(landing?1.65:.95):0;
+      const rise=p.stairRise,depth=holes.length?(rise*(landing?2:1)+.22):0;
       planDeck(root,p,holes,brochureTexture(trace,redraw));
       if(holes.length)for(const hole of holes)planBox(root,p,slabM,hole,-depth,.1);
       const g=mkG(),paint=new THREE.Color(0xc6baaa),cap=new THREE.Color(0x857768);
@@ -1017,7 +1017,7 @@ function initXP(){
       root.add(new THREE.Mesh(toGeo(g,0),catalogueWallM));
       const furniture=(TRACE_FURN[key]||[]).filter(f=>{const r=f.slice(1,5);return r[0]>=0&&r[1]>=0&&r[0]+r[2]<=p.w&&r[1]+r[3]<=p.h&&!p.rects.concat(flights,landing?[landing]:[]).some(w=>overlap(r,w))});
       furnish(root,p,furniture,true,false);
-      buildPlanStairs(root,p,{flights,landing});
+      buildPlanStairs(root,p,{flights,landing,rise});
       // Lift the section only enough to expose its recessed staircase; the base stays at ground.
       root.position.y=depth+.03;
       root.userData={w:trace.w*u,d:trace.h*u,stairDepth:depth,flights:flights.length};
@@ -1229,12 +1229,14 @@ function initXP(){
   }
   function buildPlanStairs(g,p,layout){
     const root=new THREE.Group();root.name='traced-plan-stairs';g.add(root);
+    // Shared by the detailed floor viewer and every catalogue model. Never allow a missing rise to generate NaN meshes.
+    const rise=[layout.rise,p.stairRise,1.35].find(v=>Number.isFinite(v)&&v>0);
     const descending=layout.flights.filter(f=>f[6]==='down');
     let downIndex=0;
     for(const [x,z,w,d,dir,n,travel] of layout.flights){
       const down=travel==='down',axis=dir==='e'||dir==='w',sign=dir==='e'||dir==='s'?1:-1;
       const run=axis?w:d,depth=run/n;
-      const rise=layout.rise,base=down&&layout.landing?downIndex++*rise:0;
+      const base=down&&layout.landing?downIndex++*rise:0;
       const flight=new THREE.Group();flight.name='source-stair-'+travel;flight.userData={footprint:[x,z,w,d],travel,treads:n};root.add(flight);
       for(let j=0;j<n;j++){
         const offset=(sign>0?j:n-1-j)*depth;
@@ -1246,8 +1248,8 @@ function initXP(){
         planBox(flight,p,treadM,r,level-.035,.035);
       }
     }
-    if(layout.landing&&descending.length===2)planBox(root,p,treadM,layout.landing,-layout.rise-.12,.12);
-    if(layout.upLanding){planBox(root,p,stringM,layout.upLanding,0,layout.rise-.035);planBox(root,p,treadM,layout.upLanding,layout.rise-.035,.035);}
+    if(layout.landing&&descending.length===2)planBox(root,p,treadM,layout.landing,-rise-.12,.12);
+    if(layout.upLanding){planBox(root,p,stringM,layout.upLanding,0,rise-.035);planBox(root,p,treadM,layout.upLanding,rise-.035,.035);}
     return root;
   }
   // Cut the floor precisely where an incoming flight is visible. Each tile keeps the original
