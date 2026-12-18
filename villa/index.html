@@ -483,22 +483,19 @@ function selectType(id){
 
 
 const FURN={
-'t1-0':[['car',123,47,35,81],['car',170,47,35,81],['tank',52,8,20,14],['stair',10,28,92,22,'e'],['wc',5,55,10,12],['sink',52,56,12,12]],
-'t1-1':[['stair',8,25,70,24,'e'],['wc',120,10,10,12],['sink',138,10,16,8],['sofa',149,95,17,48,'e'],['table',128,110,17,20],['table',186,102,14,38],['counter',157,8,63,12],['island',179,38,38,16],['desk',14,88,18,18],['sofa',89,107,15,22,'e']],
-'t1-2':[['stair',8,12,66,18,'e'],['wardrobe',118,70,9,55],['wc',112,8,10,10],['tub',118,28,18,14],['wc',160,10,10,10],['sink',178,10,18,8]],
+'t1-0':[['car',123,47,35,81],['car',170,47,35,81],['tank',52,8,20,14],['wc',5,55,10,12],['sink',52,56,12,12]],
+'t1-1':[['wc',120,10,10,12],['sink',138,10,16,8],['sofa',149,95,17,48,'e'],['table',128,110,17,20],['table',186,102,14,38],['counter',157,8,63,12],['island',179,38,38,16],['desk',14,88,18,18],['sofa',89,107,15,22,'e']],
+'t1-2':[['wardrobe',118,70,9,55],['wc',112,8,10,10],['tub',118,28,18,14],['wc',160,10,10,10],['sink',178,10,18,8]],
 't2a-0':[['table',60,100,22,14]],
-'t2a-1':[['car',22,28,38,75],['table',70,103,20,35],['sofa',118,102,18,52,'w'],['table',143,115,14,10],['counter',15,122,48,9],['wc',105,45,10,10],['sink',110,20,10,8],['stair',128,20,18,60,'s']],
-'t2a-2':[['desk',8,93,14,20],['wc',106,38,10,10],['sink',108,60,12,8],['stair',148,20,22,60,'s']],
-'t3a-0':[['car',27,70,40,95],['tank',150,110,18,18],['stair',95,10,78,24,'e']],
-'t3a-1':[['counter',14,8,80,11],['island',9,50,45,12],['table',14,80,37,15],['sofa',69,110,18,60,'e'],['table',38,133,19,20],['stair',100,8,78,35,'e'],['wc',130,68,9,10],['tub',157,62,18,32],['desk',147,138,28,14]],
-'t3a-2':[['wardrobe',5,80,50,14],['wardrobe',115,105,55,10],['wc',118,68,9,10],['sink',122,85,12,8],['tub',155,62,14,26],['stair',95,10,72,45,'e']],
-'t4a-0':[['counter',22,53,75,13],['counter',82,77,16,30],['island',21,85,36,18],['table',28,147,40,21],['sofa',82,190,18,63,'e'],['table',48,208,19,26],['car',158,25,38,100],['wc',168,185,10,12],['sink',140,193,10,8],['stair',142,215,78,42,'e'],['wardrobe',102,55,12,50]],
-'t4a-1':[['desk',11,98,20,15],['wardrobe',14,162,83,11],['wardrobe',157,147,53,13],['desk',161,100,33,15],['wc',175,190,9,10],['tub',180,168,30,28],['stair',129,217,70,40,'w']]
+'t2a-1':[['car',22,28,38,75],['table',70,103,20,35],['sofa',118,102,18,52,'w'],['table',143,115,14,10],['counter',15,122,48,9],['wc',105,45,10,10],['sink',110,20,10,8]],
+'t2a-2':[['desk',8,93,14,20],['wc',106,38,10,10],['sink',108,60,12,8]],
+'t3a-0':[['car',27,70,40,95],['tank',150,110,18,18]],
+'t3a-1':[['counter',14,8,80,11],['island',9,50,45,12],['table',14,80,37,15],['sofa',69,110,18,60,'e'],['table',38,133,19,20],['wc',130,68,9,10],['tub',157,62,18,32],['desk',147,138,28,14]],
+'t3a-2':[['wardrobe',5,80,50,14],['wardrobe',115,105,55,10],['wc',118,68,9,10],['sink',122,85,12,8],['tub',155,62,14,26]],
+'t4a-0':[['counter',22,53,75,13],['counter',82,77,16,30],['island',21,85,36,18],['table',28,147,40,21],['sofa',82,190,18,63,'e'],['table',48,208,19,26],['car',158,25,38,100],['wc',168,185,10,12],['sink',140,193,10,8],['wardrobe',102,55,12,50]],
+'t4a-1':[['desk',11,98,20,15],['wardrobe',14,162,83,11],['wardrobe',157,147,53,13],['desk',161,100,33,15],['wc',175,190,9,10],['tub',180,168,30,28]]
 };
-// These 3B stair footprints are traced from the matching cropped plan images, not from 3A.
-FURN['t3b-0']=[['stair',97,10,76,42,'w']];
-FURN['t3b-1']=[['stair',100,35,73,22,'e']];
-FURN['t3b-2']=[['stair',101,11,68,39,'w']];
+
 
 /* ---------- 3D ---------- */
 let xpSync=null;
@@ -850,9 +847,8 @@ function initXP(){
     if(!PLANS?.[BY[id]?.img]?.[i])return null;
     const h=makeHouse(id,true),lv=h.levels[i];
     h.levels.forEach((l,k)=>{if(k!==i){disposeCatalogueFloor(l.g);h.root.remove(l.g);}});
-    lv.g.position.y=.24;lv.walls.scale.y=.92/LH;lv.ce.visible=false;
-    lv.g.children[0].material.color.setHex(0xddd2be);
-    lv.g.children[0].userData.ownMaterial=true;
+    lv.g.position.y=.24+(lv.g.userData.stairDepth||0);lv.walls.scale.y=.92/LH;lv.ce.visible=false;
+    lv.g.children[0].traverse(o=>{if(o.isMesh&&o.userData.ownMaterial)o.material.color.setHex(0xddd2be)});
     h.root.name='detailed-floor-'+id+'-'+i;
     return h.root;
   }
@@ -975,10 +971,10 @@ function initXP(){
     const t=BY[id];let tab=0;
     const draw=()=>{panel.innerHTML=`<button class="x" aria-label="Хаах">×</button><div class="eyebrow" style="color:#8a6a40">${t.kind}</div><h3>${lbl(t)}</h3><div style="font-size:13px;color:#6b6258;margin-top:4px">${areaTxt(t)} · Үнэ: лавлана уу</div>`+
       (t.img?(doll&&doll.id===id?`<div class="tabs">${t.levels.map((l,i)=>`<button data-dl="${i}" class="${doll.lv===i?'on':''}">${l[0].replace(' давхар','')}</button>`).join('')}</div>`:'')+`<div class="tabs"><button data-k="0" class="${tab===0?'on':''}">Төлөвлөгөө</button><button data-k="1" class="${tab===1?'on':''}">Өрөөнүүд</button></div>`+
-      (tab===0?`<img src="img/${t.img}_plans.jpg" alt="Төлөвлөгөө">`:`<table>${t.levels.map(l=>`<tr><td colspan="2" style="padding-top:10px;font-weight:700">${l[0]}</td></tr>`+l[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')).join('')}</table>`)+`<button class="btn pri" id="pgo">Дотогш орох (3D) →</button>`
+      (id==='2A'&&doll?.lv===1?'<p style="font-size:12px;color:#6b6258">1-р давхрын шатны зах тайрагдсан тул бүтэн эх планыг харна уу.</p>':'')+(tab===0?`<img src="img/${t.img}_plans.jpg" alt="Төлөвлөгөө">`:`<table>${t.levels.map(l=>`<tr><td colspan="2" style="padding-top:10px;font-weight:700">${l[0]}</td></tr>`+l[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')).join('')}</table>`)+`<button class="btn pri" id="pgo">${t.nop?"Давхрын 3D үзэх":"Дотогш орох (3D)"} →</button>`
       :`<p style="font-size:13px;color:#6b6258">Энэ загварын дэлгэрэнгүй зураг одоогоор байхгүй байна.</p>`);
       panel.classList.add('on');$('.x',panel).onclick=()=>panel.classList.remove('on');
-      $$('.tabs button[data-k]',panel).forEach(b=>b.onclick=()=>{tab=+b.dataset.k;draw()});$$('.tabs button[data-dl]',panel).forEach(b=>b.onclick=()=>{if(doll){setDollLevel(+b.dataset.dl);doll.t0=performance.now()}draw()});const g=$('#pgo');if(g)g.onclick=()=>enterHouse(cur)};
+      $$('.tabs button[data-k]',panel).forEach(b=>b.onclick=()=>{tab=+b.dataset.k;draw()});$$('.tabs button[data-dl]',panel).forEach(b=>b.onclick=()=>{if(doll){setDollLevel(+b.dataset.dl);doll.t0=performance.now()}draw()});const g=$('#pgo');if(g)g.onclick=()=>{if(cur&&!BY[id].nop)enterHouse(cur);else window.mvFloorRoute?.(id,true)}};
     draw();
   }
   tag.onclick=()=>{if(cur)enterHouse(cur)};
@@ -1000,44 +996,61 @@ function initXP(){
   const cyl=new THREE.CylinderGeometry(1,1,1,18);
   function bx(g,mat,cx,y0,cz,w,h,d){const b=new THREE.Mesh(bg,mat);b.scale.set(w,h,d);b.position.set(cx,y0+h/2,cz);b.castShadow=true;b.receiveShadow=true;g.add(b);return b}
   const treadM=MT(0xb49b7d,.65),stringM=MT(0x5c5045,.71),railM=MT(0x615145,.42),baseTrimM=MT(0xc2b6a6);
-  const PIVOT_UP=new THREE.Vector3(0,1,0);
-  function strut(g,mat,a,b,width){
-    const d=b.clone().sub(a),len=d.length(),mesh=bx(g,mat,0,0,0,width,len,width);
-    mesh.position.copy(a.clone().add(b).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(PIVOT_UP,d.normalize());
+  // Each flight is individually traced on the source plan: x,y,w,h,direction,treads,travel.
+  // No automatic splitting of a room into flights; the plans show different incoming/outgoing strips.
+  const PLAN_STAIRS={"t1-0":[[26,29,45,16,"w",9,"up"]],"t1-1":[[29,30,41,16,"w",8,"up"]],"t1-2":[[27,11,45,15,"w",9,"down"],[27,33,45,13,"e",9,"down"]],"t2a-0":[[91,50,48,14,"e",8,"up"]],"t2a-1":[],"t2a-2":[[131,34,18,44,"n",10,"down"],[151,34,15,44,"s",9,"down"]],"t3a-0":[[99,10,55,20,"e",10,"up"]],"t3a-1":[[98,11,55,18,"w",10,"down"],[101,35,48,18,"e",9,"up"]],"t3a-2":[[94,11,62,18,"e",10,"down"],[94,34,62,19,"w",10,"down"]],"t3b-0":[[99,10,55,19,"e",10,"up"]],"t3b-1":[[101,36,48,18,"e",9,"up"]],"t3b-2":[[101,11,62,18,"e",10,"down"],[101,34,62,19,"w",10,"down"]],"t4a-0":[[138,239,61,20,"e",10,"up"]],"t4a-1":[[130,219,61,17,"e",10,"down"],[130,240,61,17,"w",10,"down"]]};
+  const LANDINGS={'t1-2':[9,11,18,35],'t3a-2':[156,11,10,42],'t3b-2':[163,11,8,42],'t2a-2':[131,20,35,14],'t4a-1':[191,219,11,38]};
+  function stairLayout(type,i,p){
+    const key=type.img+'-'+i;
+    const flights=PLAN_STAIRS[key]||[];
+    // Reject any accidental wall intersection, including door/partition pixels.
+    const overlaps=(a,b)=>Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])>0&&Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])>0;
+    const valid=flights.filter(r=>r[0]>=0&&r[1]>=0&&r[0]+r[2]<=p.w&&r[1]+r[3]<=p.h&&!p.rects.some(w=>overlaps(r,w)));
+    const landing=LANDINGS[key];
+    return {flights:valid,landing:landing&&!p.rects.some(w=>overlaps(landing,w))?landing:null};
   }
-  function buildStair(g,cx,cz,W,D,s,cut,terminal){
-    const axis=s==='e'||s==='w',sign=s==='e'||s==='s'?1:-1,L=axis?W:D,span=axis?D:W;
-    if(!(L>.9&&span>.5))return;
-    const group=new THREE.Group();group.name='plan-stair';group.position.set(cx,0,cz);group.rotation.y=axis?(sign>0?0:Math.PI):(sign>0?-Math.PI/2:Math.PI/2);g.add(group);
-    // Uppermost plan shows the stair landing, not a new flight through the roof.
-    const two=!terminal&&span>=1.70&&L>=2.20;
-    const total=terminal?.36:(cut?1.30:LS);
-    const landing=two?Math.min(.81,L*.27):Math.min(.54,L*.19),run=L-landing;
-    const n=terminal?2:two?9:Math.max(9,Math.min(18,Math.round(run/.245)));
-    const width=two?(span-.15)*.5:Math.min(span-.055,1.26);
-    function flight(from,to,start,rise,z,edge){
-      const len=Math.abs(to-from),dir=Math.sign(to-from),depth=len/n;
-      for(let k=0;k<n;k++){
-        const y=start+rise*(k+1)/n,x=from+dir*depth*(k+.5);
-        bx(group,stringM,x,Math.max(0,y-.17),z,depth+.003,Math.min(y,.17),width-.02);
-        bx(group,treadM,x+dir*.009,y-.045,z,depth+.027,.045,width);
+  function planBox(g,p,mat,r,y,h){
+    const [x,z,w,d]=r,m=p.mpp;
+    return bx(g,mat,(x+w/2-p.w/2)*m,y,(z+d/2-p.h/2)*m,w*m,h,d*m);
+  }
+  function buildPlanStairs(g,p,layout){
+    const root=new THREE.Group();root.name='traced-plan-stairs';g.add(root);
+    const descending=layout.flights.filter(f=>f[6]==='down');
+    let downIndex=0;
+    for(const [x,z,w,d,dir,n,travel] of layout.flights){
+      const down=travel==='down',axis=dir==='e'||dir==='w',sign=dir==='e'||dir==='s'?1:-1;
+      const run=axis?w:d,depth=run/n;
+      const rise=1.35,base=down&&layout.landing?downIndex++*rise:0;
+      const flight=new THREE.Group();flight.name='source-stair-'+travel;flight.userData={footprint:[x,z,w,d],travel,treads:n};root.add(flight);
+      for(let j=0;j<n;j++){
+        const offset=(sign>0?j:n-1-j)*depth;
+        const r=axis?[x+offset,z,depth,d]:[x,z+offset,w,depth];
+        const level=down?-(base+rise*(j+1)/n):rise*(j+1)/n;
+        // Continuous solid risers and flush treads — not floating disconnected boards.
+        const bottom=down?-(base+rise+.13):0;
+        planBox(flight,p,stringM,r,bottom,level-bottom);
+        planBox(flight,p,treadM,r,level-.035,.035);
       }
-      const a=new THREE.Vector3(from,start+.83,edge),b=new THREE.Vector3(to,start+rise+.83,edge);
-      if(!terminal){strut(group,railM,a,b,.043);
-        for(let i=0;i<=4;i++){const q=i/4;bx(group,railM,from+(to-from)*q,start+rise*q,edge,.028,.845,.028);}}
     }
-    const near=-L/2,far=L/2-landing,mid=two?total*.5:total;
-    if(terminal){
-      bx(group,baseTrimM,far+landing*.5,0,0,landing,.055,width);
-      const guardX=far-landing*.23;
-      bx(group,railM,guardX,.83,0,.045,.045,width);
-      for(const k of [-1,1])bx(group,railM,guardX,0,k*(width*.5-.04),.042,.86,.042);
-      return;
+    if(layout.landing&&descending.length===2)planBox(root,p,treadM,layout.landing,-1.43,.08);
+    return root;
+  }
+  // Cut the floor precisely where an incoming flight is visible. Each tile keeps the original
+  // texture UV mapping, so stair openings do not stretch or shift the printed floor plan.
+  function planDeck(g,p,holes){
+    const xs=[0,p.w],ys=[0,p.h];for(const [x,y,w,h] of holes){xs.push(x,x+w);ys.push(y,y+h)}
+    const cuts=a=>[...new Set(a)].sort((a,b)=>a-b),X=cuts(xs),Y=cuts(ys),m=p.mpp;
+    const mat=new THREE.MeshStandardMaterial({map:getTex(p.tex),color:0xd9cec0,roughness:.82});
+    const floors=new THREE.Group();floors.name='plan-deck';g.add(floors);
+    for(let i=0;i<X.length-1;i++)for(let j=0;j<Y.length-1;j++){
+      const x=X[i],y=Y[j],w=X[i+1]-x,d=Y[j+1]-y;
+      if(holes.some(r=>x+w/2>r[0]&&x+w/2<r[0]+r[2]&&y+d/2>r[1]&&y+d/2<r[1]+r[3]))continue;
+      const geo=new THREE.PlaneGeometry(w*m,d*m),uv=geo.attributes.uv;
+      for(let n=0;n<uv.count;n++)uv.setXY(n,(x+uv.getX(n)*w)/p.w,1-(y+(1-uv.getY(n))*d)/p.h);
+      const fl=new THREE.Mesh(geo,mat);fl.rotation.x=-Math.PI/2;fl.position.set((x+w/2-p.w/2)*m,.014,(y+d/2-p.h/2)*m);fl.receiveShadow=true;fl.userData.ownMaterial=true;floors.add(fl);
+      planBox(floors,p,slabM,[x,y,w,d],-.22,.22);
     }
-    const shift=two?(width+.15)*.5:0;
-    flight(near,far,0,mid,-shift,-shift-width*.5+.035);
-    bx(group,treadM,far+landing*.5,mid-.085,0,landing,.085,two?span-.04:width);
-    if(two)flight(far,near,mid,total-mid,shift,shift+width*.5-.035);
+    return floors;
   }
   // Coordinates are traced from p_<type>_<floor>.jpg. First field is the room number on the drawing.
   const PLAN_BEDS={"t1-2":[[2,28,49,30,42,"n"],[3,137,77,44,40,"e"],[1,36,113,34,42,"n"]],"t2a-2":[[5,9,23,49,38,"w"],[4,20,125,40,39,"e"],[3,119,130,46,29,"e"]],"t3a-2":[[3,7,11,35,49,"n"],[2,8,117,52,47,"w"],[1,123,139,44,35,"e"]],"t3b-2":[[3,8,10,35,48,"n"],[2,10,115,52,47,"w"],[1,128,140,47,35,"e"]],"t4a-1":[[3,13,58,42,27,"w"],[3,13,127,42,27,"w"],[1,32,204,57,46,"e"],[2,150,28,52,59,"s"]]};
@@ -1048,7 +1061,7 @@ function initXP(){
       const room=rooms[num-1]?.[0]||'';
       return /^(?:Мастер )?Унтлагын өрөө$/iu.test(room)?[['bed',x,y,w,h,side,room,num]]:[];
     });
-    return [...(FURN[key]||[]),...beds];
+    return [...(FURN[key]||[]).filter(f=>f[0]!=='stair'),...beds];
   }
   function furnish(g,p,list,cut,terminal){
     const m=p.mpp;const solid=['bed','sofa','table','counter','island','car','wardrobe','desk','tank','tub'];
@@ -1072,15 +1085,20 @@ function initXP(){
       else if(t==='sink'){bx(g,FM.counter,cx,0,cz,Math.min(W,.9),.85,.45);bx(g,FM.white,cx,.85,cz,Math.min(W,.9)*.7,.06,.32)}
       else if(t==='tub'){const lw=W>H;bx(g,FM.white,cx,0,cz,lw?Math.min(W,1.8):Math.min(W,.85),.55,lw?Math.min(H,.85):Math.min(H,1.8))}
       else if(t==='tank'){const r=Math.min(W,H)/2;const c=new THREE.Mesh(cyl,FM.tank);c.scale.set(r,1.6,r);c.position.set(cx,.8,cz);c.castShadow=true;g.add(c)}
-      else if(t==='stair')buildStair(g,cx,cz,W,H,s,cut,terminal);
+      // Stair geometry is created independently from the floor-specific source trace.
     })
   }
   function makeHouse(id,cut){
     const root=new THREE.Group(),levels=[],P=PLANS[BY[id].img];
     P.forEach((p,i)=>{
       const g=new THREE.Group();g.position.y=i*LS;const m=p.mpp,Wm=p.w*m,Hm=p.h*m;
-      const fl=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshStandardMaterial({map:getTex(p.tex),color:0xd9cec0,roughness:.82}));fl.rotation.x=-Math.PI/2;fl.position.y=.01;fl.receiveShadow=true;g.add(fl);
-      const sl=new THREE.Mesh(bg,slabM);sl.scale.set(Wm+.6,.3,Hm+.6);sl.position.y=-.15;sl.receiveShadow=true;g.add(sl);
+      const layout=stairLayout(BY[id],i,p);
+      const holes=layout.flights.filter(f=>f[6]==='down').map(f=>f.slice(0,4));
+      if(layout.landing)holes.push(layout.landing);
+      planDeck(g,p,holes);
+      g.userData.stairDepth=holes.length?(layout.landing?2.9:1.55):0;
+      // Bottom of the section is visible through the opening, rather than the city terrain.
+      if(holes.length)for(const hole of holes)planBox(g,p,slabM,hole,-g.userData.stairDepth,.12);
       const walls=new THREE.Group();g.add(walls);
       p.rects.forEach(r=>{const w=r[2]*m,d=r[3]*m;const b=new THREE.Mesh(bg,wallM);b.scale.set(w,LH,d);b.position.set((r[0]+r[2]/2-p.w/2)*m,LH/2,(r[1]+r[3]/2-p.h/2)*m);b.castShadow=true;b.receiveShadow=true;walls.add(b);
         // Slim trim adds depth without changing wall collision geometry.
@@ -1088,6 +1106,10 @@ function initXP(){
         if(d>1.0&&w<.45)bx(walls,baseTrimM,b.position.x,0,b.position.z,w+.016,.075,d);
       });
       furnish(g,p,planFurniture(BY[id],i),cut,i===P.length-1);
+      buildPlanStairs(g,p,layout);
+      // Floor changes use the existing floor selector; prevent walking through unmodelled
+      // stair openings or through the sectioned stair volume.
+      p.col=[...planFurniture(BY[id],i).filter(f=>['bed','sofa','table','counter','island','car','wardrobe','desk','tank','tub'].includes(f[0])).map(f=>f.slice(1,5)),...layout.flights.map(f=>f.slice(0,4)),...(layout.landing?[layout.landing]:[])];
       const ce=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),ceilM);ce.rotation.x=Math.PI/2;ce.position.y=LH;g.add(ce);
       root.add(g);levels.push({g,ce,p,Wm,Hm,walls});
     });
@@ -1099,7 +1121,7 @@ function initXP(){
   }
   /* ===== хотхон дээрх бяцхан загвар (dollhouse): байшин сонгоход томорч дотор нь харагдана ===== */
   let doll=null;
-  function setDollLevel(i){doll.lv=i;doll.levels.forEach((l,k)=>{l.g.visible=k<=i;l.walls.scale.y=(k===i)?1.3/LH:1;l.ce.visible=k<i})}
+  function setDollLevel(i){doll.lv=i;doll.root.position.y=.03+(doll.levels[i].g.userData.stairDepth||0)*doll.S;doll.levels.forEach((l,k)=>{l.g.visible=k===i;l.g.position.y=0;l.walls.scale.y=1.3/LH;l.ce.visible=false})}
   function hideDoll(){if(!doll)return;scene.remove(doll.root);doll.g.visible=true;doll.hid.forEach(o=>o.visible=true);doll=null;st.fly=0}
   function showDoll(g){
     hideDoll();const id=g.userData.h.t;if(!BY[id].img||BY[id].nop||!PLANS?.[BY[id].img]?.length||g.userData.h.r)return false;
@@ -1109,7 +1131,7 @@ function initXP(){
   }
   function setLevel(i,at){
     const t=BY[I.type];I.lv=i;const L=I.levels[i],p=L.p;
-    I.levels.forEach((l,k)=>{l.g.visible=k<=i;l.ce.visible=(k<i)||(k===i&&!I.top);l.walls.scale.y=(I.top&&k===i)?1.3/LH:1});
+    I.levels.forEach((l,k)=>{l.g.visible=k===i;l.ce.visible=(k===i&&!I.top);l.walls.scale.y=(I.top&&k===i)?1.3/LH:1});
     if(at)I.pos.set(at.x,i*LS+1.6,at.z);else I.pos.set((p.start[0]-p.w/2)*p.mpp,i*LS+1.6,(p.start[1]-p.h/2)*p.mpp);
     const sx=I.pos.x/p.mpp+p.w/2,sy=I.pos.z/p.mpp+p.h/2;
     I.od=Math.max(L.Wm,L.Hm)*1.5+3.5;I.odMax=I.od*2.2;
@@ -1125,7 +1147,7 @@ function initXP(){
     hud.innerHTML=`<div class="ih-top"><button class="chip" id="iexit">← Хотхон руу</button><div class="ih-title"><div class="eyebrow">${lbl(t)} · ${t.kind}</div><b>${lv[0]}</b></div></div>
     <div class="ih-lv">${t.levels.slice(0,I.levels.length).map((l,i)=>`<button class="chip ${i===I.lv?'on':''}" data-i="${i}">${l[0].replace(' давхар','')}</button>`).join('')}<span class="ih-sep"></span><button class="chip ${I.top?'':'on'}" id="iwalk">Алхах</button><button class="chip ${I.top?'on':''}" id="iorbit">Давхрын зураг</button></div>
     <div class="ih-map" id="imap" style="aspect-ratio:${p.w}/${p.h}"><img src="${p.tex}" alt="Давхрын төлөвлөгөө" draggable="false"><i id="idot"></i></div>
-    <div class="ih-card"><div class="k">Өрөөнүүд · ${t.area?fmt(t.area)+' м² нийт':''}</div><p style="margin:4px 0 8px;color:inherit;font-size:11px">Дүрслэлийн хүрээ: ойр. ${dim.w.toFixed(1)} × ${dim.d.toFixed(1)} м. Энэ нь барилгын баталгаат гадна хэмжээ биш.</p><table>${lv[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')}</table></div>
+    <div class="ih-card"><div class="k">Өрөөнүүд · ${t.area?fmt(t.area)+' м² нийт':''}</div><p style="margin:4px 0 8px;color:inherit;font-size:11px">Шатны дүрслэл нь эх планын хэсэгчилсэн тойм; давхрыг товчоор солино. Дүрслэлийн хүрээ: ойр. ${dim.w.toFixed(1)} × ${dim.d.toFixed(1)} м. Энэ нь барилгын баталгаат гадна хэмжээ биш.</p><table>${lv[1].map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])} м²</td></tr>`).join('')}</table></div>
     <div class="ih-hint">${I.top?'Чирж эргүүлнэ · Скролл / хуруугаар томруулна · Өрөө дээр дарж орно':'Чирж эргэнэ · W A S D / сумаар алхана · Зураг дээр дарж шилжинэ'}</div>
     <div class="dpad"><button data-k="w">▲</button><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>`;
     I.dot=$('#idot');
@@ -1305,7 +1327,7 @@ function render3d(m){
    try{
      solo=typeof window.minersVillaSolo==='function'?window.minersVillaSolo(canvas,m.id,soloMode,Number(floor.value)):null;
      if(!solo)throw Error('No WebGL');
-     feedback.textContent=soloMode==='exterior'?(m.id==='5A'?'5A · Залгаа таун хаус. Гараж ба явган орц зам талын 1-р давхарт.':m.id==='5B'?'5B · Залгаа таун хаус. Зам талын зоорийн гараж нэг хаалгатай, хоёр машин цуваа зогсоно. Явган орц нь хажууд.':'Гадна төрхийн танилцуулгын загвар.'):(solo.plan?m.id+' · '+lv.label+' · Брошурын план дээр үндэслэсэн 3D. Барилгын ажлын зураг биш.':'Давхрын мэдээлэл ачаалж байна…');
+     feedback.textContent=soloMode==='exterior'?(m.id==='5A'?'5A · Залгаа таун хаус. Гараж ба явган орц зам талын 1-р давхарт.':m.id==='5B'?'5B · Залгаа таун хаус. Зам талын зоорийн гараж нэг хаалгатай, хоёр машин цуваа зогсоно. Явган орц нь хажууд.':'Гадна төрхийн танилцуулгын загвар.'):(solo.plan?m.id+' · '+lv.label+(m.id==='2A'&&Number(floor.value)===1?' · Шатны зах тайрагдсан, бүтэн эх планыг харна уу.':'')+' · Брошурын план дээр үндэслэсэн 3D. Шатны бүрэн огтлол, өндөр баталгаажаагүй. Барилгын ажлын зураг биш.':'Давхрын мэдээлэл ачаалж байна…');
    }catch{
      show3d=false;render3d(m);feedback.textContent=caption+' Энэ төхөөрөмж дээр 3D нээгдсэнгүй. План зургийг үзээрэй.';
    }
