@@ -346,7 +346,7 @@ section.pad{padding-block:clamp(50px,8vw,115px)}.shead{margin-bottom:25px}.shead
   <div class="fallback" id="xfb" hidden><img id="city-poster" alt="Miners Villa-ийн ерөнхий төлөвлөгөө"><div class="city-offline"><p id="city-error" role="status">Энэ төхөөрөмж дээр 3D нээгдсэнгүй. Хотхоны ерөнхий зургийг харуулж байна.</p><a class="btn pri" href="#plan">Генплан үзэх</a></div></div>
 </section>
 
-<div class="city-guide"><div class="wrap"><p>«Орчин» товчоор хотхоныг уул, хөндийтэй нь харна. Урд талын замын түвшин, хойд талын 1-р давхрын түвшнийг эх генпланд тулгуурлан дүрслэв. Зоорийн гарааштай 1, 3A, 3B, 5B загварт нам талын орц; бусад загварын гараашийн байршлыг эх планын дагуу хэвээр хадгална. Өндөржилт, зай, замын өргөн нь зөвхөн дүрслэлийн нэгж; инженерийн хэмжилт биш.</p><a href="#plan">Генплан ↓</a><a href="#catalog">Хаусны загварууд ↓</a></div></div>
+<div class="city-guide"><div class="wrap"><p>«Орчин» товчоор хотхоныг уул, хөндийтэй нь харна. Урд талын замын түвшин, хойд талын 1-р давхрын түвшнийг эх генпланд тулгуурлан дүрслэв. Зоорийн гарааштай 1, 3A, 3B, 5B загварт нам талын орц; бусад загварын гараашийн байршлыг эх планын дагуу хэвээр хадгална. Газрыг эгнээ дагуулан жигд налуулж, гадна хажуу хананд цонхны саналчилсан дүрслэл нэмсэн. Цонхны байршил болон газрын өндөржилт нь архитектур, инженерийн баталгаат зураг биш.</p><a href="#plan">Генплан ↓</a><a href="#catalog">Хаусны загварууд ↓</a></div></div>
 <div class="band"><div class="wrap">
   <div><b>21</b><span>Сууцны сонголт</span></div>
   <div><b>100.77</b><span>Бага талбай · м²</span></div>
@@ -545,10 +545,10 @@ const MV_HEIGHT={'1':2.88,'2A':2.0,'2B':2.0,'3A':2.88,'3B':2.88,'4A':1.92,'4B':2
 const MV_SPLIT=new Set(['1','3A','3B','4B','5B']);
 const MV_BASE_GARAGE=new Set(['1','3A','3B','5B']);
 const mvRoute=siteRoads.map(([w,pts])=>({width:w*136/2048,pts:pts.map(([x,y])=>[x*136/2048-68,y*102/1536-51])}));
-const mvGrade=(x,z)=>Math.max(.35,11-.22*(z-(x< -28?-.32:.28)*(x+28)));
+const mvGrade=(x,z)=>Math.max(.35,14-.30*(z-(x< -28?-.32:.28)*(x+28)));
 const mvRows=new Map();
 cityAligned.forEach(([x,z,a],i)=>{let r=mvRows.get(a);if(!r)mvRows.set(a,r=[]);r.push(i)});
-const mvBases=cityAligned.map(([x,z,a])=>{const r=mvRows.get(a);return r.reduce((v,i)=>v+mvGrade(cityAligned[i][0],cityAligned[i][1]),0)/r.length});
+const mvBases=cityAligned.map(([x,z,a],idx)=>{if(HOUSES[idx].t==='6')return mvGrade(x,z)-.08;const r=mvRows.get(a);return r.reduce((v,i)=>v+mvGrade(cityAligned[i][0],cityAligned[i][1])-(MV_SPLIT.has(HOUSES[i].t)?MV_FLOOR*.5:.08),0)/r.length});
 const mvNominal={'1':[2.9,3.2],'2A':[2.7,2.9],'2B':[3.1,3.3],'3A':[2.6,2.9],'3B':[2.7,3.0],'4A':[2.3,2.7],'4B':[3.1,3.4]};
 function mvMakePads(sizes){
  return cityAligned.map(([x,z,a,sx,sz],i)=>{
@@ -556,31 +556,65 @@ function mvMakePads(sizes){
   return {i,x,z,a,c:Math.cos(a),s:Math.sin(a),w:d[0],d:d[1],base:mvBases[i],rise:MV_SPLIT.has(h.t)?MV_FLOOR:0,t:h.t};
  });
 }
+// Continuous cross-sections: each row is graded as one long terrace, never as isolated mounds.
 function mvSurface(pads){
- const segs=mvRoute.flatMap(r=>r.pts.slice(1).map((b,i)=>({a:r.pts[i],b,w:r.width})));
- function roadBlend(x,z){let f=0;for(const {a,b,w} of segs){const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));const d=Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz);if(d<w/2+.20)f=Math.max(f,1-Math.max(0,(d-w/2)/.20));}return f;}
+ const groups=new Map();
+ for(const p of pads){const key=p.t==='6'?'block-'+p.i:p.a;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
+ const rows=[...groups.values()].map(ps=>{
+  const p=ps[0],xs=ps.map(q=>q.x),cx=ps.reduce((a,q)=>a+q.x,0)/ps.length,cz=ps.reduce((a,q)=>a+q.z,0)/ps.length;
+  const d=ps.map(q=>q.d).sort((a,b)=>a-b)[Math.floor(ps.length/2)],base=ps.reduce((a,q)=>a+q.base,0)/ps.length;
+  const rise=ps.reduce((a,q)=>a+q.rise,0)/ps.length;
+  return {cx,cz,a:p.a,d,base,rise,block:p.t==='6',left:Math.min(...xs)-p.w*.5,right:Math.max(...xs)+p.w*.5};
+ });
+ const cache=new Map(),smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+ function section(x){
+  const key=Math.round(x*50);if(cache.has(key))return cache.get(key);
+  const anchors=[{z:-51,y:mvGrade(x,-51)},{z:51,y:mvGrade(x,51)}];
+  for(const r of rows){
+   const f=smooth((x-r.left+4)/4)*smooth((r.right+4-x)/4);if(f<.005)continue;
+   const z=r.cz-Math.tan(r.a)*(x-r.cx),half=r.d*.5/Math.max(.7,Math.cos(r.a));
+   for(const [zz,yy] of [[z-half,r.base+r.rise],[z+half,r.base]]){
+    if(zz<=-51||zz>=51)continue;
+    const natural=mvGrade(x,zz),limit=r.block?2.0:.55,target=Math.max(natural-limit,Math.min(natural+limit,yy));
+    anchors.push({z:zz,y:natural+(target-natural)*f});
+   }
+  }
+  anchors.sort((a,b)=>a.z-b.z);
+  // A shared north-to-south profile can only descend, eliminating local heaps and potholes.
+  const compact=[];for(const a of anchors){const p=compact.at(-1);if(p&&a.z-p.z<.16){p.y=(p.y+a.y)/2;p.z=(p.z+a.z)/2;}else compact.push({...a});}
+  for(let i=1;i<compact.length;i++){const a=compact[i-1],b=compact[i];b.y=Math.min(a.y,Math.max(a.y-(b.z-a.z)*.62,b.y));}
+  // Avoid hard creases between adjacent terrace strips while keeping the continuous grade.
+  cache.set(key,compact);return compact;
+ }
+ return (x,z)=>{if(z<=-51||z>=51||Math.abs(x)>68)return mvGrade(x,z);const a=section(x);let i=1;while(i<a.length-1&&a[i].z<z)i++;const p=a[i-1],q=a[i],t=Math.max(0,Math.min(1,(z-p.z)/Math.max(.001,q.z-p.z)));return p.y+(q.y-p.y)*t;};
+}
 
- const grid=new Map(),cell=5;
- for(const p of pads){
-  const r=Math.hypot(p.w,p.d)/2+1.1;
-  for(let x=Math.floor((p.x-r)/cell);x<=Math.floor((p.x+r)/cell);x++)for(let z=Math.floor((p.z-r)/cell);z<=Math.floor((p.z+r)/cell);z++){
-   const k=x+','+z;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(p);
+// Proposed side glazing on existing solid exterior wall panels. Party walls are never selected.
+function mvSideWindowBoxes(id,boxes){
+ const floors=['1','3A','3B','5B','6'].includes(id)?3:2;
+ const from=MV_SPLIT.has(id)&&floors===3?1:0,output=[];
+ const endOnly=['2A','2B','5A','5B','6'].includes(id);
+ const glass=c=>c[0]<.19&&c[2]>c[0]*1.35&&c[2]>c[1]*.95;
+ for(const sign of [-1,1])for(let l=from;l<floors;l++){
+  const cy=(l+.48)*.91/floors+.02;
+  const candidates=boxes.filter(({q,c})=>{
+   const edge=sign<0?q[0]:q[3],h=q[4]-q[1],d=q[5]-q[2],w=q[3]-q[0];
+   return h>.12&&d>.14&&w<.20&&cy>q[1]+.035&&cy<q[4]-.035&&!glass(c)&&(sign<0?edge<(endOnly?.16:.38):edge>(endOnly?.84:.62));
+  }).map(b=>({...b,score:(b.q[5]-b.q[2])*(b.q[4]-b.q[1])*(1+Math.abs((sign<0?b.q[0]:b.q[3])-.5))})).sort((a,b)=>b.score-a.score);
+  for(const {q} of candidates){
+   const edge=sign<0?q[0]:q[3],cz=(q[2]+q[5])/2,ww=Math.min(.24,(q[5]-q[2])*.69),hh=Math.min(.19,(q[4]-q[1])*.58,2*(cy-q[1]-.02),2*(q[4]-cy-.02));
+   if(hh<.075||ww<.10)continue;
+   // Do not lay a new pane over existing source glass or an outward projecting obstruction.
+   const covered=boxes.some(b=>{const a=b.q,outer=sign<0?a[0]:a[3];return a[1]<cy+hh*.36&&a[4]>cy-hh*.36&&a[2]<cz+ww*.35&&a[5]>cz-ww*.35&&(sign*(outer-edge)>.007||glass(b.c)&&Math.abs(outer-edge)<.035);});
+   if(covered)continue;
+   const add=(offset,depth,y0,y1,z0,z1,c)=>{const x=edge+sign*offset;output.push({q:[x-depth/2,y0,z0,x+depth/2,y1,z1],c});};
+   add(.002,.012,cy-hh/2,cy+hh/2,cz-ww/2,cz+ww/2,[.15,.18,.19]);
+   add(.009,.008,cy-hh*.43,cy+hh*.43,cz-ww*.45,cz+ww*.45,[.075,.20,.29]);
+   add(.015,.006,cy-hh*.43,cy+hh*.43,cz-.005,cz+.005,[.18,.21,.22]);
+   break;
   }
  }
- const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
- return (x,z)=>{
-  const baseline=mvGrade(x,z);let weight=0,height=0;
-  for(const p of grid.get(Math.floor(x/cell)+','+Math.floor(z/cell))||[]){
-   const dx=x-p.x,dz=z-p.z,u=dx*p.c-dz*p.s,v=dx*p.s+dz*p.c;
-   const edge=Math.hypot(Math.max(0,Math.abs(u)-p.w*.5),Math.max(0,Math.abs(v)-p.d*.5));
-   if(edge>=1.1)continue;
-   // Front apron stays at garage sill; rear garden meets the next floor.
-   const blend=smooth((p.d*.22-v)/Math.max(.1,p.d*.44));
-   const y=p.base-.035+p.rise*blend;
-   const w=1-smooth(edge/1.1);height+=w*y;weight+=w;
-  }
-  if(!weight)return baseline;const w=Math.min(1,weight)*(1-roadBlend(x,z));return baseline*(1-w)+height/weight*w;
- };
+ return output;
 }
 
 function mvDriveways(pads){
@@ -630,24 +664,18 @@ function initXP(){
   // The driveway network follows the supplied brochure's drawn road alignments.
   // Widths and gaps are illustrative map-space visual clearances, not surveyed dimensions.
   
-  const mapTexture=new THREE.TextureLoader().load('img/map.webp',loaded=>{
-    const c=document.createElement('canvas');c.width=2048;c.height=1536;
-    const ctx=c.getContext('2d');if(!ctx)return;
-    ctx.filter="grayscale(1)";ctx.drawImage(loaded.image,0,0,c.width,c.height);ctx.filter="none";
-    ctx.globalCompositeOperation="source-atop";ctx.fillStyle="rgba(231,230,218,.24)";ctx.fillRect(0,0,c.width,c.height);ctx.globalCompositeOperation="source-over";
-    ctx.lineJoin='round';ctx.lineCap='round';
-    function trace(pts){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));}
-    // Connect source-confirmed basement garages to the traced southward road.
-    for(const d of mvDriveways(mvMakePads())){trace([d.from,d.to].map(([x,z])=>[(x+68)*2048/136,(z+51)*1536/102]));ctx.strokeStyle='#b0ae9c';ctx.lineWidth=d.width*2048/136;ctx.stroke();}
-    // Layer all curbs first; asphalt intersections stay continuous.
-    for(const [w,pts] of siteRoads){trace(pts);ctx.strokeStyle='#b7b5a8';ctx.lineWidth=w+4;ctx.stroke();}
-    for(const [w,pts] of siteRoads){trace(pts);ctx.strokeStyle='#50595a';ctx.lineWidth=w;ctx.stroke();}
-    ctx.setLineDash([10,13]);ctx.lineCap='butt';ctx.strokeStyle='#f1ead1';ctx.lineWidth=1.5;for(const [,pts] of siteRoads){trace(pts);ctx.stroke();}ctx.setLineDash([]);
-    const detailed=new THREE.CanvasTexture(c);detailed.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());detailed.encoding=THREE.sRGBEncoding;
-    ground.material.map=detailed;ground.material.needsUpdate=true;loaded.dispose();
-  });
-  const tex=mapTexture;tex.anisotropy=8;tex.encoding=THREE.sRGBEncoding;
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(W,D,420,315),new THREE.MeshStandardMaterial({map:tex,color:0xd8d5ce,roughness:1,transparent:true}));ground.geometry.rotateX(-Math.PI/2);ground.receiveShadow=true;scene.add(ground);
+  const mapCanvas=document.createElement('canvas');mapCanvas.width=2048;mapCanvas.height=1536;
+  const ctx=mapCanvas.getContext('2d');ctx.fillStyle='#89966e';ctx.fillRect(0,0,mapCanvas.width,mapCanvas.height);
+  // The brochure image remains in the 2D plan; 3D uses a clean graded landscape, not printed contours.
+  const wash=ctx.createLinearGradient(0,0,0,mapCanvas.height);wash.addColorStop(0,'rgba(120,137,91,.16)');wash.addColorStop(1,'rgba(186,181,135,.16)');ctx.fillStyle=wash;ctx.fillRect(0,0,mapCanvas.width,mapCanvas.height);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  function trace(pts){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));}
+  for(const d of mvDriveways(mvMakePads())){trace([d.from,d.to].map(([x,z])=>[(x+68)*2048/136,(z+51)*1536/102]));ctx.strokeStyle='#b8b6a5';ctx.lineWidth=d.width*2048/136;ctx.stroke();}
+  for(const [w,pts] of siteRoads){trace(pts);ctx.strokeStyle='#a7ab9c';ctx.lineWidth=w+4;ctx.stroke();}
+  for(const [w,pts] of siteRoads){trace(pts);ctx.strokeStyle='#50595a';ctx.lineWidth=w;ctx.stroke();}
+  ctx.setLineDash([10,13]);ctx.lineCap='butt';ctx.strokeStyle='#f1ead1';ctx.lineWidth=1.5;for(const [,pts] of siteRoads){trace(pts);ctx.stroke();}ctx.setLineDash([]);
+  const tex=new THREE.CanvasTexture(mapCanvas);tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());tex.encoding=THREE.sRGBEncoding;
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(W,D,300,225),new THREE.MeshStandardMaterial({map:tex,color:0xf4f4ed,roughness:1}));ground.geometry.rotateX(-Math.PI/2);ground.receiveShadow=true;scene.add(ground);
   // Illustrative off-site context, modelled from the supplied oblique reference.
   // Keep the entire brochure map rectangle flat; no address, parcel or survey heights are inferred.
   const smooth=(a,b,v)=>{const u=Math.max(0,Math.min(1,(v-a)/(b-a)));return u*u*(3-2*u)};
@@ -668,7 +696,7 @@ function initXP(){
   const dryColor=new THREE.Color(0x6f6449),grassColor=new THREE.Color(0x365837),darkColor=new THREE.Color(0x233f30);
   const groundColor=new THREE.Color();
   for(let i=0;i<verts.count;i++){
-    const x=verts.getX(i),z=verts.getZ(i),inside=Math.abs(x)<W/2&&Math.abs(z)<D/2,y=inside?-.9:siteY(x,z);
+    const x=verts.getX(i),z=verts.getZ(i),inside=Math.abs(x)<W/2&&Math.abs(z)<D/2,y=inside?mvGrade(x,z)-3:siteY(x,z);
     verts.setY(i,y);
     const patch=scrub(x,z)+.16*Math.sin(z*.37+x*.29)+.09*Math.cos(x*.48-z*.236);
     const treeBelt=rise(x,z,-11,-172,108,52,1)*smooth(6,27,y);
@@ -764,9 +792,12 @@ function initXP(){
         const z=((a[i+2]+a[i+5])/2-(mn[2]+mx[2])/2)*scale[2]+center[2];
         bxg(result,x,y,z,w,h,d,new THREE.Color(a[i+6],a[i+7],a[i+8]));
       }
+      const normalized=[];for(let i=0;i<a.length;i+=9)normalized.push({q:Array.from(a.slice(i,i+6),(v,j)=>(v-mn[j%3])/span[j%3]),c:Array.from(a.slice(i+6,i+9))});
+      const sideBoxes=mvSideWindowBoxes(id,normalized);
+      for(const {q,c} of sideBoxes){const x=((q[0]+q[3])/2-.5)*target[0]+center[0],y=q[1]*target[1]+center[1],z=((q[2]+q[5])/2-.5)*target[2]+center[2];bxg(result,x,y,z,(q[3]-q[0])*target[0],(q[4]-q[1])*target[1],(q[5]-q[2])*target[2],new THREE.Color(...c));}
       const geo=toGeo(result,0);
       geo.computeBoundingBox();geo.computeBoundingSphere();
-      geo.userData={source:'Sculta',type:id,units:source.units,boxes:source.count};
+      geo.userData={source:'Sculta',type:id,units:source.units,boxes:source.count,proposedSideWindows:sideBoxes.length/3};
       if(reference)reference.dispose();
       return geo;
     }catch(e){console.warn('Sculta model fallback',id,e);return reference;}
@@ -1480,14 +1511,14 @@ function cityFallback(){
  $('#mv-grade-audit').textContent=audit.buildings+' барилга · '+audit.rows+' эгнээ · '+audit.types+' загвар';
  const status=document.createElement('div');status.className='mv-cpu-note';status.textContent='Хөнгөн 3D · Эх генпланы байрлал · Загварын фасад хялбаршуулсан';box.append(status);
  let angle=.12,tilt=.66,zoom=1,drag=null,dirty=true;
- const decoded={};for(const [id,src] of Object.entries(window.MV_SCULTA_CITY||{})){try{const raw=Uint8Array.from(atob(src.data),v=>v.charCodeAt(0)),a=new Float32Array(raw.buffer),mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity],b=[];for(let i=0;i<a.length;i+=9){for(let j=0;j<3;j++){mn[j]=Math.min(mn[j],a[i+j]);mx[j]=Math.max(mx[j],a[i+3+j]);}b.push(Array.from(a.slice(i,i+9)));}const sp=mx.map((v,j)=>Math.max(.00001,v-mn[j]));decoded[id]=b.map(v=>{const q=v.slice(0,6).map((n,i)=>(n-mn[i%3])/sp[i%3]);return {q,c:v.slice(6),vol:(q[3]-q[0])*(q[4]-q[1])*(q[5]-q[2]),face:Math.max((q[3]-q[0])*(q[4]-q[1]),(q[4]-q[1])*(q[5]-q[2]),(q[3]-q[0])*(q[5]-q[2]))};}).sort((a,b)=>(b.vol+b.face*.018)-(a.vol+a.face*.018)).slice(0,42);}catch(e){console.warn('CPU source model',id,e)}}
+ const decoded={};for(const [id,src] of Object.entries(window.MV_SCULTA_CITY||{})){try{const raw=Uint8Array.from(atob(src.data),v=>v.charCodeAt(0)),a=new Float32Array(raw.buffer),mn=[Infinity,Infinity,Infinity],mx=[-Infinity,-Infinity,-Infinity],b=[];for(let i=0;i<a.length;i+=9){for(let j=0;j<3;j++){mn[j]=Math.min(mn[j],a[i+j]);mx[j]=Math.max(mx[j],a[i+3+j]);}b.push(Array.from(a.slice(i,i+9)));}const sp=mx.map((v,j)=>Math.max(.00001,v-mn[j]));const norm=b.map(v=>{const q=v.slice(0,6).map((n,i)=>(n-mn[i%3])/sp[i%3]);return {q,c:v.slice(6),vol:(q[3]-q[0])*(q[4]-q[1])*(q[5]-q[2]),face:Math.max((q[3]-q[0])*(q[4]-q[1]),(q[4]-q[1])*(q[5]-q[2]),(q[3]-q[0])*(q[5]-q[2]))};});decoded[id]=norm.slice().sort((a,b)=>(b.vol+b.face*.018)-(a.vol+a.face*.018)).slice(0,42).concat(mvSideWindowBoxes(id,norm));}catch(e){console.warn('CPU source model',id,e)}}
  const hasModels=Object.keys(decoded).length===10;if(hasModels)status.textContent='Хөнгөн 3D · Sculta эх загварын хялбаршуулсан фасад';
  const style=document.createElement('style');style.textContent='#mv-cpu{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#xp.city-cpu .city-controls{display:grid}#xp.city-cpu #xpill{display:none}.mv-cpu-note{position:absolute;bottom:15px;left:16px;right:76px;font-size:12px;color:#fff;background:#14221bdd;padding:9px 12px;border-radius:8px;z-index:3;max-width:430px}.city-controls [data-city=south],.city-controls [data-city=north]{font-size:11px!important}';document.head.append(style);
  function draw(){
   const w=box.clientWidth,h=box.clientHeight,dpr=Math.min(1.5,devicePixelRatio||1);c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
   const scale=Math.min(w/154,h/97)*zoom,co=Math.cos(angle),si=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
   const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#829db1');sky.addColorStop(.48,'#d0d9ca');sky.addColorStop(1,'#8b9473');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-  function project(x,y,z){x+=1;z+=14;const q=x*si+z*co;return [w*.5+(x*co-z*si)*scale,h*.54+(q*st-(y-13)*ct)*scale,q*ct+(y-13)*st];}
+  function project(x,y,z){x+=1;z+=14;const q=x*si+z*co;return [w*.5+(x*co-z*si)*scale,h*.54+(q*st-(y-16)*ct)*scale,q*ct+(y-16)*st];}
   function poly(pts,color,stroke){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.45;ctx.stroke();}}
   const yOutside=(x,z)=>{const e=Math.max(Math.abs(x)-68,Math.abs(z)-51),t=Math.max(0,Math.min(1,e/38));const hill=(cx,cz,rx,rz,H)=>H*Math.exp(-((x-cx)**2/rx**2+(z-cz)**2/rz**2));return (1-t)*mvGrade(x,z)+t*(hill(-116,-124,88,75,52)+hill(130,-138,90,78,60)+hill(0,-200,140,100,30)+hill(-130,86,70,65,7));};
   const surface=(x,z)=>Math.abs(x)<=68&&Math.abs(z)<=51?height(x,z):yOutside(x,z);
@@ -1507,7 +1538,7 @@ function cityFallback(){
     const faces=[];const tint=(rgb,f)=>'#'+rgb.map(v=>Math.round(Math.max(0,Math.min(1,Math.pow(Math.max(0,v),1/2.2)*f))*255).toString(16).padStart(2,'0')).join('');
     const cxCam=Math.sin(angle)*p.c-Math.cos(angle)*p.s,czCam=Math.sin(angle)*p.s+Math.cos(angle)*p.c;
     for(const {q,c:rgb} of decoded[p.t]){const [u0,y0,v0,u1,y1,v1]=q.map((v,k)=>k%3===0?(v-.5)*p.w:k%3===1?v*H:(v-.5)*p.d);
-     const groundAt=v=>p.rise*Math.max(0,Math.min(1,(front-v)/p.d));
+     const groundAt=v=>Math.max(0,height(p.x+p.s*v,p.z+p.c*v)-p.base);
      function face(verts,light,clip){const pp=verts.map(([u,y,v])=>P(u,clip?Math.max(y,groundAt(v)):y,v));faces.push({p:pp,depth:pp.reduce((a,b)=>a+b[2],0)/4,c:tint(rgb,light)});}
      if(y1<groundAt(v1)-.02)continue;
      if(czCam>0)face([[u0,y0,v1],[u1,y0,v1],[u1,y1,v1],[u0,y1,v1]],.95,true);
