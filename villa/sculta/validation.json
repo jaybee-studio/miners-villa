@@ -1,0 +1,122 @@
+[
+  {
+    "id": "1",
+    "type": "Сингл хаус",
+    "area": 296.97,
+    "units": 1,
+    "levels": 3,
+    "parts": 479,
+    "bytes": 180956,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 1
+  },
+  {
+    "id": "2A",
+    "type": "Твин хаус",
+    "area": 199.2,
+    "units": 2,
+    "levels": 2,
+    "parts": 497,
+    "bytes": 189808,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 2
+  },
+  {
+    "id": "2B",
+    "type": "Твин хаус",
+    "area": 247.42,
+    "units": 2,
+    "levels": 2,
+    "parts": 504,
+    "bytes": 192040,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 2
+  },
+  {
+    "id": "3A",
+    "type": "Сингл хаус",
+    "area": 205.76,
+    "units": 1,
+    "levels": 3,
+    "parts": 461,
+    "bytes": 178112,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 1
+  },
+  {
+    "id": "3B",
+    "type": "Сингл хаус",
+    "area": 216.79,
+    "units": 1,
+    "levels": 3,
+    "parts": 461,
+    "bytes": 178788,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 1
+  },
+  {
+    "id": "4A",
+    "type": "Сингл хаус",
+    "area": 184.75,
+    "units": 1,
+    "levels": 2,
+    "parts": 311,
+    "bytes": 126820,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 1
+  },
+  {
+    "id": "4B",
+    "type": "Сингл хаус",
+    "area": 281.36,
+    "units": 1,
+    "levels": 2,
+    "parts": 322,
+    "bytes": 130872,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 1
+  },
+  {
+    "id": "5A",
+    "type": "Таун хаус",
+    "area": 212.73,
+    "units": 4,
+    "levels": 2,
+    "parts": 870,
+    "bytes": 315704,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 4
+  },
+  {
+    "id": "5B",
+    "type": "Таун хаус",
+    "area": 266.09,
+    "units": 4,
+    "levels": 3,
+    "parts": 1285,
+    "bytes": 458652,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 4
+  },
+  {
+    "id": "6",
+    "type": "Мульт хаус",
+    "area": null,
+    "units": 12,
+    "levels": 3,
+    "parts": 1212,
+    "bytes": 428768,
+    "strict": true,
+    "watertight": true,
+    "unitsVerified": 12
+  }
+]

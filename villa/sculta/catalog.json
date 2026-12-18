@@ -1,0 +1,72 @@
+[
+  {
+    "id": "1",
+    "type": "Сингл хаус",
+    "area": 296.97,
+    "units": 1,
+    "levels": 3
+  },
+  {
+    "id": "2A",
+    "type": "Твин хаус",
+    "area": 199.2,
+    "units": 2,
+    "levels": 2
+  },
+  {
+    "id": "2B",
+    "type": "Твин хаус",
+    "area": 247.42,
+    "units": 2,
+    "levels": 2
+  },
+  {
+    "id": "3A",
+    "type": "Сингл хаус",
+    "area": 205.76,
+    "units": 1,
+    "levels": 3
+  },
+  {
+    "id": "3B",
+    "type": "Сингл хаус",
+    "area": 216.79,
+    "units": 1,
+    "levels": 3
+  },
+  {
+    "id": "4A",
+    "type": "Сингл хаус",
+    "area": 184.75,
+    "units": 1,
+    "levels": 2
+  },
+  {
+    "id": "4B",
+    "type": "Сингл хаус",
+    "area": 281.36,
+    "units": 1,
+    "levels": 2
+  },
+  {
+    "id": "5A",
+    "type": "Таун хаус",
+    "area": 212.73,
+    "units": 4,
+    "levels": 2
+  },
+  {
+    "id": "5B",
+    "type": "Таун хаус",
+    "area": 266.09,
+    "units": 4,
+    "levels": 3
+  },
+  {
+    "id": "6",
+    "type": "Мульт хаус",
+    "area": null,
+    "units": 12,
+    "levels": 3
+  }
+]
