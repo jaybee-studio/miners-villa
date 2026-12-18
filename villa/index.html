@@ -1208,19 +1208,20 @@ function initXP(){
   const treadM=MT(0xb49b7d,.65),stringM=MT(0x5c5045,.71),railM=MT(0x615145,.42),baseTrimM=MT(0xc2b6a6);
   // Each flight is individually traced on the source plan: x,y,w,h,direction,treads,travel.
   // No automatic splitting of a room into flights; the plans show different incoming/outgoing strips.
-  const PLAN_STAIRS={"t1-0":[[26,29,45,16,"w",9,"up"]],"t1-1":[[29,30,41,16,"w",8,"up"]],"t1-2":[[27,11,45,15,"w",9,"down"],[27,33,45,13,"e",9,"down"]],"t2a-0":[[91,50,48,14,"e",8,"up"]],"t2a-1":[[151,40,15,39,"s",8,"up"]],"t2a-2":[[131,34,18,44,"n",10,"down"],[151,34,15,44,"s",9,"down"]],"t3a-0":[[99,10,55,20,"e",10,"up"]],"t3a-1":[[98,11,55,18,"w",10,"down"],[101,35,48,18,"e",9,"up"]],"t3a-2":[[94,11,62,18,"e",10,"down"],[94,34,62,19,"w",10,"down"]],"t3b-0":[[99,10,55,19,"e",10,"up"]],"t3b-1":[[101,36,48,18,"e",9,"up"]],"t3b-2":[[101,11,62,18,"e",10,"down"],[101,34,62,19,"w",10,"down"]],"t4a-0":[[138,239,61,20,"e",10,"up"]],"t4a-1":[[130,219,61,17,"e",10,"down"],[130,240,61,17,"w",10,"down"]]};
+  const PLAN_STAIRS={"t1-0":[[26,29,45,16,"w",9,"up"]],"t1-1":[[29,30,41,16,"w",8,"up"]],"t1-2":[[27,11,45,15,"w",9,"down"],[27,33,45,13,"e",9,"down"]],"t2a-0":[[91,50,48,14,"e",8,"up"]],"t2a-1":[[151,40,15,39,"n",8,"up"]],"t2a-2":[[131,40,18,39,"n",10,"down"],[151,40,15,39,"s",8,"down"]],"t3a-0":[[99,10,55,20,"e",10,"up"]],"t3a-1":[[98,11,55,18,"w",10,"down"],[101,35,48,18,"e",9,"up"]],"t3a-2":[[94,11,62,18,"e",10,"down"],[94,34,62,19,"w",10,"down"]],"t3b-0":[[99,10,55,19,"e",10,"up"]],"t3b-1":[[101,36,48,18,"e",9,"up"]],"t3b-2":[[101,11,62,18,"e",10,"down"],[101,34,62,19,"w",10,"down"]],"t4a-0":[[138,239,61,20,"e",10,"up"]],"t4a-1":[[130,219,61,17,"e",10,"down"],[130,240,61,17,"w",10,"down"]]};
   const TRACE_FURN={"2B-0":[["table",27,186,30,18],["table",19,242,30,41],["sofa",131,211,18,35,"w"]],"2B-1":[["car",28,118,48,92],["car",28,221,48,91]],"2B-2":[["bed",24,50,52,28,"w"],["bed",24,198,51,44,"w"],["bed",163,218,58,35,"e"]],"4B-0":[["sofa",17,74,64,14,"n"]],"4B-1":[["car",152,66,54,99],["table",39,169,38,22],["sofa",37,218,18,46,"w"]],"4B-2":[["bed",18,86,45,35,"w"],["bed",22,201,54,53,"w"],["bed",162,119,51,44,"e"]],"5A-1":[["car",148,33,64,109],["table",19,137,36,19],["sofa",15,184,17,61,"w"]],"5A-2":[["bed",19,71,53,41,"w"],["bed",18,181,53,44,"w"],["bed",160,61,49,59,"n"]],"5B-0":[["car",143,20,64,107],["car",143,143,64,107],["sofa",22,188,40,16,"s"]],"5B-1":[["table",163,235,39,16],["sofa",187,269,19,55,"e"]],"5B-2":[["bed",149,26,55,44,"e"],["bed",154,147,52,45,"e"],["bed",24,157,58,42,"w"]],"6A-0":[["bed",25,123,46,28,"w"],["bed",145,126,47,43,"n"],["table",47,364,25,32]],"6B-0":[["bed",22,130,47,31,"w"],["bed",147,128,48,42,"n"],["table",151,356,31,24]],"6C-0":[["bed",20,29,36,53,"w"],["bed",167,30,42,55,"e"],["sofa",25,212,64,16,"s"],["table",38,259,28,30]],"6C-1":[["bed",21,38,49,47,"w"],["bed",153,34,48,48,"e"]],"6D-0":[["bed",19,28,47,51,"w"],["bed",161,30,48,53,"e"],["table",170,259,29,25]],"6D-1":[["bed",22,35,45,49,"w"],["bed",154,35,47,43,"e"]],"6E-0":[["bed",23,77,48,48,"w"],["bed",144,34,47,51,"e"],["table",54,288,30,25]],"6F-0":[["bed",78,35,44,53,"w"],["bed",159,32,45,47,"e"],["table",63,250,31,27]],"6G-0":[["bed",24,63,48,43,"w"],["bed",164,33,41,54,"e"],["table",68,327,27,31]],"6G-1":[["bed",24,59,46,45,"w"],["bed",153,30,47,52,"e"]],"6H-0":[["bed",82,26,46,35,"w"],["bed",166,57,50,39,"e"],["bed",160,236,40,35,"e"],["table",45,182,27,29]],"6H-1":[["bed",40,27,44,50,"n"],["bed",158,57,47,34,"e"]],"6I-0":[["bed",30,57,48,43,"w"],["bed",157,34,42,52,"e"],["table",66,252,32,30]],"6I-1":[["bed",135,38,50,44,"e"]],"6J-0":[["bed",22,54,43,38,"w"],["bed",132,31,44,49,"e"],["table",112,280,27,30]],"6K-0":[["bed",27,70,49,48,"w"],["bed",150,39,46,52,"e"],["table",133,333,27,30]],"6L-0":[["bed",78,32,45,46,"w"],["bed",156,33,50,42,"e"],["table",62,247,27,28]]};
   const TRACE_STAIRS={"2B-0":[[182,79,19,48,"s",9,"up"]],"2B-1":[[181,139,20,47,"n",9,"up"]],"2B-2":[[180,101,20,42,"n",9,"down"],[205,101,21,42,"s",9,"down"]],"4B-0":[[140,254,57,16,"e",10,"up"]],"4B-1":[[145,245,28,20,"e",7,"up"]],"4B-2":[[140,232,55,16,"w",9,"down"],[140,252,55,13,"e",9,"down"]],"5A-0":[[141,70,48,20,"e",8,"up"]],"5A-1":[[142,235,46,23,"e",8,"up"]],"5A-2":[[141,212,58,21,"e",10,"down"],[141,239,58,17,"w",10,"down"]],"5B-0":[[43,42,55,15,"w",9,"up"]],"5B-1":[[35,168,62,19,"e",10,"down"],[52,193,44,18,"w",8,"up"]],"5B-2":[[33,19,62,16,"w",10,"down"],[33,41,62,15,"e",10,"down"]],"6C-0":[[56,147,45,19,"w",8,"up"]],"6C-1":[[52,131,33,14,"e",7,"down"],[52,154,36,19,"w",7,"down"]],"6D-0":[[133,144,49,18,"e",9,"up"]],"6D-1":[[150,132,40,13,"w",8,"down"],[150,151,40,16,"e",8,"down"]],"6G-0":[[67,163,45,19,"w",9,"up"]],"6G-1":[[49,132,39,17,"e",8,"down"],[49,154,47,18,"w",9,"down"]],"6H-0":[[164,128,36,14,"e",7,"up"]],"6H-1":[[146,126,43,12,"w",8,"down"],[146,145,43,18,"e",8,"down"]],"6I-0":[[58,150,44,15,"w",8,"up"]],"6I-1":[[42,131,35,15,"e",8,"down"],[42,154,35,15,"w",8,"down"]]};
   const TRACE_LANDINGS={"2B-2":[180,88,46,13],"4B-2":[128,232,12,33],"5A-2":[199,212,14,44],"5B-2":[20,19,13,37],"6C-1":[85,131,6,42],"6D-1":[140,132,10,35],"6G-1":[96,132,7,40],"6H-1":[136,126,10,37],"6I-1":[77,131,7,38]};
-  const LANDINGS={'t1-2':[9,11,18,35],'t3a-2':[156,11,10,42],'t3b-2':[163,11,8,42],'t2a-2':[131,20,35,14],'t4a-1':[191,219,11,38]};
+  const LANDINGS={'t1-2':[9,11,18,35],'t3a-2':[156,11,10,42],'t3b-2':[163,11,8,42],'t2a-2':[131,20,35,20],'t4a-1':[191,219,11,38]};
   function stairLayout(type,i,p){
     const key=type.img+'-'+i;
     const flights=PLAN_STAIRS[key]||[];
     // Reject any accidental wall intersection, including door/partition pixels.
     const overlaps=(a,b)=>Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])>0&&Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])>0;
     const valid=flights.filter(r=>r[0]>=0&&r[1]>=0&&r[0]+r[2]<=p.w&&r[1]+r[3]<=p.h&&!p.rects.some(w=>overlaps(r,w)));
-    const landing=LANDINGS[key];
-    return {flights:valid,landing:landing&&!p.rects.some(w=>overlaps(landing,w))?landing:null};
+    const landing=LANDINGS[key],upLanding=key==='t2a-1'?[151,20,15,20]:null;
+    const clear=r=>r&&r[0]>=0&&r[1]>=0&&r[0]+r[2]<=p.w&&r[1]+r[3]<=p.h&&!p.rects.some(w=>overlaps(r,w));
+    return {flights:valid,landing:clear(landing)?landing:null,upLanding:clear(upLanding)?upLanding:null,rise:key==='t2a-1'||key==='t2a-2'?LS/2:(p.stairRise||1.35)};
   }
   function planBox(g,p,mat,r,y,h){
     const [x,z,w,d]=r,m=p.mpp;
@@ -1233,7 +1234,7 @@ function initXP(){
     for(const [x,z,w,d,dir,n,travel] of layout.flights){
       const down=travel==='down',axis=dir==='e'||dir==='w',sign=dir==='e'||dir==='s'?1:-1;
       const run=axis?w:d,depth=run/n;
-      const rise=p.stairRise||1.35,base=down&&layout.landing?downIndex++*rise:0;
+      const rise=layout.rise,base=down&&layout.landing?downIndex++*rise:0;
       const flight=new THREE.Group();flight.name='source-stair-'+travel;flight.userData={footprint:[x,z,w,d],travel,treads:n};root.add(flight);
       for(let j=0;j<n;j++){
         const offset=(sign>0?j:n-1-j)*depth;
@@ -1245,7 +1246,8 @@ function initXP(){
         planBox(flight,p,treadM,r,level-.035,.035);
       }
     }
-    if(layout.landing&&descending.length===2)planBox(root,p,treadM,layout.landing,-(p.stairRise||1.35)-.08,.08);
+    if(layout.landing&&descending.length===2)planBox(root,p,treadM,layout.landing,-layout.rise-.12,.12);
+    if(layout.upLanding){planBox(root,p,stringM,layout.upLanding,0,layout.rise-.035);planBox(root,p,treadM,layout.upLanding,layout.rise-.035,.035);}
     return root;
   }
   // Cut the floor precisely where an incoming flight is visible. Each tile keeps the original
@@ -1309,7 +1311,7 @@ function initXP(){
       const holes=layout.flights.filter(f=>f[6]==='down').map(f=>f.slice(0,4));
       if(layout.landing)holes.push(layout.landing);
       planDeck(g,p,holes);
-      g.userData.stairDepth=holes.length?(layout.landing?2.9:1.55):0;
+      g.userData.stairDepth=holes.length?(layout.rise*(layout.landing?2:1)+.20):0;
       // Bottom of the section is visible through the opening, rather than the city terrain.
       if(holes.length)for(const hole of holes)planBox(g,p,slabM,hole,-g.userData.stairDepth,.12);
       const walls=new THREE.Group();g.add(walls);
@@ -1322,7 +1324,7 @@ function initXP(){
       buildPlanStairs(g,p,layout);
       // Floor changes use the existing floor selector; prevent walking through unmodelled
       // stair openings or through the sectioned stair volume.
-      p.col=[...planFurniture(BY[id],i).filter(f=>['bed','sofa','table','counter','island','car','wardrobe','desk','tank','tub'].includes(f[0])).map(f=>f.slice(1,5)),...layout.flights.map(f=>f.slice(0,4)),...(layout.landing?[layout.landing]:[])];
+      p.col=[...planFurniture(BY[id],i).filter(f=>['bed','sofa','table','counter','island','car','wardrobe','desk','tank','tub'].includes(f[0])).map(f=>f.slice(1,5)),...layout.flights.map(f=>f.slice(0,4)),...(layout.landing?[layout.landing]:[]),...(layout.upLanding?[layout.upLanding]:[])];
       const ce=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),ceilM);ce.rotation.x=Math.PI/2;ce.position.y=LH;g.add(ce);
       root.add(g);levels.push({g,ce,p,Wm,Hm,walls});
     });
