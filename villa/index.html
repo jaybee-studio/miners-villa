@@ -827,7 +827,7 @@ function initXP(){
     for(const geo of previous)if(mvSolo?.obj.geometry!==geo)geo.dispose();
     rebuildGrade();
     document.dispatchEvent(new Event('mv-plans-ready'));
-    if(cur&&!doll&&showDoll(cur))showPanel(cur.userData.h.t);
+    if(cur&&!doll&&panel.classList.contains('on'))showPanel(cur.userData.h.t);
   }).catch(()=>{});
   // Map dimensions are illustrative map units; interior values use each traced plan's scale.
   const facade={
@@ -1139,7 +1139,7 @@ function initXP(){
   rebuildGrade();
   // orbit
   const st={th:.16,ph:.57,r:170,tx:0,tz:-4,tr:170,fly:0};
-  function place(){const p=st.ph,t=st.th;const y=cur?cur.position.y+1:mvGrade(st.tx,st.tz);cam.position.set(st.tx+st.r*Math.sin(p)*Math.sin(t),y+st.r*Math.cos(p),st.tz+st.r*Math.sin(p)*Math.cos(t));cam.lookAt(st.tx,y,st.tz)}
+  function place(){const p=st.ph,t=st.th;const y=doll?doll.root.position.y+.5:mvGrade(st.tx,st.tz);cam.position.set(st.tx+st.r*Math.sin(p)*Math.sin(t),y+st.r*Math.cos(p),st.tz+st.r*Math.sin(p)*Math.cos(t));cam.lookAt(st.tx,y,st.tz)}
   let drag=null,moved=0,pts=new Map(),pd=0;
   cv.addEventListener('pointerdown',e=>{if(mode==='in')return;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};moved=0});
   cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -1153,7 +1153,7 @@ function initXP(){
     else{st.th-=dx*.006;st.ph=Math.min(1.45,Math.max(.25,st.ph-dy*.005))}
   });
   const up=e=>{if(mode==='in')return;pts.delete(e.pointerId);pd=0;if(pts.size===0){if(drag&&moved<6)click(e);drag=null}};
-  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);pd=0;drag=null;moved=0});
   cv.addEventListener('wheel',e=>{if(mode==='city'&&!e.shiftKey)return;e.preventDefault();if(mode==='in'){if(I.top)I.od=Math.min(I.odMax,Math.max(2.5,I.od*(1+e.deltaY*.0012)));return}st.tr=Math.min(385,Math.max(doll?5:18,st.tr*(1+e.deltaY*.0012)))},{passive:false});
   const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
   function hit(e){const b=cv.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);ray.setFromCamera(mv,cam);if(doll&&ray.intersectObject(doll.root,true).length)return doll.g;const r=ray.intersectObjects(pick.filter(m=>m.parent.visible),false);return r.length?r[0].object.userData.g:null}
@@ -1161,7 +1161,7 @@ function initXP(){
   let cur=null;const ring=new THREE.Mesh(new THREE.RingGeometry(2.1,2.6,40),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
   const tag=$('#xtag'),panel=$('#xpanel');
   function click(e){const g=hit(e);if(!g){cur=null;ring.visible=false;tag.style.display='none';panel.classList.remove('on');hideDoll();return}
-    if(doll?.g===g){showPanel(g.userData.h.t);return}cur=g;ring.position.set(g.position.x,g.position.y+.08,g.position.z);ring.visible=true;selectType(g.userData.h.t);showDoll(g);showPanel(g.userData.h.t)}
+    if(doll?.g===g){showPanel(g.userData.h.t);return}hideDoll();cur=g;ring.position.set(g.position.x,g.position.y+.08,g.position.z);ring.visible=true;selectType(g.userData.h.t);showPanel(g.userData.h.t)}
   const multiareas={A:126,B:125.21,C:192.25,D:189.64,E:116.46,F:136.42,G:178.79,H:198.52,I:189.66,J:126.32,K:100.77,L:120.85};
   const unitCount=id=>id==='2A'||id==='2B'?2:id==='5A'||id==='5B'?4:1;
   const validVariants=g=>Object.keys(multiareas).filter(l=>!MV_MULTI_LOCATION[l].groups||MV_MULTI_LOCATION[l].groups.includes(g.userData.h.cluster));
@@ -1169,7 +1169,7 @@ function initXP(){
   function showPanel(id){
     const t=BY[id];let tab=0;
     const draw=()=>{
-      const current=doll?.id===id?doll:null,variant=current?.variant,lv=modelLevels(id,variant||'A');
+      const current=doll?.id===id?doll:null,variant=current?.variant||(id==='6'?validVariants(cur)[0]:null),lv=modelLevels(id,variant||'A');
       const idx=current?.lv||0,area=id==='6'?fmt(multiareas[variant||'A'])+' м²':areaTxt(t);
       const plan=id==='6'?'img/t6_'+(variant||'A')+'.jpg':'img/'+t.img+'_plans.jpg';
       const units=unitCount(id);
@@ -1183,12 +1183,12 @@ function initXP(){
       panel.classList.add('on');$('.x',panel).onclick=()=>panel.classList.remove('on');
       $$('.tabs button[data-k]',panel).forEach(b=>b.onclick=()=>{tab=+b.dataset.k;draw()});
       $$('.tabs button[data-dl]',panel).forEach(b=>b.onclick=()=>{if(doll){setDollLevel(+b.dataset.dl);doll.t0=performance.now()}draw()});
-      const unit=$('#mv-hero-unit');if(unit)unit.onchange=()=>{if(cur){showDoll(cur,unit.value,0,true);draw()}};
-      $('#pgo').onclick=()=>{if(!cur)return;if(!t.nop){enterHouse(cur);return}if(doll){st.tr=Math.max(5,doll.focus*.78);st.ph=.65;st.fly=1;}};
+      const unit=$('#mv-hero-unit');if(unit)unit.onchange=()=>{if(cur){showDoll(cur,unit.value,0,!!doll);draw()}};
+      $('#pgo').onclick=()=>{if(!cur)return;if(!t.nop){enterHouse(cur);return}if(!doll&&!showDoll(cur,variant))return;st.tr=Math.max(5,doll.focus*.78);st.ph=.65;st.fly=1;draw()};
     };
     draw();
   }
-  tag.onclick=()=>{if(cur){if(BY[cur.userData.h.t].nop){if(doll){st.tr=Math.max(5,doll.focus*.78);st.fly=1}showPanel(cur.userData.h.t)}else enterHouse(cur)}};
+  tag.onclick=()=>{if(cur){if(BY[cur.userData.h.t].nop){if(!doll&&!showDoll(cur))return;st.tr=Math.max(5,doll.focus*.78);st.fly=1;showPanel(cur.userData.h.t)}else enterHouse(cur)}};
   /* ===== 3D дотор тал (төлөвлөгөөний ханыг босгосон) ===== */
   const iscene=new THREE.Scene();iscene.background=new THREE.Color(0xd9e6f2);
   iscene.add(new THREE.HemisphereLight(0xffffff,0x5a4f44,.5));
@@ -1342,10 +1342,10 @@ function initXP(){
       const model=catalogueFloor(doll.model,i,()=>{});if(!model)return;
       doll.floorRoot=model;doll.root.add(model);
       const size=Math.max(model.userData.w||1,model.userData.d||1);
-      doll.S=doll.displaySize/size;doll.root.scale.set(doll.S,doll.S,doll.S);doll.root.position.y=.03;
+      doll.S=doll.displaySize/size;doll.root.scale.set(doll.S,doll.S,doll.S);doll.root.position.y=doll.g.position.y+doll.rise+.03;
       return;
     }
-    doll.root.position.y=.03+(doll.levels[i].g.userData.stairDepth||0)*doll.S;
+    doll.root.position.y=doll.g.position.y+doll.rise+.03+(doll.levels[i].g.userData.stairDepth||0)*doll.S;
     doll.levels.forEach((l,k)=>{l.g.visible=k===i;l.g.position.y=0;l.walls.scale.y=1.3/LH;l.ce.visible=false});
   }
   function hideDoll(){
@@ -1354,7 +1354,7 @@ function initXP(){
   }
   function showDoll(g,variant=null,initial=null,keepCamera=false){
     hideDoll();const id=g.userData.h.t,t=BY[id];if(!t.img)return false;
-    const local=g.children[0].geometry;local.computeBoundingBox();const footprint=local.boundingBox.getSize(new THREE.Vector3());
+    const mesh=g.children[0],local=mesh.geometry;local.computeBoundingBox();const footprint=local.boundingBox.getSize(new THREE.Vector3()).multiply(mesh.scale);const rise=Math.max(0,mvSurface(mvMakePads())(g.position.x,g.position.z)-g.position.y, MV_FLOOR);
     const schematic=!!t.nop;
     if(id==='6'){const available=validVariants(g);variant=available.includes(variant)?variant:available[0]}
     const model=id==='6'?'6'+variant:id;
@@ -1364,8 +1364,8 @@ function initXP(){
     const displaySize=schematic?Math.min(4.0,Math.max(2.65,Math.min(footprint.x,footprint.z))):null;
     const S=schematic?1:Math.min(footprint.x/Math.max(...h.levels.map(l=>l.Wm)),footprint.z/Math.max(...h.levels.map(l=>l.Hm)));
     h.root.rotation.y=g.rotation.y;h.root.position.copy(g.position);h.root.position.y=g.position.y+.03;scene.add(h.root);
-    g.visible=false;doll={root:h.root,levels:h.levels,g,id,model,variant,schematic,displaySize,S,t0:performance.now(),lv:0,count:schematic?catalogueTraces[model].length:h.levels.length,hid:[],focus:schematic?Math.max(8,displaySize*2.65):8};
-    hgroups.forEach(o=>{if(o!==g&&!o.userData.h.r&&o.position.distanceTo(g.position)<4.6){o.visible=false;doll.hid.push(o)}});
+    g.visible=false;doll={root:h.root,levels:h.levels,g,id,model,variant,schematic,displaySize,S,rise,t0:performance.now(),lv:0,count:schematic?catalogueTraces[model].length:h.levels.length,hid:[],focus:schematic?Math.max(8,displaySize*2.65):8};
+    // Explicit floor view replaces only the selected mesh; other houses remain visible.
     setDollLevel(initial??(id==='6'?0:Math.min(t.levels[0][0].startsWith('Зоор')?1:0,doll.count-1)));
     h.root.scale.set(doll.S,.001,doll.S);
     if(!keepCamera){st.tx=g.position.x;st.tz=g.position.z;st.tr=doll.focus;st.ph=.55}
@@ -1417,7 +1417,7 @@ function initXP(){
   }
   function exitHouse(){
     fade.style.opacity=1;
-    setTimeout(()=>{hideDoll();cur=null;ring.visible=false;mode='city';box.classList.remove('inside');cam.fov=42;cam.near=.5;cam.updateProjectionMatrix();st.tr=60;st.ph=1.0;st.fly=0;fade.style.opacity=0},400);
+    setTimeout(()=>{mode='city';box.classList.remove('inside');cam.fov=42;cam.near=.5;cam.updateProjectionMatrix();overview();st.r=st.tr;fade.style.opacity=0},400);
   }
   // look controls
   let ld=null;const ip=new Map();let ipd=0,imv=0;
@@ -1472,7 +1472,7 @@ function initXP(){
   function size(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
   function homeDistance(){return Math.min(380,Math.max(148,165/Math.max(.43,cam.aspect)))}
   function overview(context=false){
-    cur=null;ring.visible=false;tag.style.display='none';panel.classList.remove('on');hideDoll();
+    filt='all';applyFilt();cur=null;ring.visible=false;tag.style.display='none';panel.classList.remove('on');hideDoll();
     st.tx=0;st.tz=context?-12:-4;st.th=context?.03:.16;st.ph=context?1.31:.57;st.tr=context?Math.min(380,Math.max(212,220/Math.max(.6,cam.aspect))):homeDistance();st.fly=0;
   }
   $$('.city-controls button',box).forEach(b=>b.onclick=()=>{
