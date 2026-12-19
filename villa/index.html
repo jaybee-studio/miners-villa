@@ -681,7 +681,7 @@ function initXP(){
   const tex=new THREE.CanvasTexture(mapCanvas);tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());tex.encoding=THREE.sRGBEncoding;
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(W,D,300,225),new THREE.MeshStandardMaterial({map:tex,color:0xf4f4ed,roughness:1}));ground.geometry.rotateX(-Math.PI/2);ground.receiveShadow=true;scene.add(ground);
   // Illustrative off-site context, modelled from the supplied oblique reference.
-  // Keep the entire brochure map rectangle flat; no address, parcel or survey heights are inferred.
+  // No address, parcel or survey heights are inferred.
   const smooth=(a,b,v)=>{const u=Math.max(0,Math.min(1,(v-a)/(b-a)));return u*u*(3-2*u)};
   const rise=(x,z,cx,cz,rx,rz,h)=>h*Math.exp(-(((x-cx)/rx)**2+((z-cz)/rz)**2));
   function siteY(x,z){
@@ -692,50 +692,82 @@ function initXP(){
     const saddle=rise(x,z,2,-224,126,89,28);
     const near=rise(x,z,-117,65,56,58,4)+rise(x,z,126,91,58,68,6);
     const breaks=(Math.sin(x*.071+z*.021)*1.23+Math.cos(z*.107-x*.033)*.63)*smooth(2,27,left+right+saddle);
-    return mvGrade(x,z)*(1-fade)-.24+fade*(.72*(left+right+saddle)+near+breaks);
+    return mvGrade(x,z)*(1-fade)+fade*(.72*(left+right+saddle)+near+breaks);
   }
   const scrub=(x,z)=>Math.sin(x*.049+z*.039)*.44+Math.sin(x*.134-z*.104)*.22+Math.cos(z*.235+x*.18)*.16;
-  const terrainGeo=new THREE.PlaneGeometry(870,850,144,140);terrainGeo.rotateX(-Math.PI/2);
-  const verts=terrainGeo.attributes.position,colors=[];
+  // End the outer triangles exactly at the surveyed-plan frame; never overlap the graded site.
+  function terrainAxis(min,edge,max){
+    const out=[min];let a=min;
+    for(const [b,step] of [[-edge-24,9],[-edge,2],[edge,2],[edge+24,2],[max,9]]){
+      const n=Math.ceil((b-a)/step);for(let i=1;i<=n;i++)out.push(i===n?b:a+(b-a)*i/n);a=b;
+    }
+    return out;
+  }
+  const xs=terrainAxis(-435,W/2,435), zs=terrainAxis(-425,D/2,425);
+  const nx=xs.length, coords=[], heights=[], indices=[], colors=[];
   const dryColor=new THREE.Color(0x6f6449),grassColor=new THREE.Color(0x365837),darkColor=new THREE.Color(0x233f30);
   const groundColor=new THREE.Color();
-  for(let i=0;i<verts.count;i++){
-    const x=verts.getX(i),z=verts.getZ(i),inside=Math.abs(x)<W/2&&Math.abs(z)<D/2,y=inside?mvGrade(x,z)-3:siteY(x,z);
-    verts.setY(i,y);
+  for(const z of zs)for(const x of xs){
+    const y=siteY(x,z);
+    coords.push(x,y,z);heights.push(y);
     const patch=scrub(x,z)+.16*Math.sin(z*.37+x*.29)+.09*Math.cos(x*.48-z*.236);
     const treeBelt=rise(x,z,-11,-172,108,52,1)*smooth(6,27,y);
     groundColor.copy(dryColor).lerp(grassColor,Math.max(.15,Math.min(1,.69+patch*1.12)));
     groundColor.lerp(darkColor,Math.max(0,Math.min(.68,treeBelt*(.44+patch*.54))));
     colors.push(groundColor.r,groundColor.g,groundColor.b);
   }
-  terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));terrainGeo.computeVertexNormals();
+  for(let j=0;j<zs.length-1;j++)for(let i=0;i<nx-1;i++){
+    if(xs[i]>=-W/2&&xs[i+1]<=W/2&&zs[j]>=-D/2&&zs[j+1]<=D/2)continue;
+    const a=j*nx+i,b=a+1,c=a+nx,d=c+1;indices.push(a,c,b,c,d,b);
+  }
+  const terrainGeo=new THREE.BufferGeometry();
+  terrainGeo.setAttribute('position',new THREE.Float32BufferAttribute(coords,3));
+  terrainGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));terrainGeo.setIndex(indices);terrainGeo.computeVertexNormals();
   const outer=new THREE.Mesh(terrainGeo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));
   outer.name='Reference terrain (off-site)';outer.receiveShadow=true;scene.add(outer);
-
-  // Exterior context ribbons; the traced on-site road network is on the detailed ground texture.
+  function cell(axis,value){
+    let lo=0,hi=axis.length-1;
+    while(hi-lo>1){const mid=(hi+lo)>>1;if(value<axis[mid])hi=mid;else lo=mid;}
+    return lo;
+  }
+  // Match the rendered triangle, not the analytic hill between coarse mesh vertices.
+  function renderedOutsideY(x,z){
+    const i=cell(xs,x),j=cell(zs,z),u=(x-xs[i])/(xs[i+1]-xs[i]),v=(z-zs[j])/(zs[j+1]-zs[j]),a=j*nx+i;
+    const h00=heights[a],h10=heights[a+1],h01=heights[a+nx],h11=heights[a+nx+1];
+    return u+v<=1?h00+(h10-h00)*u+(h01-h00)*v:h11+(h01-h11)*(1-u)+(h10-h11)*(1-v);
+  }
+  let renderedSiteY=mvGrade;
   const routes=[
     [[-240,123],[-150,102],[-98,87],[-56,78],[-9,72],[41,67],[68,55],[85,29],[92,-1],[108,-18],[138,-31],[190,-43],[251,-50]],
     [[-162,176],[-133,135],[-106,103],[-87,84]],
   ];
-  const turfBase=new THREE.MeshStandardMaterial({color:0x72674f,roughness:1,side:THREE.DoubleSide});
-  const asphalt=new THREE.MeshStandardMaterial({color:0x33332f,roughness:.96,side:THREE.DoubleSide});
-  function ribbon(curve,width,height,mat){
-    const p=[],ind=[];
-    for(let i=0;i<=96;i++){
-      const u=i/96,q=curve.getPointAt(u),t=curve.getTangentAt(u);
-      for(const sign of [-1,1]){
-        const x=q.x+t.z*width/2*sign,z=q.z-t.x*width/2*sign;
-        p.push(x,siteY(x,z)+height,z);
+  const turfBase=new THREE.MeshStandardMaterial({color:0x72674f,roughness:1,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  const asphalt=new THREE.MeshStandardMaterial({color:0x33332f,roughness:.96,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+  const vergeMeshes=[];
+  function ribbon(curve,width,lift,mat){
+    const p=[],ind=[],across=Math.ceil(width/.72),stride=across+1;
+    const n=Math.ceil(curve.getLength()/.65);
+    curve.arcLengthDivisions=Math.max(curve.arcLengthDivisions,n);curve.updateArcLengths();
+    for(let i=0;i<=n;i++){
+      const u=i/n,q=curve.getPointAt(u),t=curve.getTangentAt(u);
+      for(let j=0;j<=across;j++){
+        const offset=width*(j/across-.5),x=q.x+t.z*offset,z=q.z-t.x*offset;
+        const y=Math.abs(x)<W/2&&Math.abs(z)<D/2?renderedSiteY(x,z):renderedOutsideY(x,z);
+        p.push(x,y+lift,z);
+        if(i&&j){const k=i*stride+j;ind.push(k-stride-1,k-stride,k-1,k-stride,k,k-1);}
       }
-      if(i){const k=i*2;ind.push(k-2,k-1,k,k,k-1,k+1)}
     }
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ind);g.computeVertexNormals();
-    const m=new THREE.Mesh(g,mat);m.receiveShadow=true;scene.add(m);
+    const m=new THREE.Mesh(g,mat);m.receiveShadow=true;scene.add(m);vergeMeshes.push(m);
   }
-  routes.forEach((r,i)=>{
-    const c=new THREE.CatmullRomCurve3(r.map(([x,z])=>new THREE.Vector3(x,0,z)));
-    ribbon(c,i===0?8.2:6.2,.28,turfBase);ribbon(c,i===0?5.8:4.2,.37,asphalt);
-  });
+  function rebuildVerge(){
+    for(const mesh of vergeMeshes.splice(0)){scene.remove(mesh);mesh.geometry.dispose();}
+    routes.forEach((r,i)=>{
+      const curve=new THREE.CatmullRomCurve3(r.map(([x,z])=>new THREE.Vector3(x,0,z)));
+      ribbon(curve,i===0?8.2:6.2,.075,turfBase);
+      ribbon(curve,i===0?5.8:4.2,.14,asphalt);
+    });
+  }
   let seed=27019;
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
   const trees=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({color:0x52744a,roughness:1,flatShading:true}),300);
@@ -1142,6 +1174,8 @@ function initXP(){
     const pads=mvMakePads(sizes),height=mvSurface(pads),v=ground.geometry.attributes.position;
     for(let i=0;i<v.count;i++)v.setY(i,height(v.getX(i),v.getZ(i)));
     v.needsUpdate=true;ground.geometry.computeVertexNormals();ground.geometry.computeBoundingSphere();
+    renderedSiteY=height;
+    rebuildVerge();
     const audit=mvClearance(pads);document.querySelector('#mv-grade-audit').textContent=audit.buildings+' барилга · '+audit.rows+' эгнээ · '+audit.types+' загвар · '+(audit.overlap||audit.roadConflicts?'Дүрслэлийн зөрчил: '+(audit.overlap+audit.roadConflicts):'Барилга ба зам давхцаагүй');
     window.MV_HILLSIDE_AUDIT=audit;
   }
