@@ -284,6 +284,19 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 @media(max-width:1500px){#models{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1100px){#models{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#models{grid-template-columns:minmax(0,1fr)}}
+
+.mina-panel{max-width:840px;border-color:var(--accent);display:grid;gap:12px}
+.mina-head{display:flex;gap:10px;align-items:center}
+.mina-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:20px}
+.mina-head h2{font-size:19px}.mina-hint{margin:3px 0 0;color:var(--muted);font-size:12px}
+.mina-log{display:flex;flex-direction:column;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:106px;max-height:300px;overflow:auto;padding:10px}
+.mina-message{margin:0;align-self:flex-start;background:var(--surface-2);border-radius:10px;padding:9px 11px;max-width:min(90%,590px);overflow-wrap:anywhere}
+.mina-message[data-role="me"]{align-self:flex-end;background:var(--accent-soft)}.mina-message a{display:block;color:var(--accent-ink);margin-top:5px}
+.mina-prompts{display:flex;flex-wrap:wrap;gap:6px}
+.mina-prompts button{background:var(--surface-2);border:1px solid var(--line);border-radius:100px;padding:6px 10px}
+.mina-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.mina-form input{min-width:0;width:100%;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit}
+.mina-form button{justify-content:center}.mina-form button:disabled{opacity:.56}
+@media(max-width:520px){.mina-panel{padding:14px}.mina-message{max-width:94%}.mina-form input{font-size:16px}}
 </style>
 <link rel="stylesheet" href="../assets/contracts/contract.css?v=3"></head>
 <body>
@@ -298,6 +311,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
       <button data-go="sales"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16V9m6 7V5m6 11v-6"/></svg>Борлуулалт</button>
       <button data-go="houses"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Хаусууд</button>
       <button data-go="social"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>Facebook · Instagram</button>
+      <button data-go="mina"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 10h8M8 13h4"/></svg>Мина туслах</button>
       <button data-go="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Чат ба постер</button>
       <button data-go="web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>Веб сайт</button>
       <button data-go="finance"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Санхүү</button>
@@ -322,6 +336,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
         <p>Борлуулалт, гэрээний хүсэлт, санхүү, сошиал хандалтыг нэг дор харна. Энд жишээ өгөгдөл ашигласан.</p>
         <div class="hero-actions">
           <button class="pill-btn" type="button" data-go="sales">Борлуулалт харах <svg class="ico" style="stroke:#1a1305" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+          <button class="pill-btn hero-secondary" type="button" data-go="mina">Минагаас асуух</button>
           <button class="pill-btn hero-secondary" type="button" data-go="contracts">Гэрээний хүсэлт</button>
         </div>
       </div>
@@ -329,6 +344,29 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
         <img src="img/general.jpg" alt="Miners Villa хотхоны дээрээс харсан ерөнхий дүрслэл" width="1200" height="675" fetchpriority="high">
         <span class="hero-credit">Төслийн ерөнхий дүрслэл</span>
         <div class="hero-card"><small>Гэрээний дүн · жишээ</small><div class="big num" id="heroTotal">—</div><span class="up" id="heroSub"></span></div>
+      </div>
+    </section>
+
+    <section id="mina" class="sec" aria-labelledby="mina-title">
+      <div class="card mina-panel">
+        <div class="mina-head"><span class="mina-icon" aria-hidden="true">✦</span><div>
+          <h2 id="mina-title">AI Мина туслахад бэлэн</h2>
+          <p class="mina-hint">Төслийн мэдээлэлд тулгуурласан чат · Messenger боттой холбогдоогүй</p>
+        </div></div>
+        <div class="mina-log" id="mina-log" role="log" aria-label="Минатай ярьсан түүх" aria-live="polite">
+          <p class="mina-message">Сайн байна уу, би Мина. Хаусны загвар, байршил, үнэ эсвэл гэрээний хэсгээс юу мэдэх вэ?</p>
+        </div>
+        <div class="mina-prompts" aria-label="Бэлэн асуултууд">
+          <button type="button">Хаусны загварууд</button>
+          <button type="button">Байршил</button>
+          <button type="button">Үнэ, үлдэгдэл</button>
+          <button type="button">Гэрээний хүсэлт</button>
+        </div>
+        <form class="mina-form" id="mina-form">
+          <input id="mina-input" maxlength="380" autocomplete="off" spellcheck="false" required aria-label="Минад асуулт бичих" placeholder="Минагаас асуугаарай…">
+          <button class="pill-btn" type="submit">Илгээх</button>
+        </form>
+        <p class="mina-hint">Мессеж сервер рүү илгээгдэхгүй, хадгалагдахгүй. Хувийн мэдээлэл бүү бичээрэй.</p>
       </div>
     </section>
 
@@ -748,5 +786,68 @@ renderKpis();renderSales();loadKnowledge();renderSocial("reach");renderChat();re
 })();
 </script>
 <script src="../assets/contracts/contracts.js?v=4"></script><script src="../assets/contracts/admin-contract.js?v=4"></script>
+<script>
+(function(){
+  "use strict";
+  const root=document.getElementById("mina"), form=document.getElementById("mina-form"), input=document.getElementById("mina-input"), log=document.getElementById("mina-log");
+  let dataPromise, lastTopic="", sending=false;
+  const contacts=k=>{
+    const phones=k?.sales?.phones;
+    return Array.isArray(phones)&&phones.length?" Борлуулалтын утас: "+phones.join(", ")+".":" Борлуулалтын албанаас баталгаажуулна уу.";
+  };
+  function knowledge(){
+    return dataPromise ||= fetch("knowledge.json",{cache:"no-cache"})
+      .then(r=>{if(!r.ok)throw Error("Knowledge");return r.json()}).catch(()=>null);
+  }
+  function answer(question,k){
+    const q=question.toLowerCase().normalize("NFC").trim();
+    const result=(text,topic,href,label)=>({text,topic,href,label});
+    if(/нууц үг|нууц код|регистр|otp|password/.test(q))
+      return result("Энэ чатад хувийн мэдээлэл оруулах хэрэггүй. Төслийн ерөнхий асуултад тусална.","");
+    if(/гэрээ|захиалга|хүсэлт|geree|zahial/.test(q))
+      return result("Гэрээний хүсэлтийн хэсгээс энэ хөтөч дээрх жишээ хүсэлтүүдийг харна. Демо хүсэлт нь бодит захиалга, гэрээ баталгаажуулахгүй.","contract","#contracts","Гэрээний хүсэлт рүү");
+    if(/төлбөр|бартер|зээл|урьдчилгаа|tolbor|zeel/.test(q))
+      return result("Админ самбарт байгаа төлбөрийн сонголтууд жишээ. Одоогийн урьдчилгаа, зээл, бартерын нөхцөлийг борлуулалтын албанаас баталгаажуулна."+contacts(k),"payment","../villa/#contact","Төлбөрийн жишиг тооцоо");
+    if(/үнэ|хэд|үлдэгдэл|бэлэн|зарагд|une|hed|uldegdel/.test(q))
+      return result("Одоогийн үнэ, үлдэгдэл баталгаажаагүй тул би тоо хэлэхгүй. Загвар, дугаараа тодруулаад борлуулалтын албанаас лавлаарай."+contacts(k),"pricing","#houses","Хаусны мэдээлэл харах");
+    if(/байршил|хаана|оффис|утас|холбоо|bairshil|haana|utas/.test(q))
+      return result(k?.location||"Төслийн байршил, борлуулалтын холбоо барих мэдээллийг сайтын Холбоо хэсгээс харна уу.","location","../villa/#contact","Төслийн холбоо барих хэсэг");
+    if(/явц|ашиглалтад|хугацаа|дуусах/.test(q))
+      return result("Барилгын одоогийн явц, ашиглалтад орох хугацааг энд баталгаажуулаагүй."+contacts(k),"progress");
+    if(/дүн|борлуулалт|орлого|тайлан|санхүү|excel/.test(q))
+      return result("Админ самбарт борлуулалт, санхүүгийн жишээ өгөгдөл харагдана. Би бодит харилцагч, төлбөрийн бүртгэл уншихгүй.","sales","#sales","Борлуулалтын самбар");
+    if(/мульт|multi|таун|town|сингл|single|твин|twin/.test(q)){
+      const key=/мульт|multi/.test(q)?"multi_house":/таун|town/.test(q)?"townhouse":/сингл|single/.test(q)?"single_house":"twin_house";
+      const m=k?.models?.[key];
+      return result((m?.name?m.name+"-ны":"Сонирхож буй төрлийн")+" загварыг каталогоос харьцуулж, генплан дээр байршлыг нь шалгаарай. "+(m?.availability_note||"Үлдэгдэл баталгаажаагүй."),"models","../villa/#catalog","Каталог нээх");
+    }
+    if(/загвар|хаус|талбай|өрөө|план|генплан|3d|zagvar|haus|talbai|\b(?:[1-5][ab]|6[a-l])\b/.test(q)||(/дэлгэрэнгүй|цааш/.test(q)&&lastTopic==="models"))
+      return result("Сингл, твин, таун, мульт хаусны хувилбаруудыг каталогоос харьцуулна. Генпланаас байршлыг нь сонгож, давхрын планыг тусад нь нээж болно.","models","../villa/#catalog","Хаусны каталог");
+    if(/^(сайн уу|сайн байна уу|сну|hi|hello|баярлалаа)[!.? ]*$/.test(q))
+      return result("Сайн байна уу! Загвар, байршил, үнэ эсвэл гэрээний талаар асуугаарай.","");
+    return result("Энэ асуултад надад баталгаатай хариулт алга. Загвар, байршил, үнэ, үлдэгдэл эсвэл гэрээний талаар өөрөөр асуугаарай.","");
+  }
+  function append(text,role,href,label){
+    const p=document.createElement("p");
+    p.className="mina-message";p.dataset.role=role;
+    p.textContent=(role==="me"?"Та: ":"Мина: ")+text;
+    if(href&&label){const a=document.createElement("a");a.href=href;a.textContent=label;p.append(a);}
+    log.append(p);
+    while(log.childElementCount>25) log.firstElementChild.remove();
+    log.scrollTop=log.scrollHeight;
+  }
+  async function send(value){
+    const q=value.trim();
+    if(!q||sending)return;
+    const b=form.querySelector("button");sending=true;b.disabled=true;input.value="";
+    append(q,"me");
+    try{const r=answer(q,await knowledge());lastTopic=r.topic;append(r.text,"mina",r.href,r.label);}
+    finally{sending=false;b.disabled=false;}
+  }
+  form.addEventListener("submit",e=>{e.preventDefault();void send(input.value);});
+  root.querySelectorAll(".mina-prompts button").forEach(b=>b.addEventListener("click",()=>{void send(b.textContent);}));
+  if(location.hash==="#mina") requestAnimationFrame(()=>root.scrollIntoView({block:"start"}));
+})();
+</script>
 </body>
 </html>
