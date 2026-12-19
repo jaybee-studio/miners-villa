@@ -305,6 +305,16 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 .mina-prompts{display:flex;flex-wrap:wrap;gap:6px}
 .mina-prompts button{background:var(--surface-2);border:1px solid var(--line);border-radius:100px;padding:6px 10px}
 .mina-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.mina-form input{min-width:0;width:100%;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit}
+.mina-message{white-space:pre-line}
+.mina-ops{border:1px solid var(--line);border-radius:10px;padding:9px}
+.mina-ops summary{cursor:pointer;font-weight:700}
+.mina-ops label{display:grid;gap:4px;margin-top:8px;font-size:12px;color:var(--muted)}
+.mina-ops input,.mina-ops textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;padding:7px}
+.mina-ops textarea{min-height:56px;resize:vertical}
+.mina-ops button,.mina-work button{margin:6px 4px 0 0;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--surface-2);color:var(--ink)}
+.mina-work{max-height:180px;overflow:auto;display:grid;gap:6px}
+.mina-row{margin:0;padding:7px;background:var(--bg);border-radius:8px;overflow-wrap:anywhere;font-size:12px;white-space:pre-line}
+.mina-count{border-radius:50%;padding:1px 7px;background:#301a13;color:#fff}
 .mina-form button{justify-content:center}.mina-form button:disabled{opacity:.56}
 @media(max-width:520px){.mina-panel{padding:14px}.mina-message{max-width:94%}.mina-form input{font-size:16px}}
 </style>
@@ -416,7 +426,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
         </div>
         <div class="card">
           <div class="ch"><div><h3>Чатын сувгууд</h3><p>30 хоногийн яриа · хүсэлт болсон хувь</p></div></div>
-          <div class="tw"><table id="chatTable"></table></div>
+          <div class="tw"><table id="chatTable"></table></div><button class="pill-btn hero-secondary" type="button" data-mina-open aria-controls="mina" aria-expanded="false">Багийн ажлаа Минад оруулах</button>
         </div>
       </div>
     </section>
@@ -471,28 +481,41 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 <div class="mina-widget">
   <button id="mina-launcher" type="button" data-mina-open aria-controls="mina" aria-expanded="false">
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 3zM8 9h8M8 13h5"/></svg>
-    <span>Мина</span>
+    <span>Мина</span><span class="mina-count" id="mina-count" hidden></span>
   </button>
   <section id="mina" role="dialog" aria-labelledby="mina-title" hidden>
       <div class="card mina-panel">
         <div class="mina-head"><span class="mina-icon" aria-hidden="true">✦</span><div>
-          <h2 id="mina-title">AI Мина туслахад бэлэн</h2>
-          <p class="mina-hint">Төслийн мэдээлэлд тулгуурласан чат · Messenger боттой холбогдоогүй</p>
+          <h2 id="mina-title">Мина · Борлуулалт, маркетинг</h2>
+          <p class="mina-hint">Facebook пэйжийн Мина чатботын дараагийн шат · Дотоод ажлын демо</p>
         </div><button id="mina-close" type="button" class="mina-close" aria-label="Мина чатыг хаах">×</button></div>
         <div class="mina-log" id="mina-log" role="log" aria-label="Минатай ярьсан түүх" aria-live="polite">
-          <p class="mina-message">Сайн байна уу, би Мина. Хаусны загвар, байршил, үнэ эсвэл гэрээний хэсгээс юу мэдэх вэ?</p>
+          <p class="mina-message">Сайн байна уу, би Мина. Борлуулалтын төлөвлөгөө гаргах, контентын санаа боловсруулах, багийн хэлэлцүүлгээс ажил үүсгэж хугацааг нь сануулахад тусална.</p>
         </div>
-        <div class="mina-prompts" aria-label="Бэлэн асуултууд">
-          <button type="button">Хаусны загварууд</button>
-          <button type="button">Байршил</button>
-          <button type="button">Үнэ, үлдэгдэл</button>
-          <button type="button">Гэрээний хүсэлт</button>
+        <div class="mina-prompts" aria-label="Минагийн ажлын сонголтууд">
+          <button type="button">Борлуулалтын төлөвлөгөө</button>
+          <button type="button">Маркетингийн санаа</button>
+          <button type="button">Хэрэгжилт шалгах</button>
+          <button type="button">Багийн чат</button>
         </div>
         <form class="mina-form" id="mina-form">
           <input id="mina-input" maxlength="380" autocomplete="off" spellcheck="false" required aria-label="Минад асуулт бичих" placeholder="Минагаас асуугаарай…">
           <button class="pill-btn" type="submit">Илгээх</button>
         </form>
-        <p class="mina-hint">Мессеж сервер рүү илгээгдэхгүй, хадгалагдахгүй. Хувийн мэдээлэл бүү бичээрэй.</p>
+        <details class="mina-ops" id="mina-ops">
+          <summary>Багийн тэмдэглэл ба сануулга</summary>
+          <label>Багийн хэлэлцүүлгийн хэсэг (жишээ)<textarea id="mina-note" maxlength="380" placeholder="Жишээ: Бямба гарагийн үзлэгийн пост бэлтгэх"></textarea></label>
+          <button type="button" id="mina-use-note">Ажил болгох</button>
+          <form id="mina-task-form">
+            <label>Хийх ажил<input id="mina-task" maxlength="180" required></label>
+            <label>Хариуцах хүн эсвэл баг (заавал биш)<input id="mina-owner" maxlength="65"></label>
+            <label>Сануулах огноо, цаг<input id="mina-due" type="datetime-local" required></label>
+            <button type="submit">Сануулга хадгалах</button>
+          </form>
+          <div class="mina-work" id="mina-work" aria-label="Хадгалсан ажлууд"></div>
+        </details>
+        <p class="mina-hint" id="mina-status" role="status"></p>
+        <p class="mina-hint">Загварт суурилсан демо. Жишээ ажил энэ хөтөчид хадгалагдана. Сануулга админ хуудас нээлттэй үед харагдана. Messenger болон багийн бодит чат холбоогүй. Хувийн мэдээлэл бүү оруулаарай.</p>
       </div>
     </section>
 </div>
@@ -807,62 +830,96 @@ renderKpis();renderSales();loadKnowledge();renderSocial("reach");renderChat();re
 (function(){
   "use strict";
   const root=document.getElementById("mina"), form=document.getElementById("mina-form"), input=document.getElementById("mina-input"), log=document.getElementById("mina-log");
-  let dataPromise, lastTopic="", sending=false;
-  const contacts=k=>{
-    const phones=k?.sales?.phones;
-    return Array.isArray(phones)&&phones.length?" Борлуулалтын утас: "+phones.join(", ")+".":" Борлуулалтын албанаас баталгаажуулна уу.";
-  };
-  function knowledge(){
-    return dataPromise ||= fetch("knowledge.json",{cache:"no-cache"})
-      .then(r=>{if(!r.ok)throw Error("Knowledge");return r.json()}).catch(()=>null);
+  const byId=id=>document.getElementById(id);
+  const key="mv-mina-demo-tasks-v1", taskForm=byId("mina-task-form"), note=byId("mina-note"),
+    task=byId("mina-task"), owner=byId("mina-owner"), due=byId("mina-due"), work=byId("mina-work"),
+    status=byId("mina-status"), count=byId("mina-count"), ops=byId("mina-ops");
+  let source="", tasks=readTasks(), lastState="";
+  function readTasks(){
+    try{
+      const rows=JSON.parse(localStorage.getItem(key)||"[]");
+      return Array.isArray(rows)?rows.filter(t=>t&&typeof t.id==="string"&&typeof t.title==="string"&&Number.isFinite(t.at)).slice(0,50):[];
+    }catch{return [];}
   }
-  function answer(question,k){
-    const q=question.toLowerCase().normalize("NFC").trim();
-    const result=(text,topic,href,label)=>({text,topic,href,label});
-    if(/нууц үг|нууц код|регистр|otp|password/.test(q))
-      return result("Энэ чатад хувийн мэдээлэл оруулах хэрэггүй. Төслийн ерөнхий асуултад тусална.","");
-    if(/гэрээ|захиалга|хүсэлт|geree|zahial/.test(q))
-      return result("Гэрээний хүсэлтийн хэсгээс энэ хөтөч дээрх жишээ хүсэлтүүдийг харна. Демо хүсэлт нь бодит захиалга, гэрээ баталгаажуулахгүй.","contract","#contracts","Гэрээний хүсэлт рүү");
-    if(/төлбөр|бартер|зээл|урьдчилгаа|tolbor|zeel/.test(q))
-      return result("Админ самбарт байгаа төлбөрийн сонголтууд жишээ. Одоогийн урьдчилгаа, зээл, бартерын нөхцөлийг борлуулалтын албанаас баталгаажуулна."+contacts(k),"payment","../villa/#contact","Төлбөрийн жишиг тооцоо");
-    if(/үнэ|хэд|үлдэгдэл|бэлэн|зарагд|une|hed|uldegdel/.test(q))
-      return result("Одоогийн үнэ, үлдэгдэл баталгаажаагүй тул би тоо хэлэхгүй. Загвар, дугаараа тодруулаад борлуулалтын албанаас лавлаарай."+contacts(k),"pricing","#houses","Хаусны мэдээлэл харах");
-    if(/байршил|хаана|оффис|утас|холбоо|bairshil|haana|utas/.test(q))
-      return result(k?.location||"Төслийн байршил, борлуулалтын холбоо барих мэдээллийг сайтын Холбоо хэсгээс харна уу.","location","../villa/#contact","Төслийн холбоо барих хэсэг");
-    if(/явц|ашиглалтад|хугацаа|дуусах/.test(q))
-      return result("Барилгын одоогийн явц, ашиглалтад орох хугацааг энд баталгаажуулаагүй."+contacts(k),"progress");
-    if(/дүн|борлуулалт|орлого|тайлан|санхүү|excel/.test(q))
-      return result("Админ самбарт борлуулалт, санхүүгийн жишээ өгөгдөл харагдана. Би бодит харилцагч, төлбөрийн бүртгэл уншихгүй.","sales","#sales","Борлуулалтын самбар");
-    if(/мульт|multi|таун|town|сингл|single|твин|twin/.test(q)){
-      const key=/мульт|multi/.test(q)?"multi_house":/таун|town/.test(q)?"townhouse":/сингл|single/.test(q)?"single_house":"twin_house";
-      const m=k?.models?.[key];
-      return result((m?.name?m.name+"-ны":"Сонирхож буй төрлийн")+" загварыг каталогоос харьцуулж, генплан дээр байршлыг нь шалгаарай. "+(m?.availability_note||"Үлдэгдэл баталгаажаагүй."),"models","../villa/#catalog","Каталог нээх");
-    }
-    if(/загвар|хаус|талбай|өрөө|план|генплан|3d|zagvar|haus|talbai|\b(?:[1-5][ab]|6[a-l])\b/.test(q)||(/дэлгэрэнгүй|цааш/.test(q)&&lastTopic==="models"))
-      return result("Сингл, твин, таун, мульт хаусны хувилбаруудыг каталогоос харьцуулна. Генпланаас байршлыг нь сонгож, давхрын планыг тусад нь нээж болно.","models","../villa/#catalog","Хаусны каталог");
-    if(/^(сайн уу|сайн байна уу|сну|hi|hello|баярлалаа)[!.? ]*$/.test(q))
-      return result("Сайн байна уу! Загвар, байршил, үнэ эсвэл гэрээний талаар асуугаарай.","");
-    return result("Энэ асуултад надад баталгаатай хариулт алга. Загвар, байршил, үнэ, үлдэгдэл эсвэл гэрээний талаар өөрөөр асуугаарай.","");
+  function commit(next){
+    try{localStorage.setItem(key,JSON.stringify(next));}
+    catch{status.textContent="Хөтөч хадгалахыг зөвшөөрөөгүй тул өөрчлөлтийг хадгалсангүй.";return false;}
+    tasks=next;paint(true);return true;
   }
-  function append(text,role,href,label){
-    const p=document.createElement("p");
-    p.className="mina-message";p.dataset.role=role;
-    p.textContent=(role==="me"?"Та: ":"Мина: ")+text;
-    if(href&&label){const a=document.createElement("a");a.href=href;a.textContent=label;p.append(a);}
-    log.append(p);
-    while(log.childElementCount>25) log.firstElementChild.remove();
+  const flags=t=>t.done?"Дууссан":t.at<=Date.now()?"Сануулах цаг болсон":t.at-Date.now()<86400000?"24 цагийн дотор":"Төлөвлөсөн";
+  function paint(force){
+    const late=tasks.filter(t=>!t.done&&t.at<=Date.now()).length;
+    count.textContent=late||"";count.hidden=!late;
+    status.textContent=late?"Мина: Сануулах цаг нь болсон "+late+" ажил байна.":"";
+    const sig=JSON.stringify(tasks.map(t=>[t.id,flags(t)]));
+    if(!force&&sig===lastState)return;
+    lastState=sig;
+    // Don't replace the focused task action on a timer.
+    if(!force&&work.contains(document.activeElement)){lastState="";return;}
+    work.replaceChildren();
+    if(!tasks.length){work.textContent="Хадгалсан ажил алга.";return;}
+    [...tasks].sort((a,b)=>Number(a.done)-Number(b.done)||a.at-b.at).forEach(t=>{
+      const row=document.createElement("div");row.className="mina-row";
+      row.textContent=t.title+"\n"+flags(t)+" · "+new Date(t.at).toLocaleString("mn-MN")+
+        (t.owner?" · "+t.owner:"")+(t.source?"\nБагийн тэмдэглэл: "+t.source:"");
+      const toggle=document.createElement("button");toggle.type="button";toggle.textContent=t.done?"Буцааж нээх":"Дууссан гэж тэмдэглэх";
+      toggle.onclick=()=>{if(commit(readTasks().map(x=>x.id===t.id?{...x,done:!t.done}:x)))task.focus();};
+      const remove=document.createElement("button");remove.type="button";remove.textContent="Устгах";
+      remove.onclick=()=>{if(commit(readTasks().filter(x=>x.id!==t.id)))task.focus();};
+      row.append(document.createElement("br"),toggle,remove);work.append(row);
+    });
+  }
+  function append(text,role){
+    const p=document.createElement("p");p.className="mina-message";p.dataset.role=role;
+    p.textContent=(role==="me"?"Та: ":"Мина: ")+text;log.append(p);
+    while(log.childElementCount>25)log.firstElementChild.remove();
     log.scrollTop=log.scrollHeight;
   }
-  async function send(value){
-    const q=value.trim();
-    if(!q||sending)return;
-    const b=form.querySelector("button");sending=true;b.disabled=true;input.value="";
-    append(q,"me");
-    try{const r=answer(q,await knowledge());lastTopic=r.topic;append(r.text,"mina",r.href,r.label);}
-    finally{sending=false;b.disabled=false;}
+  function send(value){
+    const q=value.trim();if(!q)return;
+    const n=q.toLowerCase().normalize("NFC");
+    let reply;
+    if(/нууц үг|регистр|otp|password|api key/.test(n)){
+      append("Нууц болон хувийн мэдээлэл энд оруулахгүй. Ажлын зорилгоо ерөнхийлөн бичээрэй.","mina");return;
+    }
+    input.value="";append(q,"me");
+    if(/хэрэгжилт|хугацаа хэт|сануулга|ажлын төлөв/.test(n)){
+      const open=tasks.filter(t=>!t.done);
+      reply="Нээлттэй "+open.length+" · Сануулах цаг болсон "+open.filter(t=>t.at<=Date.now()).length+" · Дууссан "+(tasks.length-open.length)+".";
+      ops.open=true;paint(true);
+    }else if(/багийн чат|хэлэлцүүлэг|тэмдэглэл/.test(n)){
+      reply="Хэлэлцүүлгийн жишээ хэсгийг оруулаад «Ажил болгох» дээр дарна уу. Дараа нь хариуцах хүн, сануулах цагаа сонгоно.";
+      ops.open=true;note.focus();
+    }else if(/маркетинг|контент|пост|санаа|кампанит/.test(n)){
+      const kind=/reel|рийл|видео/.test(n)?"Рийл: 15 секундэд 3D генплан → нэг загвар → үзлэгийн хүсэлт.":/үзлэг/.test(n)?"Үзлэгийн пост: очих чиглэл, баталсан цаг, бүртгүүлэх нэг холбоос.":"Карусель: 3D генплан → хоёр загварын ялгаа → үзлэгийн хүсэлт.";
+      reply=kind+"\nДараагийн санаа: худалдан авагчийн нэг асуултаар богино видео хий.\nҮзүүлэлт: ирсэн хүсэлт ба товлосон үзлэгийг тусад нь тоол.";
+    }else if(/борлуулалт|төлөвлөгөө|үзлэг|follow.up|дагаж/.test(n)){
+      reply="7 хоногийн борлуулалтын жишиг төлөвлөгөө:\n1. Шинэ хүсэлтүүдээ ангилж, хариуцагч томил.\n2. Сонирхсон хүмүүст үзлэгийн хоёр цаг санал болго.\n3. Үзлэгийн дараах холбоо барих ажлыг хугацаатай бүртгэ.\n4. Ирсэн хүсэлт, товлосон үзлэг, дараагийн алхмаа баасан гарагт нэгтгэ.";
+    }else{
+      reply="Би админы борлуулалт, маркетингийн ажилд тусална. Төлөвлөгөө, контентын санаа, багийн тэмдэглэл эсвэл ажлын хэрэгжилтээс сонгоорой.";
+    }
+    append(reply,"mina");
+    if(/маркетинг|контент|пост|санаа|кампанит|борлуулалт|төлөвлөгөө/.test(n)&&!ops.open){
+      const b=document.createElement("button");b.type="button";b.textContent="Дараагийн ажлаа бүртгэх";
+      b.onclick=()=>{ops.open=true;task.focus();};log.lastElementChild.append(document.createElement("br"),b);
+    }
   }
-  form.addEventListener("submit",e=>{e.preventDefault();void send(input.value);});
-  root.querySelectorAll(".mina-prompts button").forEach(b=>b.addEventListener("click",()=>{void send(b.textContent);}));
+  form.addEventListener("submit",e=>{e.preventDefault();send(input.value);});
+  root.querySelectorAll(".mina-prompts button").forEach(b=>b.addEventListener("click",()=>send(b.textContent)));
+  byId("mina-use-note").addEventListener("click",()=>{
+    if(!note.value.trim()){note.focus();return;}
+    source=note.value.trim();task.value=source.slice(0,180);owner.focus();
+  });
+  taskForm.addEventListener("submit",e=>{
+    e.preventDefault();
+    const title=task.value.trim(), at=new Date(due.value).getTime();
+    if(!title||!Number.isFinite(at)){status.textContent="Ажлын нэр, сануулах огноо, цаг оруулна уу.";return;}
+    const current=readTasks();
+    if(current.length>=50){status.textContent="50 ажлын хязгаарт хүрсэн байна. Хуучин ажлаас устгана уу.";return;}
+    if(commit([...current,{id:crypto.randomUUID(),title,at,owner:owner.value.trim(),source,done:false}])){
+      taskForm.reset();note.value="";source="";append("«"+title+"» ажлын сануулгыг хадгаллаа.","mina");
+    }
+  });
   const launcher=document.getElementById("mina-launcher"), close=document.getElementById("mina-close");
   const controls=[...document.querySelectorAll("[data-mina-open]")];
   let trigger=null;
@@ -878,6 +935,7 @@ renderKpis();renderSales();loadKnowledge();renderSocial("reach");renderChat();re
     root.hidden=false;launcher.hidden=true;
     controls.forEach(el=>el.setAttribute("aria-expanded","true"));
     fit();
+    paint(true);
     if(focus) close.focus({preventScroll:true});
   }
   function hide(){
@@ -890,6 +948,9 @@ renderKpis();renderSales();loadKnowledge();renderSocial("reach");renderChat();re
   root.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();hide();}});
   window.visualViewport?.addEventListener("resize",fit);
   window.visualViewport?.addEventListener("scroll",fit);
+  paint(false);
+  setInterval(()=>paint(false),15000);
+  addEventListener("storage",e=>{if(e.key===key){tasks=readTasks();paint(true);}});
   if(location.hash==="#mina")open(null,false);
   addEventListener("hashchange",()=>{if(location.hash==="#mina")open(null,false);});
 })();
